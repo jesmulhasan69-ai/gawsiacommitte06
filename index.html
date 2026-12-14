@@ -51,11 +51,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
 .empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14.5px}
 </style>
 <style>
-footer{position:relative;width:100%;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 4px calc(10px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -3px 14px rgba(0,0,0,.06)}
-footer button{background:none;border:none;font-family:inherit;font-size:12px;color:var(--mut);cursor:pointer;width:19%;padding-top:2px}
-footer button i{font-style:normal;font-size:21px;display:block}
+footer{position:relative;width:100%;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 2px calc(10px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -3px 14px rgba(0,0,0,.06)}
+footer button{background:none;border:none;font-family:inherit;font-size:11.5px;line-height:1.25;color:var(--mut);cursor:pointer;flex:1 1 0;min-width:0;padding:2px 0 0;white-space:nowrap}
+footer button i{font-style:normal;font-size:21px;display:block;line-height:1.2}
 footer button.on{color:var(--gd);font-weight:700}
-#scanBtn{width:58px;height:58px;border-radius:50%;background:var(--g);color:#fff;font-size:25px;margin-top:-30px;border:4px solid #fff;box-shadow:0 5px 16px rgba(7,134,71,.45);display:flex;align-items:center;justify-content:center;padding:0}
+.scanwrap{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.scanwrap span{font-size:11.5px;line-height:1.25;color:var(--mut);margin-top:3px;white-space:nowrap}
+#scanBtn{flex:none;width:58px;height:58px;border-radius:50%;background:var(--g);color:#fff;font-size:25px;margin-top:-30px;border:4px solid #fff;box-shadow:0 5px 16px rgba(7,134,71,.45);display:flex;align-items:center;justify-content:center;padding:0}
+#moreModal.on{display:flex;align-items:flex-end;padding:0}
+#moreModal .sheet{width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+#moreModal .grid{margin-bottom:0}
 .modal{position:fixed;inset:0;background:rgba(8,25,16,.72);display:none;z-index:90;overflow-y:auto;padding:16px 12px calc(30px + env(safe-area-inset-bottom))}
 .modal.on{display:block}
 .sheet{background:#fff;border-radius:18px;max-width:520px;margin:0 auto;padding:18px}
@@ -503,12 +508,28 @@ if(_s&&_s.role==='admin')document.body.classList.add('admin')}catch(e){document.
 <button class="btn" onclick="manualScan()">খুঁজুন</button>
 </div></div>
 <div class="toast" id="toast"></div>
+<!-- MORE SHEET: baki sob option; Settings sudhu Admin dekhbe (adminonly) -->
+<div class="modal" id="moreModal" onclick="if(event.target===this)closeM('moreModal')"><div class="sheet">
+<button class="x" onclick="closeM('moreModal')">✕</button>
+<h3>☰ আরও অপশন</h3>
+<div class="grid">
+<button onclick="closeM('moreModal');go('receipt')"><i>🧾</i>রশিদ</button>
+<button onclick="closeM('moreModal');go('cashbook')"><i>📒</i>ক্যাশ বই</button>
+<button onclick="closeM('moreModal');go('committee')"><i>👥</i>অনুমোদিত কমিটি তালিকা</button>
+<button onclick="closeM('moreModal');go('memberform')"><i>📝</i>সদস্য ফরম</button>
+<button onclick="closeM('moreModal');go('expat')"><i>✈️</i>প্রবাসী সদস্য</button>
+<button onclick="closeM('moreModal');go('banner')"><i>🖼️</i>ব্যানার</button>
+<button onclick="closeM('moreModal');go('bank')"><i>🏦</i>ব্যাংক হিসাব</button>
+<button onclick="closeM('moreModal');go('cash')"><i>💵</i>হাতে নগদ</button>
+<button class="adminonly" onclick="closeM('moreModal');go('settings')"><i>⚙️</i>সেটিংস</button>
+</div>
+</div></div>
 <footer>
 <button data-nav="home" class="on" onclick="go('home')"><i>🏠</i>হোম</button>
-<button data-nav="receipt" onclick="go('receipt')"><i>🧾</i>রশিদ</button>
-<button id="scanBtn" onclick="startScan()" title="QR স্ক্যান">📷</button>
-<button data-nav="cashbook" onclick="go('cashbook')"><i>📒</i>ক্যাশ বই</button>
-<button data-nav="settings" class="adminonly" onclick="go('settings')"><i>⚙️</i>সেটিংস</button>
+<button data-nav="members" onclick="go('members')"><i>📋</i>সদস্য তালিকা</button>
+<div class="scanwrap"><button id="scanBtn" onclick="startScan()" title="QR স্ক্যান" aria-label="QR স্ক্যান">📷</button><span>QR স্ক্যান</span></div>
+<button data-nav="advisor" onclick="go('advisor')"><i>🎖️</i>উপদেষ্টা</button>
+<button data-nav="more" onclick="openM('moreModal')"><i>☰</i>আরও</button>
 </footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -530,7 +551,7 @@ function exitPublicForm(){document.body.classList.remove('public');history.repla
    Password code-e plain text-e nai — hash miliye check hoy. Public member form (#join) ar QR scan (smart ID / rosid) login charai khulbe. */
 const SESSIONKEY='gawsia_session_v1';
 const ADMIN_IDS=['gawsiacommitte06@gmail.com','gawsiacommiitte06@gmail.com','gawsiacommittee06@gmail.com','gawsiacommitte06','gawsiacommiitte06'];
-const ADMIN_FB_EMAIL='gawsiacommitte06@gmail.com',VIEWER_FB_EMAIL='gawsia06@gawsia.app';
+const ADMIN_FB_EMAIL='gawsiacommitte06@gmail.com',ADMIN_SYNC_EMAIL='gawsiaadmin06@gawsia.app',VIEWER_FB_EMAIL='gawsia06@gawsia.app';
 const ADMIN_PASS_HASH='03dd75fc7d08d264',VIEWER_PASS_HASH='6fabc5dba1e002ee';
 function passHash(str){str='gawsia-committee-katakhalikul::'+str;let h1=0xdeadbeef^6,h2=0x41c6ce57^6;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0')}
 let SESSION=null;try{SESSION=JSON.parse(localStorage.getItem(SESSIONKEY))||null;if(SESSION&&!['admin','viewer'].includes(SESSION.role))SESSION=null}catch(e){SESSION=null}
@@ -543,7 +564,7 @@ function updateAuthBar(){const u=document.getElementById('authUser');if(!u)retur
  if(isAdmin())u.textContent='👑 Admin লগইন: '+ADMIN_FB_EMAIL+(typeof FBUSER!=='undefined'&&FBUSER?' • সিঙ্ক: '+FBUSER.email:'');
  else if(isViewer())u.textContent='👁️ সাধারণ লগইন: gawsia06 (শুধু দেখা)';
  else u.textContent='লগইন করা নেই';
- const lb=document.getElementById('loginBtn');if(lb)lb.style.display=(isAdmin()&&!(typeof FBUSER!=='undefined'&&FBUSER))?'':'none';
+ const lb=document.getElementById('loginBtn');if(lb)lb.style.display=(isAdmin()&&!(typeof FBUSER!=='undefined'&&FBUSER&&[ADMIN_FB_EMAIL,ADMIN_SYNC_EMAIL].includes(FBUSER.email)))?'':'none';
  const ob=document.getElementById('logoutBtn');if(ob)ob.style.display=SESSION?'':'none'}
 function goPublicForm(){location.hash='join';location.reload()}
 function appLogin(){const id=(document.getElementById('loginId').value||'').trim().toLowerCase();const pass=document.getElementById('loginPass').value||'';
@@ -557,16 +578,32 @@ function appLogin(){const id=(document.getElementById('loginId').value||'').trim
  document.getElementById('loginPass').value='';applyLock();go('home');
  toast(role==='admin'?'👑 Admin লগইন হয়েছে — পোস্টিং, এডিট, ডিলিট সব করা যাবে':'👁️ সাধারণ মোডে লগইন হয়েছে — সব দেখতে পারবেন, পোস্টিং দেওয়া যাবে না');
  fbEmailLogin(role,pass)}
-function appLogout(){SESSION=null;localStorage.removeItem(SESSIONKEY);
+function appLogout(){SESSION=null;PENDING_FB=null;localStorage.removeItem(SESSIONKEY);
  if(typeof FBAUTH!=='undefined'&&FBAUTH&&FBUSER)FBAUTH.signOut().catch(()=>{});
  applyLock();go('home');toast('লগআউট হয়েছে')}
-function fbEmailLogin(role,pass){/* Firebase Email/Password account thakle auto sign-in — admin write, viewer read-only sync */
- if(typeof FBREADY==='undefined'||!FBREADY||!FBAUTH)return;
- const email=role==='admin'?ADMIN_FB_EMAIL:VIEWER_FB_EMAIL;
- if(FBUSER&&FBUSER.email===email)return;
- FBAUTH.signInWithEmailAndPassword(email,pass).catch(e=>{
-   if(role==='admin')toast('সিঙ্কের জন্য উপরে “Google দিয়ে সিঙ্ক লগইন” চাপুন');
-   else setSyncStatus('সাধারণ মোড — সার্ভার সিঙ্ক এখনো চালু হয়নি')})}
+let PENDING_FB=null,FB_LOGIN_TRIES=0,FB_LOGIN_BUSY=false;
+function adminSyncEmails(){let pref='';try{pref=localStorage.getItem('gawsia_admin_sync_email')||''}catch(e){}const all=[ADMIN_SYNC_EMAIL,ADMIN_FB_EMAIL];return pref&&all.includes(pref)?[pref,...all.filter(e=>e!==pref)]:all}
+function fbEmailLogin(role,pass){/* Screen login-er password diyei background-e Firebase auto sign-in.
+   Admin: gawsiaadmin06@gawsia.app (Email/Password) prothome, tarpor Gmail, seshe Google button fallback.
+   Default: gawsia06@gawsia.app — read-only sync. Password memory-tei thake, save hoy na. */
+ PENDING_FB={role:role,pass:pass};FB_LOGIN_TRIES=0;tryFbEmailLogin()}
+function tryFbEmailLogin(){if(!PENDING_FB||FB_LOGIN_BUSY)return;
+ if(typeof FBREADY==='undefined'||!FBREADY||!FBAUTH){setSyncStatus('সিঙ্ক লগইন অপেক্ষা করছে — ইন্টারনেট/Firebase চালু হলেই অটো হবে');return}
+ const role=PENDING_FB.role,pass=PENDING_FB.pass;
+ const emails=role==='admin'?adminSyncEmails():[VIEWER_FB_EMAIL];
+ if(FBUSER&&emails.includes(FBUSER.email)){PENDING_FB=null;return}
+ FB_LOGIN_BUSY=true;setSyncStatus('সিঙ্ক লগইন হচ্ছে…');
+ const attempt=i=>{if(i>=emails.length){FB_LOGIN_BUSY=false;fbLoginFailed(role);return}
+  FBAUTH.signInWithEmailAndPassword(emails[i],pass).then(()=>{FB_LOGIN_BUSY=false;PENDING_FB=null;
+   if(role==='admin'){try{localStorage.setItem('gawsia_admin_sync_email',emails[i])}catch(e){}}}).catch(e=>{
+   if(e&&e.code==='auth/network-request-failed'&&FB_LOGIN_TRIES<5){FB_LOGIN_TRIES++;FB_LOGIN_BUSY=false;
+    setSyncStatus('অফলাইন — ইন্টারনেট এলেই সিঙ্ক লগইন অটো হবে');setTimeout(tryFbEmailLogin,3000*FB_LOGIN_TRIES);return}
+   attempt(i+1)})};
+ attempt(0)}
+function fbLoginFailed(role){PENDING_FB=null;
+ if(role==='admin'){setSyncStatus('Admin অটো সিঙ্ক লগইন হয়নি — Firebase-এ '+ADMIN_SYNC_EMAIL+' user + নতুন Rules একবার সেটআপ লাগবে, অথবা উপরে Google বোতাম চাপুন');
+  toast('Admin সিঙ্কের একবারের সেটআপ বাকি — উপরে স্ট্যাটাস দেখুন')}
+ else setSyncStatus('সাধারণ মোড সিঙ্ক লগইন হয়নি — Firebase-এ '+VIEWER_FB_EMAIL+' user ও পাসওয়ার্ড ঠিক আছে কিনা চেক করুন')}
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const money=n=>'৳ '+bn(Number(n||0).toLocaleString('en-IN'));
@@ -579,17 +616,22 @@ function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advis
 function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
 function defSET(){return{fb:{apiKey:'AIzaSyC2yEBIdxQmXC6LnB-zP4qGh-RVMxz6LSY',authDomain:'gawsia-committee-06.firebaseapp.com',dbUrl:'https://gawsia-committee-06-default-rtdb.firebaseio.com',projectId:'gawsia-committee-06',bucket:'gawsia-committee-06.firebasestorage.app',sender:'213688407021',appId:'1:213688407021:web:f813a131eab07d793dcde4',measure:'G-B1J896WV3Q'},fbStatus:''}}
 function loadSET(){try{const s=Object.assign(defSET(),JSON.parse(localStorage.getItem(SETKEY))||{});s.fb=Object.assign(defSET().fb,s.fb||{});delete s.fb.secret;delete s.driveFolder;delete s.driveScript;return s}catch(e){return defSET()}}
-function save(sync=true){localStorage.setItem(DBKEY,JSON.stringify(DB));if(sync)schedulePush()}
+const DIRTYKEY='gawsia_sync_dirty_v1';
+function dirtyVal(){try{return localStorage.getItem(DIRTYKEY)||''}catch(e){return ''}}
+function isDirty(){return !!dirtyVal()}
+function markDirty(){if(!isAdmin())return;try{localStorage.setItem(DIRTYKEY,Date.now()+'-'+Math.random().toString(36).slice(2,8))}catch(e){}}
+function clearDirty(){try{localStorage.removeItem(DIRTYKEY)}catch(e){}}
+function save(sync=true){localStorage.setItem(DBKEY,JSON.stringify(DB));if(sync){markDirty();if(typeof schedulePush==='function')schedulePush()}}
 function saveSET(){localStorage.setItem(SETKEY,JSON.stringify(SET))}
 function go(v){if(v==='settings'&&!isAdmin()){toast('⚙️ সেটিংস শুধু Admin দেখতে পারবে');v='home'}
-document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));document.querySelector('main').scrollTop=0;renderAll()}
+document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','memberform','expat','banner','bank','cash','settings'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
 function closeM(id){document.getElementById(id).classList.remove('on');
  if(QR_HASH&&!SESSION&&!PUBLIC_FORM&&(id==='idModal'||id==='rcModal')){history.replaceState(null,'',location.pathname);document.body.classList.add('locked')}}
 function openM(id){document.getElementById(id).classList.add('on')}
 function driveView(url){if(!url)return'';const m=String(url).match(/\/d\/([^/]+)/)||String(url).match(/[?&]id=([^&]+)/);return m?('https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800'):url}
 function imgSrc(p){if(!p||typeof p!=='string')return'';if(p.startsWith('data:')||p.startsWith('http'))return p.startsWith('http')?driveView(p):p;return p}
 function avatar(p,name,cls){const s=imgSrc(p&&p.photo||p);if(s)return `<div class="av ${cls||''}"><img src="${esc(s)}" alt=""></div>`;return `<div class="av ${cls||''}">${esc((name||'?').trim().charAt(0)||'?')}</div>`}
-function fileToData(file,max){return new Promise(res=>{if(!file)return res('');if(!file.type.startsWith('image/')){const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file);return}const img=new Image();img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height;const m=max||600;if(w>m||h>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',.82))};const r=new FileReader();r.onload=()=>img.src=r.result;r.readAsDataURL(file)})}
+function fileToData(file,max){return new Promise(res=>{if(!file)return res('');if(!file.type.startsWith('image/')){const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file);return}const img=new Image();img.onload=()=>{const m=max||600;let w=img.width,h=img.height;if(w>m||h>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}const target=m<=600?260000:560000;let q=.82,data='';for(let i=0;i<6;i++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));c.getContext('2d').drawImage(img,0,0,c.width,c.height);data=c.toDataURL('image/jpeg',q);if(data.length<=target)break;w*=.8;h*=.8;q=Math.max(.55,q-.08)}res(data)};const r=new FileReader();r.onload=()=>img.src=r.result;r.readAsDataURL(file)})}
 async function attachFile(input){const f=input&&input.files&&input.files[0];if(!f)return'';return await fileToData(f)}
 </script>
 <script>
@@ -779,7 +821,7 @@ function submitMember(){DB.seq.member++;const m={id:uid(),no:DB.seq.member,code:
 DB.members.push(m);save();closeM('declModal');['mName','mFather','mMobile','mEmail','mAddr','mCountry'].forEach(i=>document.getElementById(i).value='');mPhoto.value='';pendingPhoto='';renderAll();
 if(PUBLIC_FORM&&!isFbAdmin()){sendPublicMember(m);toast('আপনার ফরম জমা হয়েছে — গাউছিয়া কমিটি বাংলাদেশে স্বাগতম!');showID(m.id)}
 else{toast('সদস্য তালিকায় জমা হয়েছে');go('members');showID(m.id)}}
-function sendPublicMember(m){const payload=Object.assign({},m);if(payload.photo&&payload.photo.length>280000)delete payload.photo;payload.submittedAt=Date.now();
+function sendPublicMember(m){const payload=Object.assign({},m);payload.name=String(payload.name||'').slice(0,100);payload.mobile=String(payload.mobile||'').slice(0,20);if(payload.photo&&payload.photo.length>280000)delete payload.photo;payload.submittedAt=Date.now();
  const queue=()=>{try{const q=JSON.parse(localStorage.getItem('gawsia_public_queue')||'[]');q.push(payload);localStorage.setItem('gawsia_public_queue',JSON.stringify(q))}catch(e){}};
  if(typeof firebase==='undefined'||!FBDB){queue();return}
  FBDB.ref('gawsia_public/members/'+m.id).set(payload).catch(()=>{queue();toast('সার্ভারে পৌঁছাতে দেরি হচ্ছে — ইন্টারনেট ঠিক হলে আবার পাঠানো হবে')})}
@@ -859,40 +901,68 @@ set('delAdvisorList',DB.advisors.length?DB.advisors.map(p=>`<div class="item"><d
 set('delReceiptList',DB.receipts.length?[...DB.receipts].reverse().map(r=>`<div class="item"><div class="inf"><b>${bn(rcCode(r))} — ${esc(r.name)}</b><small>${fmtDate(r.date)} • খাত: ${esc(r.khaat||'—')} • ${r.type==='out'?'প্রদান/খরচ (Dr)':'গ্রহণ/জমা (Cr)'} • ${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</small></div><span class="amt ${r.type==='out'?'minus':'plus'}">${r.type==='out'?'−':'+'} ${money(r.amt)}</span>${delBtn(`delReceipt('${r.id}',true)`)}</div>`).join(''):`<div class="empty">কোনো রশিদ/ভাউচার নেই</div>`);
 const rcById={};(DB.receipts||[]).forEach(r=>rcById[r.id]=r);
 set('delCashList',DB.cash.length?[...DB.cash].reverse().map(e=>{const r=rcById[e.rcId];const nm=(r&&r.name)||String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';return `<div class="item"><div class="inf"><b>${esc(nm)}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.type==='out'?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'}${r?' • '+bn(rcCode(r)):''}</small></div><span class="amt ${e.type==='out'?'minus':'plus'}">${e.type==='out'?'−':'+'} ${money(e.amt)}</span>${delBtn(`delCashPosting('${e.id}',true)`)}</div>`}).join(''):`<div class="empty">ক্যাশ বইয়ে কোনো পোস্টিং নেই</div>`)}
-function copyRules(){const admin="auth != null && auth.token.email === 'gawsiacommitte06@gmail.com'";const viewer="auth != null && auth.token.email === 'gawsia06@gawsia.app'";const rules={rules:{gawsia:{'.read':admin+' || '+viewer,'.write':admin},gawsia_public:{members:{'.read':admin,'.write':admin,'$id':{'.write':"!data.exists() && newData.hasChildren(['name','mobile'])",'.validate':"newData.hasChildren(['name','mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20",photo:{'.validate':"newData.isString() && newData.val().length <= 300000"},'$other':{'.validate':true}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
+function copyRules(){const admin="auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')";const viewer="auth != null && auth.token.email === 'gawsia06@gawsia.app'";const rules={rules:{gawsia:{'.read':admin+' || '+viewer,'.write':admin},gawsia_public:{members:{'.read':admin,'.write':admin,'$id':{'.write':"!data.exists() && newData.hasChildren(['name','mobile'])",'.validate':"newData.hasChildren(['name','mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20",photo:{'.validate':"newData.isString() && newData.val().length <= 300000"},'$other':{'.validate':true}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
 /* FIREBASE BACKEND — Realtime Database + Google login (no secret in the file).
    Data lives at gawsia/{receipts,cash,committee,committeeLists,advisors,members,banners,khaats,khaatsOut,meta}.
    Photos attach directly and sync as compressed image data; no Drive link is needed. */
-let FBAPP=null,FBAUTH=null,FBDB=null,FBUSER=null,FBREADY=false,FBAPPLYING=false,FBLISTENING=false,LASTPUSH='',PUSHTIMER=null,FBREFS=[];
+let FBAPP=null,FBAUTH=null,FBDB=null,FBUSER=null,FBREADY=false,FBAPPLYING=false,FBLISTENING=false,LASTPUSH='',PUSHTIMER=null,FBREFS=[],PUSHING=false,PUSH_QUEUED=false,FB_CONNECTED=false,FBAUTH_WATCHING=false,FB_SDK_LOADING=false;
 const DEVICEID=(()=>{let d=localStorage.getItem('gawsia_device_id');if(!d){d=uid()+Date.now().toString(36);localStorage.setItem('gawsia_device_id',d)}return d})();
 function fbConfig(){return{apiKey:SET.fb.apiKey,authDomain:SET.fb.authDomain,databaseURL:SET.fb.dbUrl,projectId:SET.fb.projectId,storageBucket:SET.fb.bucket,messagingSenderId:SET.fb.sender,appId:SET.fb.appId,measurementId:SET.fb.measure}}
-function isFbAdmin(){return !!FBUSER&&FBUSER.email===ADMIN_FB_EMAIL}
+function isFbAdmin(){return !!FBUSER&&(FBUSER.email===ADMIN_FB_EMAIL||FBUSER.email===ADMIN_SYNC_EMAIL)}
 function setSyncStatus(msg){SET.fbStatus=msg;saveSET();const p=document.getElementById('syncPill');if(p)p.textContent='☁️ '+msg;const s=document.getElementById('fbStatus');if(s)s.textContent='সিঙ্ক স্ট্যাটাস: '+msg;updateAuthBar()}
 function saveFbConfig(){/* developer-internal; no UI */}
+function loadFirebaseSdk(){if(FB_SDK_LOADING||typeof firebase!=='undefined')return;FB_SDK_LOADING=true;
+ const urls=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'];
+ const next=i=>{if(i>=urls.length){FB_SDK_LOADING=false;initFirebase();tryFbEmailLogin();flushPublicQueue();return}
+  const sc=document.createElement('script');sc.src=urls[i];sc.onload=()=>next(i+1);
+  sc.onerror=()=>{FB_SDK_LOADING=false;setSyncStatus('অফলাইন — ইন্টারনেট এলেই সিঙ্ক অটো চালু হবে')};document.head.appendChild(sc)};
+ next(0)}
 function initFirebase(){
  if(location.protocol==='file:'){setSyncStatus('লোকাল মোড (ফাইল সরাসরি খোলা) — সিঙ্কের জন্য Vercel লিংক থেকে খুলুন');return}
- if(typeof firebase==='undefined'){setSyncStatus('Firebase লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+ if(typeof firebase==='undefined'){setSyncStatus('অফলাইন — ইন্টারনেট এলেই সিঙ্ক অটো চালু হবে');loadFirebaseSdk();return}
  try{
-  if(!FBAPP){FBAPP=firebase.initializeApp(fbConfig());FBAUTH=firebase.auth();FBDB=firebase.database()}
+  if(!FBAPP){FBAPP=firebase.initializeApp(fbConfig());FBAUTH=firebase.auth();FBDB=firebase.database();
+   FBDB.ref('.info/connected').on('value',sn=>{FB_CONNECTED=!!sn.val();
+    if(!FB_CONNECTED){if(SESSION)setSyncStatus('অফলাইন — ইন্টারনেট এলেই অটো সিঙ্ক হবে')}
+    else if(isDirty()&&isAdmin()&&isFbAdmin())schedulePush()})}
   FBREADY=true;
+  if(FBAUTH_WATCHING){if(PENDING_FB)tryFbEmailLogin();return}
+  FBAUTH_WATCHING=true;
   if(FBAUTH.getRedirectResult)FBAUTH.getRedirectResult().catch(()=>{});
   FBAUTH.onAuthStateChanged(u=>{const prevUid=FBUSER&&FBUSER.uid;FBUSER=u||null;
    if(prevUid!==(FBUSER&&FBUSER.uid)){FBREFS.forEach(r=>{try{r.off()}catch(e){}});FBREFS=[];FBLISTENING=false;PUBLISTENING=false}
-   if(FBUSER){setSyncStatus(isFbAdmin()?'Admin সিঙ্ক চালু হচ্ছে…':'সাধারণ মোডে সিঙ্ক চালু হচ্ছে (শুধু দেখা)…');startListening()}
-   else setSyncStatus(SESSION?'লগইন হয়েছে — সার্ভার সিঙ্ক বন্ধ':'লগইন করা নেই — সিঙ্ক বন্ধ')});
+   if(FBUSER){if(PENDING_FB&&((PENDING_FB.role==='admin'&&isFbAdmin())||(PENDING_FB.role==='viewer'&&FBUSER.email===VIEWER_FB_EMAIL)))PENDING_FB=null;
+    setSyncStatus(isFbAdmin()?'Admin সিঙ্ক চালু হচ্ছে…':'সাধারণ মোডে সিঙ্ক চালু হচ্ছে (শুধু দেখা)…');startListening();
+    if(isDirty()&&isAdmin()&&isFbAdmin())schedulePush();
+    else if(PENDING_FB)tryFbEmailLogin();
+    else if(SESSION&&SESSION.role==='admin'&&!isFbAdmin())setSyncStatus('Admin সিঙ্ক লগইন বাকি — একবার লগআউট করে আবার Admin লগইন করুন')}
+   else if(PENDING_FB)tryFbEmailLogin();
+   else setSyncStatus(SESSION?'সিঙ্ক লগইন বাকি — একবার লগআউট করে আবার লগইন করলেই অটো সিঙ্ক চালু হবে':'লগইন করা নেই — সিঙ্ক বন্ধ')});
  }catch(e){setSyncStatus('Firebase চালু হয়নি: '+e.message)}}
 function loginGoogle(){if(!isAdmin()){toast('Google সিঙ্ক লগইন শুধু Admin-এর জন্য');return}
  if(!FBREADY){toast('Firebase এখনো চালু হয়নি — ইন্টারনেট চেক করে আবার চেষ্টা করুন');return}
  const prov=new firebase.auth.GoogleAuthProvider();
  FBAUTH.signInWithPopup(prov).catch(e=>{if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))FBAUTH.signInWithRedirect(prov);else toast('লগইন হয়নি: '+e.message)})}
 function logoutGoogle(){appLogout()}
-function sanitizeSync(o){const c=JSON.parse(JSON.stringify(o));['photo','file','img'].forEach(k=>{if(typeof c[k]==='string'&&c[k].startsWith('data:')&&c[k].length>120000)delete c[k]});return c}
+function sanitizeSync(o){const c=JSON.parse(JSON.stringify(o));['photo','file','img'].forEach(k=>{if(typeof c[k]==='string'&&c[k].startsWith('data:')&&c[k].length>600000)delete c[k]});return c}
 function keyed(arr){const o={};(arr||[]).forEach(x=>{if(x&&x.id)o[x.id]=sanitizeSync(x)});return o}
 function unkeyed(v){if(!v)return[];if(Array.isArray(v))return v.filter(Boolean);return Object.keys(v).sort().map(k=>v[k]).filter(Boolean)}
-function schedulePush(){if(!FBREADY||!isAdmin()||!isFbAdmin()||FBAPPLYING)return;clearTimeout(PUSHTIMER);PUSHTIMER=setTimeout(pushNow,700)}
-function pushNow(){if(!FBREADY||!isAdmin()||!isFbAdmin())return;LASTPUSH=uid()+Date.now().toString(36);
+function schedulePush(){if(!isAdmin()||FBAPPLYING)return;
+ setSyncStatus(navigator.onLine===false?'অফলাইন — পোস্টিং এই ডিভাইসে সেভ হয়েছে, ইন্টারনেট এলেই অটো সিঙ্ক হবে':'সিঙ্ক হচ্ছে…');
+ if(!FBREADY||!isFbAdmin())return;/* dirty theke gelo — fb admin login holei auto push hobe */
+ clearTimeout(PUSHTIMER);PUSHTIMER=setTimeout(pushNow,250)}
+function pushNow(){if(!FBREADY||!isAdmin()||!isFbAdmin())return;
+ if(PUSHING){PUSH_QUEUED=true;return}
+ PUSHING=true;const dv=dirtyVal();LASTPUSH=uid()+Date.now().toString(36);
  const up={};up['gawsia/receipts']=keyed(DB.receipts);up['gawsia/cash']=keyed(DB.cash);up['gawsia/committee']=keyed(DB.committee);up['gawsia/committeeLists']=keyed(DB.committeeLists);up['gawsia/advisors']=keyed(DB.advisors);up['gawsia/members']=keyed(DB.members);up['gawsia/banners']=keyed(DB.banners);up['gawsia/khaats']=DB.khaats||[];up['gawsia/khaatsOut']=DB.khaatsOut||[];up['gawsia/meta']={seq:DB.seq,activeBanner:DB.activeBanner||null,pushId:LASTPUSH,updatedBy:DEVICEID,updatedAt:Date.now()};
- FBDB.ref().update(up).then(()=>setSyncStatus('সিঙ্ক হয়েছে — '+new Date().toLocaleTimeString('bn-BD'))).catch(e=>setSyncStatus('সিঙ্ক ব্যর্থ: '+e.message))}
+ setSyncStatus('সিঙ্ক হচ্ছে…');
+ FBDB.ref().update(up).then(()=>{PUSHING=false;
+  if(dirtyVal()===dv)clearDirty();
+  setSyncStatus('সিঙ্ক হয়েছে ✓ '+new Date().toLocaleTimeString('bn-BD'));
+  if(PUSH_QUEUED){PUSH_QUEUED=false;pushNow()}})
+ .catch(e=>{PUSHING=false;PUSH_QUEUED=false;
+  setSyncStatus('সিঙ্ক ব্যর্থ — অটো আবার চেষ্টা হবে: '+e.message);
+  setTimeout(()=>{if(isDirty())schedulePush()},5000)})}
 function syncNow(){if(!isAdmin()||!isFbAdmin()){toast('সিঙ্ক পাঠানো শুধু Admin পারবে');return}pushNow();toast('সিঙ্ক করা হচ্ছে…')}
 let PUBLISTENING=false;
 function listenPublicInbox(){if(PUBLISTENING||!FBDB||!isAdmin()||!isFbAdmin())return;PUBLISTENING=true;
@@ -904,23 +974,42 @@ function listenPublicInbox(){if(PUBLISTENING||!FBDB||!isAdmin()||!isFbAdmin())re
    FBDB.ref('gawsia_public/members/'+k).remove().catch(()=>{})});
   if(added){save();renderAll();toast('শেয়ার করা ফরম থেকে '+bn(added)+' জন নতুন সদস্য তালিকায় যোগ হয়েছে')}},
   err=>console.warn('public inbox',err.message))}
-function startListening(){if(FBLISTENING||!FBDB||!FBUSER)return;FBLISTENING=true;listenPublicInbox();
- const mainRef=FBDB.ref('gawsia');FBREFS.push(mainRef);
- mainRef.on('value',snap=>{const v=snap.val();
-  if(!v){if(isAdmin()&&isFbAdmin()&&(DB.receipts.length||DB.cash.length||DB.members.length||DB.committee.length||(DB.committeeLists||[]).length||DB.advisors.length||DB.banners.length))pushNow();else setSyncStatus('সিঙ্ক চালু — সার্ভার খালি');return}
-  if(v.meta&&v.meta.pushId&&v.meta.pushId===LASTPUSH){setSyncStatus('সিঙ্ক হয়েছে — '+new Date().toLocaleTimeString('bn-BD'));return}
-  FBAPPLYING=true;
-  const mergePhotos=(remote,local,fields)=>{const lm={};(local||[]).forEach(x=>lm[x.id]=x);return remote.map(x=>{const old=lm[x.id];if(old)fields.forEach(f=>{if(!x[f]&&old[f])x[f]=old[f]});return x})};
-  DB.receipts=unkeyed(v.receipts);DB.cash=unkeyed(v.cash);
+function applyRemote(v,localWins){FBAPPLYING=true;
+ const mergePhotos=(remote,local,fields)=>{const lm={};(local||[]).forEach(x=>lm[x.id]=x);return remote.map(x=>{const old=lm[x.id];if(old)fields.forEach(f=>{if(!x[f]&&old[f])x[f]=old[f]});return x})};
+ const union=(remote,local,fields)=>{const lm={};(local||[]).forEach(x=>{if(x&&x.id)lm[x.id]=x});const seen={};
+  const out=(remote||[]).map(x=>{seen[x.id]=1;const old=lm[x.id];if(old&&localWins)return old;
+   if(old&&fields)fields.forEach(f=>{if(!x[f]&&old[f])x[f]=old[f]});return x});
+  (local||[]).forEach(x=>{if(x&&x.id&&!seen[x.id])out.push(x)});return out};
+ if(localWins){/* admin-er unpushed posting: local rekhe remote-er baki jog, tarpor push */
+  DB.receipts=union(unkeyed(v.receipts),DB.receipts);DB.cash=union(unkeyed(v.cash),DB.cash);
+  DB.committee=union(unkeyed(v.committee),DB.committee,['photo','file']);
+  DB.committeeLists=union(unkeyed(v.committeeLists),DB.committeeLists||[],['img']);
+  DB.advisors=union(unkeyed(v.advisors),DB.advisors,['photo']);
+  DB.members=union(unkeyed(v.members),DB.members,['photo']);
+  DB.banners=union(unkeyed(v.banners),DB.banners,['img'])}
+ else{DB.receipts=unkeyed(v.receipts);DB.cash=unkeyed(v.cash);
   DB.committee=mergePhotos(unkeyed(v.committee),DB.committee,['photo','file']);
   DB.committeeLists=mergePhotos(unkeyed(v.committeeLists),DB.committeeLists||[],['img']);
   DB.advisors=mergePhotos(unkeyed(v.advisors),DB.advisors,['photo']);
-  DB.members=mergePhotos(unkeyed(v.members),DB.members,['photo']);DB.members.forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});
-  DB.banners=mergePhotos(unkeyed(v.banners),DB.banners,['img']);
-  if(v.khaats)DB.khaats=Array.isArray(v.khaats)?v.khaats:Object.values(v.khaats);
-  if(v.khaatsOut)DB.khaatsOut=Array.isArray(v.khaatsOut)?v.khaatsOut:Object.values(v.khaatsOut);
-  if(v.meta){if(v.meta.seq)DB.seq=v.meta.seq;if(v.meta.activeBanner)DB.activeBanner=v.meta.activeBanner}
-  migrateLegacyCash();localStorage.setItem(DBKEY,JSON.stringify(DB));FBAPPLYING=false;renderAll();setSyncStatus('সিঙ্ক হয়েছে — '+new Date().toLocaleTimeString('bn-BD'));
+  DB.members=mergePhotos(unkeyed(v.members),DB.members,['photo']);
+  DB.banners=mergePhotos(unkeyed(v.banners),DB.banners,['img'])}
+ DB.members.forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});
+ const rk=v.khaats?(Array.isArray(v.khaats)?v.khaats:Object.values(v.khaats)):null;
+ const rko=v.khaatsOut?(Array.isArray(v.khaatsOut)?v.khaatsOut:Object.values(v.khaatsOut)):null;
+ if(rk)DB.khaats=localWins?[...new Set([...(DB.khaats||[]),...rk])]:rk;
+ if(rko)DB.khaatsOut=localWins?[...new Set([...(DB.khaatsOut||[]),...rko])]:rko;
+ if(v.meta&&v.meta.seq)DB.seq={receipt:Math.max(DB.seq.receipt||0,v.meta.seq.receipt||0),member:Math.max(DB.seq.member||0,v.meta.seq.member||0)};
+ if(v.meta&&v.meta.activeBanner&&(!localWins||!DB.activeBanner))DB.activeBanner=v.meta.activeBanner;
+ migrateLegacyCash();localStorage.setItem(DBKEY,JSON.stringify(DB));FBAPPLYING=false;renderAll()}
+function hasLocalOnly(v){const pairs=[[v.receipts,DB.receipts],[v.cash,DB.cash],[v.committee,DB.committee],[v.committeeLists,DB.committeeLists],[v.advisors,DB.advisors],[v.members,DB.members],[v.banners,DB.banners]];
+ return pairs.some(([r,l])=>{const ids={};unkeyed(r).forEach(x=>ids[x.id]=1);return (l||[]).some(x=>x&&x.id&&!ids[x.id])})}
+function startListening(){if(FBLISTENING||!FBDB||!FBUSER)return;FBLISTENING=true;listenPublicInbox();
+ const mainRef=FBDB.ref('gawsia');FBREFS.push(mainRef);
+ mainRef.on('value',snap=>{const v=snap.val();
+  if(!v){if(isAdmin()&&isFbAdmin()&&(DB.receipts.length||DB.cash.length||DB.members.length||DB.committee.length||(DB.committeeLists||[]).length||DB.advisors.length||DB.banners.length))pushNow();else setSyncStatus('সিঙ্ক চালু ✓ — সার্ভার খালি');return}
+  if(v.meta&&v.meta.pushId&&v.meta.pushId===LASTPUSH&&!isDirty()){setSyncStatus('সিঙ্ক হয়েছে ✓ '+new Date().toLocaleTimeString('bn-BD'));return}
+  if(isAdmin()&&isFbAdmin()&&(isDirty()||hasLocalOnly(v))){applyRemote(v,true);schedulePush();return}
+  applyRemote(v,false);setSyncStatus('সিঙ্ক হয়েছে ✓ '+new Date().toLocaleTimeString('bn-BD'));
  },err=>setSyncStatus('সিঙ্ক শুনতে সমস্যা: '+err.message))}
 function exportData(){const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(DB));a.download='gausia-committee-backup.json';a.click()}
 function importData(inp){if(!requireAdmin())return;const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=Object.assign(defDB(),JSON.parse(r.result));save();renderAll();toast('Import হয়েছে')}catch(e){toast('ফাইলটি পড়া যায়নি')}};r.readAsText(f)}
@@ -932,7 +1021,11 @@ applyLock();
 checkQrHash();
 initFirebase();
 if(PUBLIC_FORM){document.body.classList.add('public');go('memberform')}
-setTimeout(flushPublicQueue,2500);window.addEventListener('online',flushPublicQueue);
+setTimeout(flushPublicQueue,2500);
+function onOnline(){flushPublicQueue();if(typeof firebase==='undefined')loadFirebaseSdk();else{initFirebase();tryFbEmailLogin();if(isDirty())schedulePush()}}
+window.addEventListener('online',onOnline);
+window.addEventListener('offline',()=>{if(SESSION)setSyncStatus('অফলাইন — ইন্টারনেট এলেই অটো সিঙ্ক হবে')});
+setInterval(()=>{flushPublicQueue();if(PENDING_FB)tryFbEmailLogin();if(isDirty()&&isAdmin()&&isFbAdmin()&&!PUSHING)schedulePush()},20000);
 </script>
 </body>
 </html>

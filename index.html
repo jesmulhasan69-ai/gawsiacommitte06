@@ -126,11 +126,19 @@ video#scanVid{width:100%;border-radius:14px;background:#000}
 @media print{body{padding:0;height:auto;overflow:visible}main{overflow:visible}header,footer,.noprint{display:none!important}.modal{position:static;background:none;padding:0}.view{display:none!important}}
 </style>
 <style>
-.authbar{max-width:560px;width:100%;margin:10px auto 0;padding:0 14px;flex:none}
-header{flex:none}
-.authbar .in{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(4,92,49,.05)}
-#syncPill{font-size:12.5px;font-weight:700;color:var(--gd);background:var(--gl);border-radius:14px;padding:4px 10px}
-#authUser{font-size:12.5px;color:var(--mut);flex:1;min-width:130px}
+.authbar{display:none!important}
+header{flex:none;position:relative}
+/* SUDHU green sign: data pacche/synced hole sobuj ✓, ashle pulse, na pele holud */
+#syncDot{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;width:17px;height:17px;border-radius:50%;background:#f5a800;box-shadow:0 0 0 3px rgba(255,255,255,.85);z-index:6;display:flex;align-items:center;justify-content:center;transition:background .3s}
+#syncDot.ok{background:#1fe07f;box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 13px rgba(31,224,127,.95)}
+#syncDot.ok:after{content:'✓';font-size:11px;font-weight:900;color:#045c31;line-height:1}
+#syncDot.busy{background:#1fe07f;animation:syncPulse 1s ease-in-out infinite}
+#syncDot.off{background:#f5a800}
+#syncDot.flash{animation:syncFlash .7s ease-out}
+@keyframes syncPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 4px rgba(31,224,127,.6)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.35),0 0 16px rgba(31,224,127,1)}}
+@keyframes syncFlash{0%{transform:scale(1.65)}100%{transform:scale(1)}}
+body.locked #syncDot,body.public #syncDot{display:none}
+@media print{#syncDot{display:none!important}}
 </style>
 <style>
 /* CASH BOOK — Dr / Cr / Balance ledger */
@@ -285,6 +293,7 @@ if(!_s&&!/(?:#|&)(join|memberform|rc=|idc=)/.test(location.hash)&&!/(?:#|&)id=GC
 if(_s&&_s.role==='viewer')document.body.classList.add('viewer');
 if(_s&&_s.role==='admin')document.body.classList.add('admin')}catch(e){document.body.classList.add('locked')}</script>
 <header>
+<span id="syncDot" class="busy" role="status" aria-label="ডেটা সিঙ্ক অবস্থা" title="ডেটা সিঙ্ক"></span>
 <div class="hd-row"><span class="glogo lg-ring lg-hd" role="img" aria-label="গাউছিয়া কমিটি বাংলাদেশ লোগো"></span><div><h1>গাউছিয়া কমিটি বাংলাদেশ</h1>
 <div class="branch">কাটাখালীকুল শাখা</div></div></div>
 <span class="slogan">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</span>
@@ -304,7 +313,6 @@ if(_s&&_s.role==='admin')document.body.classList.add('admin')}catch(e){document.
 <p class="lg-note">📷 স্মার্ট ID কার্ড বা রশিদের QR কোড স্ক্যান করলেও লগইন ছাড়াই কার্ড/রশিদ দেখা যাবে।</p>
 </div></div>
 <div id="viewerBar"><div class="in">👁️ সাধারণ মোড (শুধু দেখা) — ক্যাশ বই, রশিদসহ সব দেখতে পারবেন, কিন্তু পোস্টিং / এডিট / ডিলিট করা যাবে না।</div></div>
-<div class="authbar"><div class="in"><span id="syncPill">☁️ সিঙ্ক…</span><span id="authUser">লগইন করা নেই — ডেটা শুধু এই ডিভাইসে আছে</span><button class="btn sm" id="loginBtn" onclick="loginGoogle()">Google দিয়ে সিঙ্ক লগইন</button><button class="btn sm alt" id="logoutBtn" onclick="appLogout()">🚪 লগআউট</button></div></div>
 <main>
 <!-- HOME -->
 <section class="view on" id="v-home">
@@ -373,7 +381,7 @@ if(_s&&_s.role==='admin')document.body.classList.add('admin')}catch(e){document.
 <label>কমিটি লিস্টের ছবি (pic) আপলোড করুন</label><input id="clPhoto" type="file" accept="image/*" onchange="previewCommitteeListPic(this)">
 <img id="clPreview" alt="কমিটি লিস্টের ছবির প্রিভিউ">
 <button class="btn" id="clSaveBtn" onclick="saveCommitteeList()">আপলোড করুন</button>
-<p class="note">Heading লিখে কমিটি লিস্টের ছবি আপলোড করলেই নিচে heading-সহ পুরো ছবিটা দেখা যাবে। ছবিতে চাপ দিলে বড় করে খুলবে। Google লগইন থাকলে অন্য ডিভাইসেও সিঙ্ক হবে। ছবি attach করলেই সেভ হয়ে যাবে — কোনো লিংক লাগবে না।</p>
+<p class="note">Heading লিখে কমিটি লিস্টের ছবি আপলোড করলেই নিচে heading-সহ পুরো ছবিটা দেখা যাবে। ছবিতে চাপ দিলে বড় করে খুলবে। অন্য ডিভাইসেও অটো দেখা যাবে। ছবি attach করলেই সেভ হয়ে যাবে — কোনো লিংক লাগবে না।</p>
 </div>
 <h2 class="t">🖼️ আপলোড করা কমিটি লিস্ট</h2>
 <div id="committeeListUploads"></div>
@@ -522,6 +530,7 @@ if(_s&&_s.role==='admin')document.body.classList.add('admin')}catch(e){document.
 <button onclick="closeM('moreModal');go('bank')"><i>🏦</i>ব্যাংক হিসাব</button>
 <button onclick="closeM('moreModal');go('cash')"><i>💵</i>হাতে নগদ</button>
 <button class="adminonly" onclick="closeM('moreModal');go('settings')"><i>⚙️</i>সেটিংস</button>
+<button onclick="closeM('moreModal');appLogout()"><i>🚪</i>লগআউট</button>
 </div>
 </div></div>
 <footer>
@@ -560,12 +569,13 @@ function isAdmin(){return !!SESSION&&SESSION.role==='admin'}
 function isViewer(){return !!SESSION&&SESSION.role==='viewer'}
 function requireAdmin(){if(isAdmin())return true;toast('👁️ সাধারণ মোডে পোস্টিং / এডিট / ডিলিট করা যাবে না — Admin লগইন লাগবে');return false}
 function applyLock(){document.body.classList.toggle('locked',!SESSION&&!PUBLIC_FORM&&!QR_HASH);document.body.classList.toggle('viewer',isViewer());document.body.classList.toggle('admin',isAdmin());updateAuthBar()}
-function updateAuthBar(){const u=document.getElementById('authUser');if(!u)return;
- if(isAdmin())u.textContent='👑 Admin লগইন: '+ADMIN_FB_EMAIL+(typeof FBUSER!=='undefined'&&FBUSER?' • সিঙ্ক: '+FBUSER.email:'');
- else if(isViewer())u.textContent='👁️ সাধারণ লগইন: gawsia06 (শুধু দেখা)';
- else u.textContent='লগইন করা নেই';
- const lb=document.getElementById('loginBtn');if(lb)lb.style.display=(isAdmin()&&!(typeof FBUSER!=='undefined'&&FBUSER&&[ADMIN_FB_EMAIL,ADMIN_SYNC_EMAIL].includes(FBUSER.email)))?'':'none';
- const ob=document.getElementById('logoutBtn');if(ob)ob.style.display=SESSION?'':'none'}
+/* Sync UI hide: kono bar/button/lekha nai — header-e sudhu green dot.
+   ok = data pacche/synced (sobuj ✓), busy = data asche/jacche (sobuj pulse),
+   off = ekhono connect hoyni/offline (holud). */
+function setSyncDot(state,flash){const d=document.getElementById('syncDot');if(!d)return;
+ d.classList.remove('ok','busy','off');d.classList.add(state||'off');
+ if(flash){d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')}}
+function updateAuthBar(){if(!SESSION)setSyncDot('off')}
 function goPublicForm(){location.hash='join';location.reload()}
 function appLogin(){const id=(document.getElementById('loginId').value||'').trim().toLowerCase();const pass=document.getElementById('loginPass').value||'';
  const err=document.getElementById('loginErr');const fail=m=>{err.textContent=m;err.style.display='block'};
@@ -581,29 +591,27 @@ function appLogin(){const id=(document.getElementById('loginId').value||'').trim
 function appLogout(){SESSION=null;PENDING_FB=null;localStorage.removeItem(SESSIONKEY);
  if(typeof FBAUTH!=='undefined'&&FBAUTH&&FBUSER)FBAUTH.signOut().catch(()=>{});
  applyLock();go('home');toast('লগআউট হয়েছে')}
-let PENDING_FB=null,FB_LOGIN_TRIES=0,FB_LOGIN_BUSY=false;
-function adminSyncEmails(){let pref='';try{pref=localStorage.getItem('gawsia_admin_sync_email')||''}catch(e){}const all=[ADMIN_SYNC_EMAIL,ADMIN_FB_EMAIL];return pref&&all.includes(pref)?[pref,...all.filter(e=>e!==pref)]:all}
-function fbEmailLogin(role,pass){/* Screen login-er password diyei background-e Firebase auto sign-in.
-   Admin: gawsiaadmin06@gawsia.app (Email/Password) prothome, tarpor Gmail, seshe Google button fallback.
-   Default: gawsia06@gawsia.app — read-only sync. Password memory-tei thake, save hoy na. */
- PENDING_FB={role:role,pass:pass};FB_LOGIN_TRIES=0;tryFbEmailLogin()}
-function tryFbEmailLogin(){if(!PENDING_FB||FB_LOGIN_BUSY)return;
+let PENDING_FB=null,FB_LOGIN_TRIES=0,FB_LOGIN_BUSY=false,FB_LOGIN_NEXT=0;
+function adminSyncEmails(){return[ADMIN_SYNC_EMAIL]}
+function fbEmailLogin(role,pass){/* Screen login-er password diyei background-e auto sign-in, kichu show hobe na.
+   Admin: gawsiaadmin06@gawsia.app, Default: gawsia06@gawsia.app (read-only).
+   Password memory-tei thake, save hoy na. */
+ PENDING_FB={role:role,pass:pass};FB_LOGIN_TRIES=0;FB_LOGIN_NEXT=0;setSyncDot('busy');tryFbEmailLogin()}
+function tryFbEmailLogin(){if(!PENDING_FB||FB_LOGIN_BUSY||Date.now()<FB_LOGIN_NEXT)return;
  if(typeof FBREADY==='undefined'||!FBREADY||!FBAUTH){setSyncStatus('সিঙ্ক লগইন অপেক্ষা করছে — ইন্টারনেট/Firebase চালু হলেই অটো হবে');return}
  const role=PENDING_FB.role,pass=PENDING_FB.pass;
  const emails=role==='admin'?adminSyncEmails():[VIEWER_FB_EMAIL];
- if(FBUSER&&emails.includes(FBUSER.email)){PENDING_FB=null;return}
+ if(FBUSER&&emails.includes(FBUSER.email)){PENDING_FB=null;if(typeof FBLISTENING!=='undefined'&&FBLISTENING)setSyncDot('ok');else if(typeof startListening==='function')startListening();return}
  FB_LOGIN_BUSY=true;setSyncStatus('সিঙ্ক লগইন হচ্ছে…');
  const attempt=i=>{if(i>=emails.length){FB_LOGIN_BUSY=false;fbLoginFailed(role);return}
-  FBAUTH.signInWithEmailAndPassword(emails[i],pass).then(()=>{FB_LOGIN_BUSY=false;PENDING_FB=null;
-   if(role==='admin'){try{localStorage.setItem('gawsia_admin_sync_email',emails[i])}catch(e){}}}).catch(e=>{
+  FBAUTH.signInWithEmailAndPassword(emails[i],pass).then(()=>{FB_LOGIN_BUSY=false;PENDING_FB=null}).catch(e=>{
    if(e&&e.code==='auth/network-request-failed'&&FB_LOGIN_TRIES<5){FB_LOGIN_TRIES++;FB_LOGIN_BUSY=false;
     setSyncStatus('অফলাইন — ইন্টারনেট এলেই সিঙ্ক লগইন অটো হবে');setTimeout(tryFbEmailLogin,3000*FB_LOGIN_TRIES);return}
    attempt(i+1)})};
  attempt(0)}
-function fbLoginFailed(role){PENDING_FB=null;
- if(role==='admin'){setSyncStatus('Admin অটো সিঙ্ক লগইন হয়নি — Firebase-এ '+ADMIN_SYNC_EMAIL+' user + নতুন Rules একবার সেটআপ লাগবে, অথবা উপরে Google বোতাম চাপুন');
-  toast('Admin সিঙ্কের একবারের সেটআপ বাকি — উপরে স্ট্যাটাস দেখুন')}
- else setSyncStatus('সাধারণ মোড সিঙ্ক লগইন হয়নি — Firebase-এ '+VIEWER_FB_EMAIL+' user ও পাসওয়ার্ড ঠিক আছে কিনা চেক করুন')}
+function fbLoginFailed(role){/* Kichu show hobe na — dot holud thakbe, background-e nijei abar try hobe.
+   PENDING_FB rekhe dilam jate setup/internet thik holei refresh chara connect hoy. */
+ FB_LOGIN_NEXT=Date.now()+45000;setSyncStatus('সিঙ্ক অপেক্ষা করছে')}
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const money=n=>'৳ '+bn(Number(n||0).toLocaleString('en-IN'));
@@ -902,14 +910,20 @@ set('delReceiptList',DB.receipts.length?[...DB.receipts].reverse().map(r=>`<div 
 const rcById={};(DB.receipts||[]).forEach(r=>rcById[r.id]=r);
 set('delCashList',DB.cash.length?[...DB.cash].reverse().map(e=>{const r=rcById[e.rcId];const nm=(r&&r.name)||String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';return `<div class="item"><div class="inf"><b>${esc(nm)}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.type==='out'?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'}${r?' • '+bn(rcCode(r)):''}</small></div><span class="amt ${e.type==='out'?'minus':'plus'}">${e.type==='out'?'−':'+'} ${money(e.amt)}</span>${delBtn(`delCashPosting('${e.id}',true)`)}</div>`}).join(''):`<div class="empty">ক্যাশ বইয়ে কোনো পোস্টিং নেই</div>`)}
 function copyRules(){const admin="auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')";const viewer="auth != null && auth.token.email === 'gawsia06@gawsia.app'";const rules={rules:{gawsia:{'.read':admin+' || '+viewer,'.write':admin},gawsia_public:{members:{'.read':admin,'.write':admin,'$id':{'.write':"!data.exists() && newData.hasChildren(['name','mobile'])",'.validate':"newData.hasChildren(['name','mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20",photo:{'.validate':"newData.isString() && newData.val().length <= 300000"},'$other':{'.validate':true}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
-/* FIREBASE BACKEND — Realtime Database + Google login (no secret in the file).
+/* FIREBASE BACKEND — Realtime Database, background auto login (no secret in the file).
    Data lives at gawsia/{receipts,cash,committee,committeeLists,advisors,members,banners,khaats,khaatsOut,meta}.
    Photos attach directly and sync as compressed image data; no Drive link is needed. */
 let FBAPP=null,FBAUTH=null,FBDB=null,FBUSER=null,FBREADY=false,FBAPPLYING=false,FBLISTENING=false,LASTPUSH='',PUSHTIMER=null,FBREFS=[],PUSHING=false,PUSH_QUEUED=false,FB_CONNECTED=false,FBAUTH_WATCHING=false,FB_SDK_LOADING=false;
 const DEVICEID=(()=>{let d=localStorage.getItem('gawsia_device_id');if(!d){d=uid()+Date.now().toString(36);localStorage.setItem('gawsia_device_id',d)}return d})();
 function fbConfig(){return{apiKey:SET.fb.apiKey,authDomain:SET.fb.authDomain,databaseURL:SET.fb.dbUrl,projectId:SET.fb.projectId,storageBucket:SET.fb.bucket,messagingSenderId:SET.fb.sender,appId:SET.fb.appId,measurementId:SET.fb.measure}}
 function isFbAdmin(){return !!FBUSER&&(FBUSER.email===ADMIN_FB_EMAIL||FBUSER.email===ADMIN_SYNC_EMAIL)}
-function setSyncStatus(msg){SET.fbStatus=msg;saveSET();const p=document.getElementById('syncPill');if(p)p.textContent='☁️ '+msg;const s=document.getElementById('fbStatus');if(s)s.textContent='সিঙ্ক স্ট্যাটাস: '+msg;updateAuthBar()}
+function setSyncStatus(msg){/* Status lekha show hobe na — sudhu header-er green dot.
+   Internal record thaklo, UI-te kichu na. */
+ SET.fbStatus=msg;saveSET();
+ if(/সিঙ্ক হয়েছে|সিঙ্ক চালু ✓/.test(msg))setSyncDot('ok',true);
+ else if(/হচ্ছে/.test(msg))setSyncDot('busy');
+ else setSyncDot('off');
+ updateAuthBar()}
 function saveFbConfig(){/* developer-internal; no UI */}
 function loadFirebaseSdk(){if(FB_SDK_LOADING||typeof firebase!=='undefined')return;FB_SDK_LOADING=true;
  const urls=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'];
@@ -924,7 +938,7 @@ function initFirebase(){
   if(!FBAPP){FBAPP=firebase.initializeApp(fbConfig());FBAUTH=firebase.auth();FBDB=firebase.database();
    FBDB.ref('.info/connected').on('value',sn=>{FB_CONNECTED=!!sn.val();
     if(!FB_CONNECTED){if(SESSION)setSyncStatus('অফলাইন — ইন্টারনেট এলেই অটো সিঙ্ক হবে')}
-    else if(isDirty()&&isAdmin()&&isFbAdmin())schedulePush()})}
+    else{if(FBUSER)setSyncDot('busy');if(isDirty()&&isAdmin()&&isFbAdmin())schedulePush()}})}
   FBREADY=true;
   if(FBAUTH_WATCHING){if(PENDING_FB)tryFbEmailLogin();return}
   FBAUTH_WATCHING=true;
@@ -932,24 +946,19 @@ function initFirebase(){
   FBAUTH.onAuthStateChanged(u=>{const prevUid=FBUSER&&FBUSER.uid;FBUSER=u||null;
    if(prevUid!==(FBUSER&&FBUSER.uid)){FBREFS.forEach(r=>{try{r.off()}catch(e){}});FBREFS=[];FBLISTENING=false;PUBLISTENING=false}
    if(FBUSER){if(PENDING_FB&&((PENDING_FB.role==='admin'&&isFbAdmin())||(PENDING_FB.role==='viewer'&&FBUSER.email===VIEWER_FB_EMAIL)))PENDING_FB=null;
-    setSyncStatus(isFbAdmin()?'Admin সিঙ্ক চালু হচ্ছে…':'সাধারণ মোডে সিঙ্ক চালু হচ্ছে (শুধু দেখা)…');startListening();
+    setSyncStatus('সিঙ্ক হচ্ছে…');startListening();
     if(isDirty()&&isAdmin()&&isFbAdmin())schedulePush();
     else if(PENDING_FB)tryFbEmailLogin();
-    else if(SESSION&&SESSION.role==='admin'&&!isFbAdmin())setSyncStatus('Admin সিঙ্ক লগইন বাকি — একবার লগআউট করে আবার Admin লগইন করুন')}
+    else if(SESSION&&SESSION.role==='admin'&&!isFbAdmin())setSyncStatus('সিঙ্ক অপেক্ষা করছে')}
    else if(PENDING_FB)tryFbEmailLogin();
-   else setSyncStatus(SESSION?'সিঙ্ক লগইন বাকি — একবার লগআউট করে আবার লগইন করলেই অটো সিঙ্ক চালু হবে':'লগইন করা নেই — সিঙ্ক বন্ধ')});
+   else setSyncStatus(SESSION?'সিঙ্ক অপেক্ষা করছে':'সিঙ্ক বন্ধ')});
  }catch(e){setSyncStatus('Firebase চালু হয়নি: '+e.message)}}
-function loginGoogle(){if(!isAdmin()){toast('Google সিঙ্ক লগইন শুধু Admin-এর জন্য');return}
- if(!FBREADY){toast('Firebase এখনো চালু হয়নি — ইন্টারনেট চেক করে আবার চেষ্টা করুন');return}
- const prov=new firebase.auth.GoogleAuthProvider();
- FBAUTH.signInWithPopup(prov).catch(e=>{if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))FBAUTH.signInWithRedirect(prov);else toast('লগইন হয়নি: '+e.message)})}
-function logoutGoogle(){appLogout()}
 function sanitizeSync(o){const c=JSON.parse(JSON.stringify(o));['photo','file','img'].forEach(k=>{if(typeof c[k]==='string'&&c[k].startsWith('data:')&&c[k].length>600000)delete c[k]});return c}
 function keyed(arr){const o={};(arr||[]).forEach(x=>{if(x&&x.id)o[x.id]=sanitizeSync(x)});return o}
 function unkeyed(v){if(!v)return[];if(Array.isArray(v))return v.filter(Boolean);return Object.keys(v).sort().map(k=>v[k]).filter(Boolean)}
 function schedulePush(){if(!isAdmin()||FBAPPLYING)return;
- setSyncStatus(navigator.onLine===false?'অফলাইন — পোস্টিং এই ডিভাইসে সেভ হয়েছে, ইন্টারনেট এলেই অটো সিঙ্ক হবে':'সিঙ্ক হচ্ছে…');
- if(!FBREADY||!isFbAdmin())return;/* dirty theke gelo — fb admin login holei auto push hobe */
+ if(!FBREADY||!isFbAdmin()){setSyncStatus('সিঙ্ক অপেক্ষা করছে');return}/* dirty theke gelo — connect holei auto push hobe */
+ setSyncStatus(navigator.onLine===false?'অফলাইন — ইন্টারনেট এলেই অটো সিঙ্ক হবে':'সিঙ্ক হচ্ছে…');
  clearTimeout(PUSHTIMER);PUSHTIMER=setTimeout(pushNow,250)}
 function pushNow(){if(!FBREADY||!isAdmin()||!isFbAdmin())return;
  if(PUSHING){PUSH_QUEUED=true;return}
@@ -963,7 +972,6 @@ function pushNow(){if(!FBREADY||!isAdmin()||!isFbAdmin())return;
  .catch(e=>{PUSHING=false;PUSH_QUEUED=false;
   setSyncStatus('সিঙ্ক ব্যর্থ — অটো আবার চেষ্টা হবে: '+e.message);
   setTimeout(()=>{if(isDirty())schedulePush()},5000)})}
-function syncNow(){if(!isAdmin()||!isFbAdmin()){toast('সিঙ্ক পাঠানো শুধু Admin পারবে');return}pushNow();toast('সিঙ্ক করা হচ্ছে…')}
 let PUBLISTENING=false;
 function listenPublicInbox(){if(PUBLISTENING||!FBDB||!isAdmin()||!isFbAdmin())return;PUBLISTENING=true;
  const pubRef=FBDB.ref('gawsia_public/members');FBREFS.push(pubRef);
@@ -1010,7 +1018,7 @@ function startListening(){if(FBLISTENING||!FBDB||!FBUSER)return;FBLISTENING=true
   if(v.meta&&v.meta.pushId&&v.meta.pushId===LASTPUSH&&!isDirty()){setSyncStatus('সিঙ্ক হয়েছে ✓ '+new Date().toLocaleTimeString('bn-BD'));return}
   if(isAdmin()&&isFbAdmin()&&(isDirty()||hasLocalOnly(v))){applyRemote(v,true);schedulePush();return}
   applyRemote(v,false);setSyncStatus('সিঙ্ক হয়েছে ✓ '+new Date().toLocaleTimeString('bn-BD'));
- },err=>setSyncStatus('সিঙ্ক শুনতে সমস্যা: '+err.message))}
+ },err=>{FBLISTENING=false;setSyncStatus('সিঙ্ক অপেক্ষা করছে');setTimeout(()=>{if(FBUSER)startListening()},10000)})}
 function exportData(){const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(DB));a.download='gausia-committee-backup.json';a.click()}
 function importData(inp){if(!requireAdmin())return;const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=Object.assign(defDB(),JSON.parse(r.result));save();renderAll();toast('Import হয়েছে')}catch(e){toast('ফাইলটি পড়া যায়নি')}};r.readAsText(f)}
 function renderAll(){updateReceiptTypeUI();renderKhaats();renderHome();renderReceipts();renderCash();renderPeople();renderCommitteeLists();renderMembers();renderBanners();fillSettings()}
@@ -1025,6 +1033,7 @@ setTimeout(flushPublicQueue,2500);
 function onOnline(){flushPublicQueue();if(typeof firebase==='undefined')loadFirebaseSdk();else{initFirebase();tryFbEmailLogin();if(isDirty())schedulePush()}}
 window.addEventListener('online',onOnline);
 window.addEventListener('offline',()=>{if(SESSION)setSyncStatus('অফলাইন — ইন্টারনেট এলেই অটো সিঙ্ক হবে')});
+window.addEventListener('online',()=>{if(SESSION&&FBUSER)setSyncDot('busy')});
 setInterval(()=>{flushPublicQueue();if(PENDING_FB)tryFbEmailLogin();if(isDirty()&&isAdmin()&&isFbAdmin()&&!PUSHING)schedulePush()},20000);
 </script>
 </body>

@@ -557,14 +557,14 @@ if(_s&&_s.role==='admin')document.body.classList.add('admin')}catch(e){document.
 <script>
 const DBKEY='gawsia_committee_db_v1',SETKEY='gawsia_committee_settings_v1';
 const JOIN_HEADING='গাউছিয়া কমিটি বাংলাদেশের সাথে যুক্ত হয়ে নিজেকে মানবসেবা ও ক্যাদেরিয়া তরিকায় অন্তর্ভুক্ত করুন।';
-const PUBLIC_FORM=/(?:#|&)(join|memberform)\b/.test(location.hash)||/[?&](form=member|join=1)\b/.test(location.search);
-function formShareUrl(){return location.origin+location.pathname+'#join'}
+let PUBLIC_FORM=/(?:#|&)(join|memberform)\b/.test(location.hash)||/[?&](form=member|join=1)\b/.test(location.search);
+function formShareUrl(){return location.origin+location.pathname+'?form=member'}
 function openMemberForm(){const c=document.getElementById('memberFormCard');if(!c)return;c.classList.add('open');setTimeout(()=>{c.scrollIntoView({behavior:'smooth',block:'start'});const n=document.getElementById('mName');if(n)n.focus({preventScroll:true})},60)}
 async function shareMemberForm(){if(location.protocol==='file:'){toast('ফরম শেয়ার করতে আগে Vercel-এর লাইভ লিংক থেকে ওয়েবসাইট খুলুন');return}const url=formShareUrl();const text=JOIN_HEADING;
  if(navigator.share){try{await navigator.share({title:JOIN_HEADING,text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Heading-সহ ফরমের লিংক কপি হয়েছে — WhatsApp/Messenger-এ পেস্ট করে পাঠান')}
  catch(e){prompt('নিচের heading ও লিংক কপি করে শেয়ার করুন:',text+'\n'+url)}}
-function exitPublicForm(){document.body.classList.remove('public');history.replaceState(null,'',location.pathname);if(!SESSION){applyLock();return}go('home')}
+function exitPublicForm(){PUBLIC_FORM=false;QR_HASH=false;document.body.classList.remove('public');history.replaceState(null,'',location.pathname);if(!SESSION){applyLock();const li=document.getElementById('loginId');if(li)setTimeout(()=>li.focus({preventScroll:true}),80);return}go('home')}
 /* ===== LOGIN SYSTEM =====
    Admin: committee Gmail (asol banan + user-er lekha variant, duitai cholbe) — posting/edit/delete/settings sob parbe.
    Default/viewer: gawsia06 — cash book, rosid shoho sob dekhte parbe, posting/edit/delete/add parbe na, Settings dekhabe na.
@@ -575,7 +575,7 @@ const ADMIN_FB_EMAIL='gawsiacommitte06@gmail.com',ADMIN_SYNC_EMAIL='gawsiaadmin0
 const ADMIN_PASS_HASH='03dd75fc7d08d264',VIEWER_PASS_HASH='6fabc5dba1e002ee';
 function passHash(str){str='gawsia-committee-katakhalikul::'+str;let h1=0xdeadbeef^6,h2=0x41c6ce57^6;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0')}
 let SESSION=null;try{SESSION=JSON.parse(localStorage.getItem(SESSIONKEY))||null;if(SESSION&&!['admin','viewer'].includes(SESSION.role))SESSION=null}catch(e){SESSION=null}
-const QR_HASH=/(?:#|&)(rc|idc)=([A-Za-z0-9\-_]+)/.test(location.hash)||/(?:#|&)id=GCK-\d+/i.test(location.hash);
+let QR_HASH=/(?:#|&)(rc|idc)=([A-Za-z0-9\-_]+)/.test(location.hash)||/(?:#|&)id=GCK-\d+/i.test(location.hash);
 function isAdmin(){return !!SESSION&&SESSION.role==='admin'}
 function isViewer(){return !!SESSION&&SESSION.role==='viewer'}
 function requireAdmin(){if(isAdmin())return true;toast('👁️ সাধারণ মোডে পোস্টিং / এডিট / ডিলিট করা যাবে না — Admin লগইন লাগবে');return false}
@@ -587,7 +587,7 @@ function setSyncDot(state,flash){const d=document.getElementById('syncDot');if(!
  d.classList.remove('ok','busy','off');d.classList.add(state||'off');
  if(flash){d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')}}
 function updateAuthBar(){if(!SESSION)setSyncDot('off')}
-function goPublicForm(){location.hash='join';location.reload()}
+function goPublicForm(){location.href=location.pathname+'?form=member'}
 function appLogin(){const id=(document.getElementById('loginId').value||'').trim().toLowerCase();const pass=document.getElementById('loginPass').value||'';
  const err=document.getElementById('loginErr');const fail=m=>{err.textContent=m;err.style.display='block'};
  if(!id||!pass){fail('আইডি ও পাসওয়ার্ড দুটোই দিন');return}
@@ -596,10 +596,10 @@ function appLogin(){const id=(document.getElementById('loginId').value||'').trim
  else if((id==='gawsia06'||id==='gawsia06@gmail.com')&&passHash(pass)===VIEWER_PASS_HASH)role='viewer';
  if(!role){fail('❌ আইডি বা পাসওয়ার্ড ভুল হয়েছে — আবার চেষ্টা করুন');return}
  err.style.display='none';SESSION={role:role,id:id,ts:Date.now()};localStorage.setItem(SESSIONKEY,JSON.stringify(SESSION));
- document.getElementById('loginPass').value='';applyLock();go('home');
+ PUBLIC_FORM=false;QR_HASH=false;document.body.classList.remove('public');document.getElementById('loginPass').value='';applyLock();go('home');
  toast(role==='admin'?'👑 Admin লগইন হয়েছে — পোস্টিং, এডিট, ডিলিট সব করা যাবে':'👁️ সাধারণ মোডে লগইন হয়েছে — সব দেখতে পারবেন, পোস্টিং দেওয়া যাবে না');
  fbEmailLogin(role,pass)}
-function appLogout(){SESSION=null;PENDING_FB=null;localStorage.removeItem(SESSIONKEY);
+function appLogout(){SESSION=null;PENDING_FB=null;PUBLIC_FORM=false;QR_HASH=false;document.body.classList.remove('public');localStorage.removeItem(SESSIONKEY);
  if(typeof FBAUTH!=='undefined'&&FBAUTH&&FBUSER)FBAUTH.signOut().catch(()=>{});
  applyLock();go('home');toast('লগআউট হয়েছে')}
 let PENDING_FB=null,FB_LOGIN_TRIES=0,FB_LOGIN_BUSY=false,FB_LOGIN_NEXT=0;
@@ -642,10 +642,10 @@ function markDirty(){if(!isAdmin())return;try{localStorage.setItem(DIRTYKEY,Date
 function clearDirty(){try{localStorage.removeItem(DIRTYKEY)}catch(e){}}
 function save(sync=true){localStorage.setItem(DBKEY,JSON.stringify(DB));if(sync){markDirty();if(typeof schedulePush==='function')schedulePush()}}
 function saveSET(){localStorage.setItem(SETKEY,JSON.stringify(SET))}
-function go(v){if(v==='settings'&&!isAdmin()){toast('⚙️ সেটিংস শুধু Admin দেখতে পারবে');v='home'}
+function go(v){if(!SESSION&&!PUBLIC_FORM&&!QR_HASH){applyLock();return}if(v==='settings'&&!isAdmin()){toast('⚙️ সেটিংস শুধু Admin দেখতে পারবে');v='home'}
 document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','memberform','advisor','banner','bank','cash','settings'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
 function closeM(id){document.getElementById(id).classList.remove('on');
- if(QR_HASH&&!SESSION&&!PUBLIC_FORM&&(id==='idModal'||id==='rcModal')){history.replaceState(null,'',location.pathname);document.body.classList.add('locked')}}
+ if(QR_HASH&&!SESSION&&!PUBLIC_FORM&&(id==='idModal'||id==='rcModal')){QR_HASH=false;history.replaceState(null,'',location.pathname);applyLock()}}
 function openM(id){document.getElementById(id).classList.add('on')}
 function driveView(url){if(!url)return'';const m=String(url).match(/\/d\/([^/]+)/)||String(url).match(/[?&]id=([^&]+)/);return m?('https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800'):url}
 function imgSrc(p){if(!p||typeof p!=='string')return'';if(p.startsWith('data:')||p.startsWith('http'))return p.startsWith('http')?driveView(p):p;return p}
@@ -667,7 +667,7 @@ function renderKhaats(hlName,hlType){const mk=(list,type)=>list.map((k,i)=>`<spa
 function delKhaat(i,type){if(!requireAdmin())return;khaatListFor(type||'in').splice(i,1);save();khaatOptions();renderKhaats()}
 function fmtDate(d){if(!d)return'';try{return new Date(d+'T00:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})}catch(e){return bn(d)}}
 function renderHome(){const b=balances();balBank.textContent=money(b.bank);balCash.textContent=money(b.cash);balTotal.textContent=money(b.total);bankBal2.textContent=money(b.bank);cashBal2.textContent=money(b.cash);
-const bnAct=DB.banners.find(x=>x.id===DB.activeBanner);homeBanner.innerHTML=bnAct?`<img src="${esc(imgSrc(bnAct.img))}" alt="ব্যানার">`:`<div class="ph">📢 এখনো কোনো ব্যানার পোস্ট করা হয়নি<br><small>ব্যানার অপশন থেকে পোস্ট করুন</small></div>`;
+const bnAct=DB.banners.find(x=>x.id===DB.activeBanner)||DB.banners[DB.banners.length-1];homeBanner.innerHTML=bnAct?`<img src="${esc(imgSrc(bnAct.img))}" alt="ব্যানার">`:`<div class="ph">📢 এখনো কোনো ব্যানার পোস্ট করা হয়নি<br><small>ব্যানার অপশন থেকে পোস্ট করুন</small></div>`;
 const rec=[...DB.cash].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
 homeRecent.innerHTML=rec.length?rec.map(cashItem).join(''):`<div class="empty">এখনো কোনো লেনদেন নেই</div>`}
 function cashItem(e){const out=e.type==='out';return `<div class="item" style="cursor:pointer" title="এই টাকার রশিদ (ভাউচার) খুলুন" onclick="openCashReceipt('${e.id}')"><div class="inf"><b>${esc(e.desc||e.khaat||'')}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'} • ${out?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'} • 🧾 রশিদ খুলতে চাপ দিন</small></div><span class="amt ${out?'minus':'plus'}">${out?'−':'+'} ${money(e.amt)}</span><span style="color:var(--g);font-weight:800;font-size:18px">›</span></div>`}
@@ -1018,7 +1018,7 @@ function applyRemote(v,localWins){FBAPPLYING=true;
  if(rk)DB.khaats=localWins?[...new Set([...(DB.khaats||[]),...rk])]:rk;
  if(rko)DB.khaatsOut=localWins?[...new Set([...(DB.khaatsOut||[]),...rko])]:rko;
  if(v.meta&&v.meta.seq)DB.seq={receipt:Math.max(DB.seq.receipt||0,v.meta.seq.receipt||0),member:Math.max(DB.seq.member||0,v.meta.seq.member||0)};
- if(v.meta&&v.meta.activeBanner&&(!localWins||!DB.activeBanner))DB.activeBanner=v.meta.activeBanner;
+ if(v.meta&&v.meta.activeBanner&&(!localWins||!DB.activeBanner))DB.activeBanner=v.meta.activeBanner; if(DB.banners.length&&!DB.banners.some(x=>x.id===DB.activeBanner))DB.activeBanner=DB.banners[DB.banners.length-1].id;
  migrateLegacyCash();localStorage.setItem(DBKEY,JSON.stringify(DB));FBAPPLYING=false;renderAll()}
 function hasLocalOnly(v){const pairs=[[v.receipts,DB.receipts],[v.cash,DB.cash],[v.committee,DB.committee],[v.committeeLists,DB.committeeLists],[v.advisors,DB.advisors],[v.members,DB.members],[v.banners,DB.banners]];
  return pairs.some(([r,l])=>{const ids={};unkeyed(r).forEach(x=>ids[x.id]=1);return (l||[]).some(x=>x&&x.id&&!ids[x.id])})}

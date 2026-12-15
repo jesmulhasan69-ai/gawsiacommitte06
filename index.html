@@ -21,7 +21,7 @@ body{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;backgr
 header{flex:none;background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;padding:18px 16px 20px;border-radius:0 0 22px 22px;text-align:center}
 header h1{font-size:21px;line-height:1.35}
 header .branch{font-size:15px;opacity:.92;margin-top:2px}
-header .slogan{font-size:12.5px;margin-top:7px;background:rgba(255,255,255,.14);display:inline-block;padding:5px 10px;border-radius:20px;line-height:1.5}
+header .slogan{font-size:12.5px;margin-top:7px;background:linear-gradient(135deg,#1565c0,#0d47a1);border:1px solid rgba(255,255,255,.35);color:#fff;display:inline-block;padding:5px 10px;border-radius:20px;line-height:1.5}
 main{max-width:560px;width:100%;margin:0 auto;padding:14px 14px 24px;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .view{display:none}.view.on{display:block}
 h2.t{font-size:19px;margin:6px 0 12px;display:flex;align-items:center;gap:8px}
@@ -525,7 +525,7 @@ if(_s&&_s.role==='admin')document.body.classList.add('admin')}catch(e){document.
 <button onclick="closeM('moreModal');go('cashbook')"><i>📒</i>ক্যাশ বই</button>
 <button onclick="closeM('moreModal');go('committee')"><i>👥</i>অনুমোদিত কমিটি তালিকা</button>
 <button onclick="closeM('moreModal');go('memberform')"><i>📝</i>সদস্য ফরম</button>
-<button onclick="closeM('moreModal');go('expat')"><i>✈️</i>প্রবাসী সদস্য</button>
+<button onclick="closeM('moreModal');go('advisor')"><i>🎖️</i>উপদেষ্টা</button>
 <button onclick="closeM('moreModal');go('banner')"><i>🖼️</i>ব্যানার</button>
 <button onclick="closeM('moreModal');go('bank')"><i>🏦</i>ব্যাংক হিসাব</button>
 <button onclick="closeM('moreModal');go('cash')"><i>💵</i>হাতে নগদ</button>
@@ -537,7 +537,7 @@ if(_s&&_s.role==='admin')document.body.classList.add('admin')}catch(e){document.
 <button data-nav="home" class="on" onclick="go('home')"><i>🏠</i>হোম</button>
 <button data-nav="members" onclick="go('members')"><i>📋</i>সদস্য তালিকা</button>
 <div class="scanwrap"><button id="scanBtn" onclick="startScan()" title="QR স্ক্যান" aria-label="QR স্ক্যান">📷</button><span>QR স্ক্যান</span></div>
-<button data-nav="advisor" onclick="go('advisor')"><i>🎖️</i>উপদেষ্টা</button>
+<button data-nav="expat" onclick="go('expat')"><i>✈️</i>প্রবাসী সদস্য</button>
 <button data-nav="more" onclick="openM('moreModal')"><i>☰</i>আরও</button>
 </footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -632,7 +632,7 @@ function clearDirty(){try{localStorage.removeItem(DIRTYKEY)}catch(e){}}
 function save(sync=true){localStorage.setItem(DBKEY,JSON.stringify(DB));if(sync){markDirty();if(typeof schedulePush==='function')schedulePush()}}
 function saveSET(){localStorage.setItem(SETKEY,JSON.stringify(SET))}
 function go(v){if(v==='settings'&&!isAdmin()){toast('⚙️ সেটিংস শুধু Admin দেখতে পারবে');v='home'}
-document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','memberform','expat','banner','bank','cash','settings'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
+document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','memberform','advisor','banner','bank','cash','settings'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
 function closeM(id){document.getElementById(id).classList.remove('on');
  if(QR_HASH&&!SESSION&&!PUBLIC_FORM&&(id==='idModal'||id==='rcModal')){history.replaceState(null,'',location.pathname);document.body.classList.add('locked')}}
 function openM(id){document.getElementById(id).classList.add('on')}

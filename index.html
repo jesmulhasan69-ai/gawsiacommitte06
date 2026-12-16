@@ -392,6 +392,68 @@ body:not(.admin) .logoutonly{display:none!important}
  .np-org{font-size:22px}.np-logo{width:66px;height:66px}
 }
 </style>
+<style>
+/* ===== SMART POLISH + CASH BOOK TABLE + MEMBER EDIT + UNIQUE NOTICE PAD ===== */
+body{background:linear-gradient(180deg,#e9f5ee,#f2f7f4 240px)}
+.card,.item,.bal,.notice-board,.notice-card{box-shadow:0 4px 16px rgba(4,92,49,.07)}
+.btn{background:linear-gradient(135deg,var(--gd),var(--g));box-shadow:0 6px 16px rgba(7,134,71,.25);transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn.alt{background:#fff;box-shadow:none}
+.grid button{box-shadow:0 3px 10px rgba(4,92,49,.06);transition:transform .12s,border-color .12s}
+.grid button:active{transform:scale(.96);border-color:var(--g)}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(7,134,71,.16)}
+.icobtn{transition:transform .12s}.icobtn:active{transform:scale(.94)}
+h2.t{color:var(--gd)}
+.icobtn.editb{color:#b26a00;border-color:#f0d48a;background:#fffaf0;font-weight:800}
+.icobtn.delb{color:#c0392b;border-color:#f3c6c0;background:#fff5f4;font-weight:800}
+/* Cash book: Ashar Alo-r moto full details table, mobile-e side scroll, sticky header */
+.cb-wrap{overflow:auto;max-height:72dvh;-webkit-overflow-scrolling:touch}
+table.cb{min-width:900px}
+table.cb thead th{position:sticky;top:0;z-index:3;box-shadow:0 2px 0 rgba(245,168,0,.9)}
+table.cb td.dt{min-width:92px;color:var(--ink)}
+table.cb td.rcno{white-space:nowrap;font-weight:800;color:#1565c0}
+table.cb th.act,table.cb td.act{text-align:center;white-space:nowrap}
+table.cb tbody tr:nth-child(even){background:#f7fbf8}
+table.cb tfoot td{position:sticky;bottom:0;z-index:2}
+.medbadge{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.4}
+.medbadge.cash{background:#e6f5ec;border:1px solid #9fd8b8;color:var(--gd)}
+.medbadge.bank{background:#e3f0fd;border:1px solid #a9c8f5;color:#0d47a1}
+.actbtns{display:inline-flex;gap:5px;justify-content:center}
+.actbtn{border:1.5px solid var(--line);background:#fff;border-radius:9px;width:34px;height:34px;font-size:15px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.actbtn.view{color:#1565c0;border-color:#bcd6f7;background:#f2f8ff}
+.actbtn.edit{color:#b26a00;border-color:#f0d48a;background:#fffaf0}
+.actbtn.del{color:#c0392b;border-color:#f3c6c0;background:#fff5f4}
+.actbtn:active{transform:scale(.92)}
+/* Member list edit/delete */
+.mem-item{align-items:flex-start}
+.mem-actions{display:flex;flex-direction:column;gap:6px;flex:none}
+.mem-actions .icobtn{font-weight:800;padding:7px 10px;white-space:nowrap}
+.pendchip{background:#fff3cd;border:1px solid #f0d48a;color:#7a5200}
+#mePreview{width:110px;height:110px;object-fit:cover;display:none;border-radius:50%;border:3px solid var(--g);margin:10px auto 0}
+.me-code{text-align:center;font-weight:800;color:var(--gd);background:var(--gl);border:1px solid #bfe6d2;border-radius:12px;padding:9px;margin-bottom:4px}
+/* Notice pad: screenshot-er moto unique official pad, Gausia green/logo */
+.notice-card{border-left:5px solid var(--g)}
+.notice-pad{border:2.5px solid var(--gd);border-radius:14px;padding:26px 22px 18px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #f5a800,inset 0 0 0 8px #fff,inset 0 0 0 9px rgba(4,92,49,.35)}
+.np-wm{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);opacity:.07;pointer-events:none}
+.np-wm .glogo{width:250px;height:250px;display:block}
+.np-toporn{text-align:center;color:var(--gold);letter-spacing:8px;font-size:13px;line-height:1;margin-bottom:8px;position:relative}
+.np-head,.np-meta,.np-label,.np-title,.np-body,.np-signwrap,.np-foot{position:relative}
+.np-logo{width:86px;height:86px}
+.np-org{font-size:26px}
+.np-branch{display:inline-block;background:var(--gl);border:1px solid #bfe6d2;border-radius:999px;padding:2px 16px;margin-top:5px}
+.np-rule{border-top:3.5px solid var(--gd);box-shadow:0 3px 0 -1px var(--gold);margin:16px 0 12px}
+.np-meta{font-size:14px}
+.np-label span{border:1.5px solid var(--gd);background:var(--gl);color:var(--gd);padding:6px 24px;font-size:16px}
+.np-title{font-size:21px}
+.np-body{font-size:16px;line-height:1.95}
+.np-signwrap{align-items:flex-end;gap:14px}
+.np-sign{flex:1;min-width:0}
+.np-seal{width:92px;height:92px;flex:none;border:3px double var(--gold);border-radius:50%;color:var(--gd);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;line-height:1.45;transform:rotate(-8deg);background:radial-gradient(circle,#fff 55%,#e6f5ec 100%);padding:6px;text-align:center}
+.np-seal .glogo{width:32px;height:32px}
+@media(max-width:420px){.np-org{font-size:23px}.np-title{font-size:19px}.notice-pad{padding:22px 16px 16px}.np-seal{width:78px;height:78px}}
+@media print{.np-org{font-size:24px}.np-seal{width:80px;height:80px}}
+</style>
 </head>
 <body>
 <script>/* public site: login charai khulbe; sudhu Admin session thakle admin class */
@@ -467,11 +529,11 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button class="btn" id="rSaveBtn" onclick="saveReceipt()">রশিদ তৈরি করুন</button>
 </div>
 <div class="loginonly" style="margin-bottom:12px"><button class="btn alt" style="margin-top:0" onclick="openAdminLogin()">🔐 Admin লগইন</button></div>
-<h2 class="t">রশিদের তালিকা</h2><div id="receiptList"></div>
+<h2 class="t">রশিদের তালিকা</h2><input id="rcSearch" placeholder="🔍 নাম/খাত/রশিদ নং দিয়ে খুঁজুন" oninput="renderReceipts()" style="margin-bottom:12px"><div id="receiptList"></div>
 </section>
 <!-- CASHBOOK -->
 <section class="view" id="v-cashbook">
-<h2 class="t">📒 ক্যাশ বই — Dr / Cr / Balance</h2>
+<h2 class="t">📒 ক্যাশ বই — আদায় / খরচ / ব্যালেন্স</h2>
 <div class="card adminonly">
 <button class="btn adminonly" onclick="go('receipt')">🧾 নতুন রশিদ তৈরি করুন</button>
 </div>
@@ -480,7 +542,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button class="icobtn" data-cashfilter="cash" onclick="setCashFilter('cash')">হাতে নগদ</button>
 <button class="icobtn" data-cashfilter="bank" onclick="setCashFilter('bank')">ব্যাংক</button>
 </div>
-<div id="cashSummary"></div>
+<div class="cb-scope" id="cashScope"></div><div id="cashSummary"></div>
 <div id="cashList"></div>
 </section>
 <!-- COMMITTEE -->
@@ -534,31 +596,31 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 </section>
 <!-- MEMBERS -->
 <section class="view" id="v-members">
-<h2 class="t">📋 সদস্য তালিকা</h2>
+<h2 class="t">📋 সদস্য তালিকা <span class="chip" id="memberCount"></span></h2>
 <input id="memSearch" placeholder="🔍 নাম/নম্বর দিয়ে খুঁজুন" oninput="renderMembers()" style="margin-bottom:12px">
 <div id="memberList"></div>
 </section>
 <!-- EXPAT -->
 <section class="view" id="v-expat">
-<h2 class="t">✈️ প্রবাসী সদস্য</h2>
+<h2 class="t">✈️ প্রবাসী সদস্য <span class="chip" id="expatCount"></span></h2>
 <div id="expatList"></div>
 </section>
 <!-- MOHILA -->
 <section class="view" id="v-mohila">
-<h2 class="t">🧕 মহিলা সদস্য</h2>
+<h2 class="t">🧕 মহিলা সদস্য <span class="chip" id="mohilaCount"></span></h2>
 <div id="mohilaList"></div>
 </section>
 <!-- BANK -->
 <section class="view" id="v-bank">
 <h2 class="t">🏦 ব্যাংক হিসাব</h2>
 <div class="bal"><span>বর্তমান ব্যাংক ব্যালেন্স (Balance)</span><b id="bankBal2">৳ ০</b></div>
-<div id="bankList" style="margin-top:10px"></div>
+<div class="cb-scope" id="bankScope" style="margin-top:10px"></div><div id="bankList"></div>
 </section>
 <!-- CASH -->
 <section class="view" id="v-cash">
 <h2 class="t">💵 হাতে নগদ</h2>
 <div class="bal"><span>বর্তমান হাতে নগদ (Balance)</span><b id="cashBal2">৳ ০</b></div>
-<div id="cashOnlyList" style="margin-top:10px"></div>
+<div class="cb-scope" id="cashOnlyScope" style="margin-top:10px"></div><div id="cashOnlyList"></div>
 </section>
 <!-- NOTICE -->
 <section class="view" id="v-notice">
@@ -607,14 +669,14 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div id="khaatListOut" style="margin-top:6px"></div>
 </div>
 <div class="card">
-<h3 style="margin-bottom:6px">🗑️ ডিলিট অপশন — শুধু সেটিংস থেকে</h3>
-<label>👥 সদস্য ডিলিট করুন</label>
+<h3 style="margin-bottom:6px">✏️ এডিট / 🗑️ ডিলিট অপশন</h3>
+<label>👥 সদস্য এডিট / ডিলিট করুন</label>
 <div id="delMemberList"></div>
-<label style="margin-top:18px">🌟 উপদেষ্টা ডিলিট করুন</label>
+<label style="margin-top:18px">🌟 উপদেষ্টা এডিট / ডিলিট করুন</label>
 <div id="delAdvisorList"></div>
-<label style="margin-top:18px">🧾 রশিদ / ভাউচার ডিলিট করুন</label>
+<label style="margin-top:18px">🧾 রশিদ / ভাউচার এডিট / ডিলিট করুন</label>
 <div id="delReceiptList"></div>
-<label style="margin-top:18px">📒 ক্যাশ বুক পোস্টিং ডিলিট করুন</label>
+<label style="margin-top:18px">📒 ক্যাশ বুক পোস্টিং এডিট / ডিলিট করুন</label>
 <div id="delCashList"></div>
 </div>
 </section>
@@ -635,6 +697,25 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button class="x noprint" onclick="closeM('idModal')">✕</button>
 <div id="idWrap"></div>
 <button class="btn noprint" onclick="downloadID()">⬇️ কার্ড ডাউনলোড (PNG)</button>
+</div></div>
+<!-- MEMBER EDIT MODAL (Admin only) -->
+<div class="modal" id="memberEditModal"><div class="sheet">
+<button class="x" onclick="closeM('memberEditModal')">✕</button>
+<h3>✏️ সদস্যের তথ্য এডিট করুন</h3>
+<div class="me-code" id="meCode"></div>
+<label>নাম *</label><input id="meName" placeholder="পুরো নাম">
+<label>পিতার নাম</label><input id="meFather" placeholder="পিতার নাম">
+<label>মোবাইল *</label><input id="meMobile" placeholder="01XXXXXXXXX">
+<label>ইমেইল</label><input id="meEmail" placeholder="example@gmail.com">
+<label>ঠিকানা</label><textarea id="meAddr" rows="2" placeholder="ঠিকানা"></textarea>
+<label>যোগদানের তারিখ</label><input id="meJoin" type="date">
+<label>সদস্যের ধরন</label><select id="meType" onchange="document.getElementById('meCountryWrap').style.display=this.value==='probasi'?'block':'none'"><option value="bangladeshi">বাংলাদেশি</option><option value="probasi">প্রবাসী</option><option value="mohila">মহিলা সদস্য</option></select>
+<div id="meCountryWrap" style="display:none"><label>দেশের নাম লিখুন *</label><input id="meCountry" placeholder="যেমন: সৌদি আরব"></div>
+<label>ছবি বদলাতে চাইলে নতুন ছবি attach করুন</label><input id="mePhoto" type="file" accept="image/*" onchange="previewMemberEditPic(this)">
+<img id="mePreview" alt="সদস্যের ছবির প্রিভিউ">
+<button class="btn" id="meSaveBtn" onclick="saveMemberEdit()">💾 সেভ করুন — ID কার্ডও আপডেট হবে</button>
+<button class="btn alt" onclick="closeM('memberEditModal')">বাতিল</button>
+<button class="btn alt" style="color:#c0392b;border-color:#f3c6c0" onclick="delMemberFromEdit()">🗑️ এই সদস্য ডিলিট করুন</button>
 </div></div>
 <!-- NOTICE PAD MODAL -->
 <div class="modal" id="noticeModal"><div class="sheet" id="noticeSheet"></div></div>
@@ -684,7 +765,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const DBKEY='gawsia_committee_db_v1',SETKEY='gawsia_committee_settings_v1';
-const APP_VERSION='20261216i';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
+const APP_VERSION='20261216j';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
 const IN_APP_BROWSER=/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent||'');
 function openInChrome(){const u=location.origin+location.pathname+'?v='+APP_VERSION+'-'+Date.now()+(PUBLIC_FORM?'&form=member':'');
  if(/Android/i.test(navigator.userAgent)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
@@ -821,10 +902,27 @@ let rcNo=0;if(typeof nextNumber==='function'&&typeof isFbAdmin==='function'&&isF
 DB.receipts.push(rc);DB.cash.push({id:uid(),type,desc:'রশিদ: '+name,khaat,amt,med,date,rcId:rc.id});
 save();rName.value=rAddr.value=rAmt.value='';renderAll();toast('রশিদ তৈরি হয়েছে');showReceipt(rc.id)}finally{SAVING_RECEIPT=false}}
 function editReceiptFn(id){if(!requireAdmin())return;const r=DB.receipts.find(x=>x.id===id);if(!r)return;editReceipt=id;go('receipt');rType.value=r.type||'in';updateReceiptTypeUI(r.khaat);rName.value=r.name;rAddr.value=r.addr||'';rKhaat.value=r.khaat;rAmt.value=r.amt;rMed.value=r.med;rDate.value=r.date||today();rSaveBtn.textContent='আপডেট করুন — ক্যাশ বইও বদলে যাবে';window.scrollTo(0,0)}
-function renderReceipts(){receiptList.innerHTML=DB.receipts.length?[...DB.receipts].reverse().map(r=>`<div class="item"><div class="inf"><b>${bn(rcCode(r))} — ${esc(r.name)}</b><small>তারিখ: ${fmtDate(r.date)}${r.addr?` • ঠিকানা: ${esc(r.addr)}`:''} • খাত: ${esc(r.khaat)} • ${r.type==='out'?'প্রদান/খরচ':'গ্রহণ/জমা'} • ${r.type==='out'?'প্রদানের মাধ্যম':'জমার মাধ্যম'}: ${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</small></div><span class="amt ${r.type==='out'?'minus':'plus'}">${r.type==='out'?'−':'+'} ${money(r.amt)}</span><button class="icobtn" onclick="showReceipt('${r.id}')">দেখুন</button><button class="icobtn adminonly" onclick="editReceiptFn('${r.id}')">✏️</button></div>`).join(''):`<div class="empty">কোনো রশিদ নেই</div>`}
-function requireSettingsDelete(ok){if(!isAdmin()){toast('ডিলিট শুধু Admin সেটিংস থেকে করতে পারবে');return false}if(ok===true)return true;toast('ডিলিট শুধু সেটিংস থেকে করা যাবে');go('settings');return false}
-function delReceipt(id,fromSettings){if(!requireSettingsDelete(fromSettings))return;const r=DB.receipts.find(x=>x.id===id);if(!confirm('রশিদ/ভাউচার '+(r?bn(rcCode(r))+' — '+r.name:'')+' ও এর ক্যাশ বুক পোস্টিং মুছে যাবে। নিশ্চিত?'))return;DB.receipts=DB.receipts.filter(x=>x.id!==id);DB.cash=DB.cash.filter(c=>c.rcId!==id);save();renderAll();toast('রশিদ/ভাউচার ডিলিট হয়েছে')}
-function delCashPosting(id,fromSettings){if(!requireSettingsDelete(fromSettings))return;const e=DB.cash.find(x=>x.id===id);if(!e)return;const r=e.rcId?DB.receipts.find(x=>x.id===e.rcId):null;if(!confirm(r?'ক্যাশ বুক পোস্টিং ও এর সংযুক্ত রশিদ/ভাউচার ('+bn(rcCode(r))+' — '+r.name+') মুছে যাবে। নিশ্চিত?':'ক্যাশ বুক পোস্টিংটি মুছে যাবে। নিশ্চিত?'))return;DB.cash=DB.cash.filter(x=>x.id!==id);if(e.rcId)DB.receipts=DB.receipts.filter(x=>x.id!==e.rcId);save();renderAll();toast('ক্যাশ বুক পোস্টিং ডিলিট হয়েছে')}
+function renderReceipts(){const qEl=document.getElementById('rcSearch');const q=normDigits(qEl?qEl.value||'':'').trim().toLowerCase();
+const list=[...DB.receipts].reverse().filter(r=>!q||(r.name||'').toLowerCase().includes(q)||(r.khaat||'').toLowerCase().includes(q)||(r.addr||'').toLowerCase().includes(q)||rcCode(r).toLowerCase().includes(q)||normDigits(rcCode(r)).includes(q));
+receiptList.innerHTML=list.length?list.map(r=>`<div class="item"><div class="inf"><b>${bn(rcCode(r))} — ${esc(r.name)}</b><small>তারিখ: ${fmtDate(r.date)}${r.addr?` • ঠিকানা: ${esc(r.addr)}`:''} • খাত: ${esc(r.khaat)} • ${r.type==='out'?'প্রদান/খরচ':'গ্রহণ/জমা'} • ${r.type==='out'?'প্রদানের মাধ্যম':'জমার মাধ্যম'}: ${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</small></div><span class="amt ${r.type==='out'?'minus':'plus'}">${r.type==='out'?'−':'+'} ${money(r.amt)}</span><button class="icobtn" onclick="showReceipt('${r.id}')">দেখুন</button><button class="icobtn editb adminonly" title="এডিট" onclick="editReceiptFn('${r.id}')">✏️</button><button class="icobtn delb adminonly" title="ডিলিট" onclick="delReceipt('${r.id}')">🗑️</button></div>`).join(''):`<div class="empty">${DB.receipts.length?'মিল পাওয়া যায়নি':'কোনো রশিদ নেই'}</div>`}
+function requireSettingsDelete(){return requireAdmin()}/* ekhon Admin list thekei edit/delete parbe, confirm shoho */
+function delReceipt(id){if(!requireAdmin())return;const r=DB.receipts.find(x=>x.id===id);if(!r)return;
+if(!confirm('রশিদ/ভাউচার '+bn(rcCode(r))+' — '+r.name+' ('+money(r.amt)+') ও এর ক্যাশ বুক পোস্টিং মুছে যাবে।\nব্যালেন্সও বদলে যাবে। নিশ্চিত?'))return;
+DB.receipts=DB.receipts.filter(x=>x.id!==id);DB.cash=DB.cash.filter(c=>c.rcId!==id);
+if(editReceipt===id){editReceipt=null;rSaveBtn.textContent='রশিদ তৈরি করুন'}
+save();renderAll();toast('রশিদ/ভাউচার ডিলিট হয়েছে')}
+function delCashPosting(id){if(!requireAdmin())return;const e=DB.cash.find(x=>x.id===id);if(!e)return;
+const r=e.rcId?DB.receipts.find(x=>x.id===e.rcId):null;
+if(!confirm((r?'ক্যাশ বুক পোস্টিং ও এর সংযুক্ত রশিদ/ভাউচার ('+bn(rcCode(r))+' — '+r.name+', '+money(e.amt)+') মুছে যাবে।':'ক্যাশ বুক পোস্টিংটি ('+money(e.amt)+') মুছে যাবে।')+'\nব্যালেন্সও বদলে যাবে। নিশ্চিত?'))return;
+DB.cash=DB.cash.filter(x=>x.id!==id);if(e.rcId)DB.receipts=DB.receipts.filter(x=>x.id!==e.rcId);
+if(r&&editReceipt===r.id){editReceipt=null;rSaveBtn.textContent='রশিদ তৈরি করুন'}
+save();renderAll();toast('ক্যাশ বুক পোস্টিং ডিলিট হয়েছে')}
+function editCashEntry(cashId){if(!requireAdmin())return;const e=(DB.cash||[]).find(x=>x.id===cashId);if(!e)return;
+const r=(DB.receipts||[]).find(x=>x.id===e.rcId);if(r){editReceiptFn(r.id);return}
+/* purono entry-te rosid na thakle entry-r totho diye rosid baniye edit khulbe, save-e cash book-o update hobe */
+const nm=String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';
+const rc={id:uid(),no:0,name:nm,addr:'',khaat:e.khaat||'',amt:e.amt,med:e.med||'cash',date:e.date||today(),type:e.type||'in'};
+DB.receipts.push(rc);e.rcId=rc.id;save();editReceiptFn(rc.id)}
 function rcCode(r){return (r&&Number(r.no)>0)?'GCK-R-'+String(r.no).padStart(4,'0'):'GCK-R-অপেক্ষমাণ'}
 const BNW=['শূন্য','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়','দশ','এগারো','বারো','তেরো','চৌদ্দ','পনেরো','ষোলো','সতেরো','আঠারো','ঊনিশ','বিশ','একুশ','বাইশ','তেইশ','চব্বিশ','পঁচিশ','ছাব্বিশ','সাতাশ','আঠাশ','ঊনত্রিশ','ত্রিশ','একত্রিশ','বত্রিশ','তেত্রিশ','চৌত্রিশ','পঁয়ত্রিশ','ছত্রিশ','সাঁইত্রিশ','আটত্রিশ','ঊনচল্লিশ','চল্লিশ','একচল্লিশ','বিয়াল্লিশ','তেতাল্লিশ','চুয়াল্লিশ','পঁয়তাল্লিশ','ছেচল্লিশ','সাতচল্লিশ','আটচল্লিশ','ঊনপঞ্চাশ','পঞ্চাশ','একান্ন','বাহান্ন','তিপ্পান্ন','চুয়ান্ন','পঞ্চান্ন','ছাপ্পান্ন','সাতান্ন','আটান্ন','ঊনষাট','ষাট','একষট্টি','বাষট্টি','তেষট্টি','চৌষট্টি','পঁয়ষট্টি','ছেষট্টি','সাতষট্টি','আটষট্টি','ঊনসত্তর','সত্তর','একাত্তর','বাহাত্তর','তিয়াত্তর','চুয়াত্তর','পঁচাত্তর','ছিয়াত্তর','সাতাত্তর','আটাত্তর','ঊনআশি','আশি','একাশি','বিরাশি','তিরাশি','চুরাশি','পঁচাশি','ছিয়াশি','সাতাশি','আটাশি','ঊননব্বই','নব্বই','একানব্বই','বিরানব্বই','তিরানব্বই','চুরানব্বই','পঁচানব্বই','ছিয়ানব্বই','সাতানব্বই','আটানব্বই','নিরানব্বই'];
 function bnWords(n){n=Math.floor(Math.abs(Number(n)||0));if(!n)return BNW[0];const p=[];const cr=Math.floor(n/1e7);n%=1e7;const lk=Math.floor(n/1e5);n%=1e5;const th=Math.floor(n/1e3);n%=1e3;const hd=Math.floor(n/100);const rs=n%100;if(cr)p.push(bnWords(cr)+' কোটি');if(lk)p.push(BNW[lk]+' লক্ষ');if(th)p.push(BNW[th]+' হাজার');if(hd)p.push(BNW[hd]+' শত');if(rs)p.push(BNW[rs]);return p.join(' ')}
@@ -917,38 +1015,47 @@ showReceiptData({id:'cash-'+e.id,no:0,name:nm,addr:'',khaat:e.khaat||'—',amt:e
 function ledgerHTML(list,emptyMsg){const L=ledgerCalc(list);const rcById={};(DB.receipts||[]).forEach(r=>rcById[r.id]=r);
 const body=L.rows.length?L.rows.map(({e,amt,bal})=>{const r=rcById[e.rcId];const out=e.type==='out';
 const nm=(r&&r.name)||String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';
+const addr=(r&&r.addr)||'';
 const khaat=e.khaat||(r&&r.khaat)||'—';
-const sub=`${e.med==='bank'?'🏦 ব্যাংক':'💵 হাতে নগদ'}${r?' • '+bn(rcCode(r)):''}`;
 return `<tr class="click" title="এই টাকার রশিদ (ভাউচার) খুলুন" onclick="openCashReceipt('${e.id}')">
-<td class="dt" title="${esc(fmtDate(e.date))}">${fmtDateShort(e.date)}</td>
-<td><span class="nm">${esc(nm)}</span><span class="sub">${sub}</span></td>
-<td class="khaat"><span class="kpill ${out?'out':'in'}">${esc(khaat)}</span><span class="sub">${out?'প্রদান / খরচ':'গ্রহণ / জমা'}</span></td>
-<td class="num ${out?'dr':'dash'}">${out?fmtNum(amt):'—'}</td>
+<td class="dt" title="${esc(bn(e.date||''))}">${fmtDate(e.date)||'—'}</td>
+<td class="rcno">${r?esc(bn(rcCode(r))):'—'}<span class="sub">${out?'প্রদান':'গ্রহণ'}</span></td>
+<td><span class="medbadge ${e.med==='bank'?'bank':'cash'}">${e.med==='bank'?'🏦 ব্যাংক (Bank)':'💵 নগদ (Cash)'}</span></td>
+<td><span class="nm">${esc(nm)}</span>${addr?`<span class="sub">📍 ${esc(addr)}</span>`:''}</td>
+<td class="khaat"><span class="kpill ${out?'out':'in'}">${esc(khaat)}</span><span class="sub">${out?'খরচ / প্রদান (Dr)':'আদায় / গ্রহণ (Cr)'}</span></td>
 <td class="num ${out?'dash':'cr'}">${out?'—':fmtNum(amt)}</td>
-<td class="num balc${bal<0?' neg':''}">${fmtNum(bal)}</td></tr>`}).join('')
-:`<tr><td colspan="6"><div class="empty">${emptyMsg}</div></td></tr>`;
+<td class="num ${out?'dr':'dash'}">${out?fmtNum(amt):'—'}</td>
+<td class="num balc${bal<0?' neg':''}">${fmtNum(bal)}</td>
+<td class="act"><span class="actbtns"><button class="actbtn view" title="রশিদ দেখুন" aria-label="রশিদ দেখুন" onclick="event.stopPropagation();openCashReceipt('${e.id}')">🧾</button><button class="actbtn edit adminonly" title="এডিট" aria-label="এডিট" onclick="event.stopPropagation();editCashEntry('${e.id}')">✏️</button><button class="actbtn del adminonly" title="ডিলিট" aria-label="ডিলিট" onclick="event.stopPropagation();delCashPosting('${e.id}')">🗑️</button></span></td></tr>`}).join('')
+:`<tr><td colspan="9"><div class="empty">${emptyMsg}</div></td></tr>`;
 const html=`<div class="cb-wrap"><table class="cb"><thead><tr>
-<th>তারিখ</th><th>বিবরণ<small>নাম • মাধ্যম • রশিদ নং</small></th><th>খাত<small>টাকা কেন?</small></th>
-<th class="num">Dr (৳)<small>প্রদান / খরচ (−)</small></th>
-<th class="num">Cr (৳)<small>গ্রহণ / জমা (+)</small></th>
-<th class="num">Balance (৳)<small>জের</small></th></tr></thead>
-<tbody><tr class="open"><td class="dt">—</td><td>প্রারম্ভিক জের<small class="sub">Opening Balance</small></td>
-<td class="dash">—</td><td class="num dash">—</td><td class="num dash">—</td><td class="num balc">০</td></tr>${body}</tbody>
-<tfoot><tr><td colspan="3">মোট ও শেষ জের<br><small>Closing Balance</small></td>
-<td class="num dr">${fmtNum(L.dr)}</td><td class="num cr">${fmtNum(L.cr)}</td>
-<td class="num balc${L.bal<0?' neg':''}">${fmtNum(L.bal)}</td></tr></tfoot></table></div>`;
+<th>তারিখ</th><th>রশিদ নং</th><th>মাধ্যম<small>নগদ / ব্যাংক</small></th><th>নাম ও ঠিকানা</th><th>খাত<small>টাকা কেন?</small></th>
+<th class="num">আদায় (Cash In)<small>Cr (৳) • গ্রহণ (+)</small></th>
+<th class="num">খরচ (Cash Out)<small>Dr (৳) • প্রদান (−)</small></th>
+<th class="num">ব্যালেন্স<small>জের (৳)</small></th><th class="act">অ্যাকশন</th></tr></thead>
+<tbody><tr class="open"><td class="dt">—</td><td class="rcno">—</td><td>—</td>
+<td>প্রারম্ভিক জের<span class="sub">Opening Balance</span></td><td class="dash">—</td>
+<td class="num dash">—</td><td class="num dash">—</td><td class="num balc">০</td><td class="act">—</td></tr>${body}</tbody>
+<tfoot><tr><td colspan="5">মোট ও শেষ জের<br><small>Closing Balance = আদায় (Cr) − খরচ (Dr)</small></td>
+<td class="num cr">${fmtNum(L.cr)}</td><td class="num dr">${fmtNum(L.dr)}</td>
+<td class="num balc${L.bal<0?' neg':''}">${fmtNum(L.bal)}</td><td class="act"></td></tr></tfoot></table></div>`;
 return{html,dr:L.dr,cr:L.cr,bal:L.bal}}
 function setCashFilter(f){cashFilter=f;renderCash()}
 function renderCash(){const list=DB.cash.filter(e=>cashFilter==='all'||e.med===cashFilter);
 document.querySelectorAll('[data-cashfilter]').forEach(b=>b.classList.toggle('on',b.dataset.cashfilter===cashFilter));
 const L=ledgerHTML(list,'কোনো এন্ট্রি নেই');
+const scope=document.getElementById('cashScope');
+if(scope)scope.textContent=(cashFilter==='bank'?'🏦 ব্যাংক':cashFilter==='cash'?'💵 হাতে নগদ':'সব মাধ্যম')+' • মোট '+bn(list.length)+'টি লেনদেন';
 cashSummary.innerHTML=`<div class="cb-sum">
-<div class="s dr"><span>মোট Dr<br>প্রদান / খরচ (−)</span><b>${money(L.dr)}</b></div>
-<div class="s cr"><span>মোট Cr<br>গ্রহণ / জমা (+)</span><b>${money(L.cr)}</b></div>
-<div class="s bal${L.bal<0?' neg':''}"><span>Balance<br>বর্তমান জের</span><b>${money(L.bal)}</b></div></div>`;
+<div class="s cr"><span>মোট আদায়<br>Cr • গ্রহণ (+)</span><b>${money(L.cr)}</b></div>
+<div class="s dr"><span>মোট খরচ<br>Dr • প্রদান (−)</span><b>${money(L.dr)}</b></div>
+<div class="s bal${L.bal<0?' neg':''}"><span>ব্যালেন্স<br>বর্তমান জের</span><b>${money(L.bal)}</b></div></div>`;
 cashList.innerHTML=L.html;
-bankList.innerHTML=ledgerHTML(DB.cash.filter(e=>e.med==='bank'),'ব্যাংকে কোনো লেনদেন নেই').html;
-cashOnlyList.innerHTML=ledgerHTML(DB.cash.filter(e=>e.med==='cash'),'হাতে নগদে কোনো লেনদেন নেই').html}
+const bankRows=DB.cash.filter(e=>e.med==='bank'),cashRows=DB.cash.filter(e=>e.med==='cash');
+const bs=document.getElementById('bankScope');if(bs)bs.textContent='🏦 ব্যাংক • মোট '+bn(bankRows.length)+'টি লেনদেন';
+const cs=document.getElementById('cashOnlyScope');if(cs)cs.textContent='💵 হাতে নগদ • মোট '+bn(cashRows.length)+'টি লেনদেন';
+bankList.innerHTML=ledgerHTML(bankRows,'ব্যাংকে কোনো লেনদেন নেই').html;
+cashOnlyList.innerHTML=ledgerHTML(cashRows,'হাতে নগদে কোনো লেনদেন নেই').html}
 async function readPhoto(input){const f=input.files&&input.files[0];if(f)return await fileToData(f,600);return ''}
 function previewAdvisorPic(input){const f=input.files&&input.files[0];const img=document.getElementById('adPreview');if(!img)return;if(f){img.src=URL.createObjectURL(f);img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}}
 let SAVING_PERSON=false;
@@ -960,8 +1067,10 @@ if(editPerson&&editPerson.kind===kind){const x=DB.advisors.find(y=>y.id===editPe
 else{obj.id=uid();obj.photo=photo;DB.advisors.push(obj)}
 save();[adName,adAddr,adMobile,adPesha].forEach(x=>x.value='');adPhoto.value='';previewAdvisorPic(adPhoto);renderAll();toast('সেভ হয়েছে — নিচের তালিকায় দেখুন');const el=document.getElementById('advisorList');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}finally{SAVING_PERSON=false}}
 function editPersonFn(kind,id){if(!requireAdmin())return;const p=DB.advisors.find(x=>x.id===id);if(!p)return;editPerson={kind,id};adName.value=p.name||'';adAddr.value=p.addr||p.address||'';adMobile.value=p.mobile||'';adPesha.value=p.pesha||p.profession||'';adPhoto.value='';const img=document.getElementById('adPreview');if(img&&p.photo){img.src=imgSrc(p.photo);img.style.display='block'}else if(img){img.removeAttribute('src');img.style.display='none'}adSaveBtn.textContent='আপডেট করুন (নতুন ছবি না দিলে আগের ছবিই থাকবে)';document.querySelector('main').scrollTop=0}
-function delPerson(kind,id,fromSettings){if(!requireSettingsDelete(fromSettings))return;const p=DB.advisors.find(x=>x.id===id);if(!confirm('উপদেষ্টা '+(p?p.name:'')+' মুছে যাবে। নিশ্চিত?'))return;DB.advisors=DB.advisors.filter(x=>x.id!==id);save();renderAll();toast('উপদেষ্টা ডিলিট হয়েছে')}
-function personItem(kind){return p=>`<div class="item ad-item">${avatar(p,p.name)}<div class="inf"><b>${esc(p.name)}</b>${(p.addr||p.address)?`<small>📍 <b>ঠিকানা:</b> ${esc(p.addr||p.address)}</small>`:''}${p.mobile?`<small>📱 <b>মোবাইল:</b> ${esc(bn(p.mobile))}</small>`:''}${(p.pesha||p.profession)?`<small>💼 <b>পেশা:</b> ${esc(p.pesha||p.profession)}</small>`:''}</div><div class="ad-actions adminonly"><button class="icobtn" onclick="editPersonFn('${kind}','${p.id}')">✏️</button></div></div>`}
+function delPerson(kind,id){if(!requireAdmin())return;const p=DB.advisors.find(x=>x.id===id);if(!p)return;
+if(!confirm('উপদেষ্টা '+p.name+' মুছে যাবে। নিশ্চিত?'))return;
+DB.advisors=DB.advisors.filter(x=>x.id!==id);save();renderAll();toast('উপদেষ্টা ডিলিট হয়েছে')}
+function personItem(kind){return p=>`<div class="item ad-item">${avatar(p,p.name)}<div class="inf"><b>${esc(p.name)}</b>${(p.addr||p.address)?`<small>📍 <b>ঠিকানা:</b> ${esc(p.addr||p.address)}</small>`:''}${p.mobile?`<small>📱 <b>মোবাইল:</b> ${esc(bn(p.mobile))}</small>`:''}${(p.pesha||p.profession)?`<small>💼 <b>পেশা:</b> ${esc(p.pesha||p.profession)}</small>`:''}</div><div class="ad-actions adminonly"><button class="icobtn editb" title="এডিট" onclick="editPersonFn('${kind}','${p.id}')">✏️</button><button class="icobtn delb" title="ডিলিট" onclick="delPerson('${kind}','${p.id}')">🗑️</button></div></div>`}
 function renderPeople(){advisorList.innerHTML=DB.advisors.length?DB.advisors.map(personItem('advisor')).join(''):`<div class="empty">কোনো উপদেষ্টা নেই</div>`}
 /* অনুমোদিত কমিটি তালিকা — heading + pic upload */
 function previewCommitteeListPic(input){const f=input.files&&input.files[0];const img=document.getElementById('clPreview');if(!img)return;if(f){img.src=URL.createObjectURL(f);img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}}
@@ -1065,13 +1174,62 @@ function recoverLocalSubmissions(){/* admin device-e atke thaka form-o auto jabe
 const MOHILA_MARK='মহিলা সদস্য';
 function memberType(m){if(!m)return'bangladeshi';if(['bangladeshi','probasi','mohila'].includes(m.mtype))return m.mtype;if(m.expat)return'probasi';if(String(m.country||'').trim()===MOHILA_MARK)return'mohila';return'bangladeshi'}
 function memberTypeLabel(m){const t=memberType(m);return t==='probasi'?('✈️ প্রবাসী সদস্য'+(m.country&&String(m.country).trim()!==MOHILA_MARK?' • '+m.country:'')):t==='mohila'?'🧕 মহিলা সদস্য':'বাংলাদেশি সদস্য'}
-function memberItem(m){return `<div class="item">${avatar(m,m.name)}<div class="inf"><b>${esc(m.name)}</b><small>${esc(bn(m.code||'অপেক্ষমাণ'))}${m.mobile?' • '+esc(bn(m.mobile)):''}${' • '+esc(memberTypeLabel(m))}</small></div><button class="icobtn" onclick="showID('${m.id}')">🪪 ID কার্ড</button></div>`}
+function memberItem(m){const det=[];
+if(isAdmin()&&m.father)det.push('👤 পিতা: '+esc(m.father));
+if(isAdmin()&&m.addr)det.push('📍 '+esc(m.addr));
+if(isAdmin()&&m.email)det.push('✉️ '+esc(m.email));
+if(m.join)det.push('📅 যোগদান: '+esc(fmtDate(m.join)||bn(m.join)));
+return `<div class="item mem-item">${avatar(m,m.name)}<div class="inf"><b>${esc(m.name)}</b>${!m.code?' <span class="chip pendchip">অপেক্ষমাণ</span>':''}<small>${esc(bn(m.code||'অপেক্ষমাণ'))}${m.mobile?' • 📱 '+esc(bn(m.mobile)):''}${' • '+esc(memberTypeLabel(m))}</small>${det.map(d=>`<small>${d}</small>`).join('')}</div><div class="mem-actions"><button class="icobtn" onclick="showID('${m.id}')">🪪 ID কার্ড</button><button class="icobtn editb adminonly" onclick="editMemberFn('${m.id}')">✏️ এডিট</button><button class="icobtn delb adminonly" onclick="delMember('${m.id}')">🗑️ ডিলিট</button></div></div>`}
 function sortedMembers(list){return [...list].sort((a,b)=>((Number(a.no)||999999)-(Number(b.no)||999999))||String(a.name||'').localeCompare(String(b.name||'')))}
 function renderMembers(){const q=normDigits(memSearch.value||'').trim().toLowerCase();const visible=isAdmin()?DB.members:DB.members.filter(m=>memberType(m)!=='mohila');/* public talika/search-e mohila sodosso dekhabe na */const list=sortedMembers(visible.filter(m=>!q||(m.name||'').toLowerCase().includes(q)||(m.code||'').toLowerCase().includes(q)||normDigits(m.mobile||'').includes(q)||memberTypeLabel(m).toLowerCase().includes(q)||String(m.country||'').toLowerCase().includes(q)));
 memberList.innerHTML=list.length?list.map(memberItem).join(''):`<div class="empty">কোনো সদস্য নেই</div>`;
+const mc=document.getElementById('memberCount');if(mc)mc.textContent=bn(list.length)+' জন';
 const ex=sortedMembers(DB.members.filter(m=>memberType(m)==='probasi'));expatList.innerHTML=ex.length?ex.map(memberItem).join(''):`<div class="empty">কোনো প্রবাসী সদস্য নেই</div>`;
-const moEl=document.getElementById('mohilaList');if(moEl){if(!isAdmin())moEl.innerHTML='';else{const mo=sortedMembers(DB.members.filter(m=>memberType(m)==='mohila'));moEl.innerHTML=mo.length?mo.map(memberItem).join(''):`<div class="empty">কোনো মহিলা সদস্য নেই</div>`}}}
-function delMember(id,fromSettings){if(!requireSettingsDelete(fromSettings))return;const m=DB.members.find(x=>x.id===id);if(!confirm('সদস্য '+(m?m.name+' ('+bn(m.code||'')+')':'')+' মুছে যাবে। নিশ্চিত?'))return;DB.members=DB.members.filter(x=>x.id!==id);save();renderAll();toast('সদস্য ডিলিট হয়েছে')}
+const ec=document.getElementById('expatCount');if(ec)ec.textContent=bn(ex.length)+' জন';
+const moEl=document.getElementById('mohilaList');if(moEl){if(!isAdmin())moEl.innerHTML='';else{const mo=sortedMembers(DB.members.filter(m=>memberType(m)==='mohila'));moEl.innerHTML=mo.length?mo.map(memberItem).join(''):`<div class="empty">কোনো মহিলা সদস্য নেই</div>`;const moc=document.getElementById('mohilaCount');if(moc)moc.textContent=bn(mo.length)+' জন'}}}
+let EDIT_MEMBER=null,SAVING_MEMBER_EDIT=false;
+function cleanupMemberInbox(id){/* edit/delete-er por purono inbox/pending theke vul totho fire asbe na */
+try{if(typeof FBDB!=='undefined'&&FBDB&&typeof isFbAdmin==='function'&&isFbAdmin()){
+FBDB.ref('gawsia_public/members/'+id).remove().catch(()=>{});
+FBDB.ref('gawsia_public_data/pendingMembers/'+id).remove().catch(()=>{})}}catch(e){}}
+function delMember(id){if(!requireAdmin())return;const m=DB.members.find(x=>x.id===id);if(!m)return;
+if(!confirm('সদস্য '+m.name+' ('+bn(m.code||'অপেক্ষমাণ')+') মুছে যাবে।\nতালিকা ও ID কার্ড থেকে সরে যাবে। নিশ্চিত?'))return;
+DB.members=DB.members.filter(x=>x.id!==id);
+if(EDIT_MEMBER===id){EDIT_MEMBER=null;closeM('memberEditModal')}
+cleanupMemberInbox(id);save();renderAll();toast('সদস্য ডিলিট হয়েছে')}
+function delMemberFromEdit(){if(EDIT_MEMBER)delMember(EDIT_MEMBER)}
+function editMemberFn(id){if(!requireAdmin())return;const m=DB.members.find(x=>x.id===id);if(!m)return;EDIT_MEMBER=id;
+document.getElementById('meCode').textContent='🪪 '+(m.code?bn(m.code):'অপেক্ষমাণ — সেভ করলেই নম্বর বসবে');
+meName.value=m.name||'';meFather.value=m.father||'';meMobile.value=m.mobile||'';
+meEmail.value=m.email||'';meAddr.value=m.addr||'';
+meJoin.value=/^\d{4}-\d{2}-\d{2}$/.test(m.join||'')?m.join:today();
+meType.value=memberType(m);
+meCountry.value=memberType(m)==='probasi'?(m.country||''):'';
+document.getElementById('meCountryWrap').style.display=meType.value==='probasi'?'block':'none';
+mePhoto.value='';const img=document.getElementById('mePreview');const ph=imgSrc(m.photo);
+if(ph){img.src=ph;img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}
+openM('memberEditModal');setTimeout(()=>meName.focus({preventScroll:true}),60)}
+function previewMemberEditPic(input){const f=input.files&&input.files[0];const img=document.getElementById('mePreview');
+if(!img)return;if(f){img.src=URL.createObjectURL(f);img.style.display='block'}}
+async function saveMemberEdit(){if(SAVING_MEMBER_EDIT||!requireAdmin())return;
+const m=DB.members.find(x=>x.id===EDIT_MEMBER);if(!m){closeM('memberEditModal');return}
+const name=meName.value.trim().slice(0,100),mobile=normMobile(meMobile.value);
+if(!name||!mobile){toast('নাম ও মোবাইল দিন');return}
+if(meType.value==='probasi'&&!meCountry.value.trim()){toast('প্রবাসী হলে দেশের নাম লিখুন');return}
+const dup=DB.members.find(x=>x.id!==m.id&&normMobile(x.mobile)===mobile&&(x.name||'').trim().toLowerCase()===name.toLowerCase());
+if(dup){toast('এই নাম ও মোবাইলে আগেই সদস্য আছেন'+(dup.code?' — '+bn(dup.code):''));return}
+SAVING_MEMBER_EDIT=true;try{
+const f=mePhoto.files&&mePhoto.files[0];let photo=m.photo||'';
+if(f){const d=await fileToData(f,600);if(d)photo=d}
+Object.assign(m,{name,father:meFather.value.trim().slice(0,100),mobile,
+email:meEmail.value.trim().slice(0,100),addr:meAddr.value.trim().slice(0,300),
+join:/^\d{4}-\d{2}-\d{2}$/.test(meJoin.value)?meJoin.value:(m.join||today()),
+mtype:meType.value,expat:meType.value==='probasi',
+country:meType.value==='probasi'?meCountry.value.trim().slice(0,60):'',
+photo,_editedAt:Date.now()});
+delete m.pending;cleanupMemberInbox(m.id);EDIT_MEMBER=null;closeM('memberEditModal');
+save();renderAll();toast('✅ সদস্যের তথ্য আপডেট হয়েছে');showID(m.id)
+}finally{SAVING_MEMBER_EDIT=false}}
 function ensureQrToken(m){if(m&&/^[a-f0-9]{32,64}$/i.test(String(m.qrToken||'')))return m.qrToken;let tok='';try{const a=new Uint8Array(16);crypto.getRandomValues(a);tok=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){tok='';for(let i=0;i<32;i++)tok+='0123456789abcdef'[Math.floor(Math.random()*16)]}if(m){m.qrToken=tok;if(DB.members&&DB.members.includes(m)){try{save()}catch(e){}}}return tok}
 function memberQrData(m){const payload={code:m.code,no:m.no,name:m.name,mobile:m.mobile||'',join:m.join||'',mtype:memberType(m),expat:memberType(m)==='probasi',country:memberType(m)==='probasi'?(m.country||''):'' ,tok:ensureQrToken(m)};
 try{const b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1184,18 +1342,21 @@ noticeSheet.innerHTML=`<div class="np-topbar noprint"><b>কমিটির অ�
 <span><button class="np-print" onclick="printNotice()">🖨️ প্রিন্ট</button>
 <button class="x" onclick="closeM('noticeModal')" aria-label="বন্ধ করুন">✕</button></span></div>
 <div class="notice-pad" id="noticePad">
+<div class="np-wm"><span class="glogo"></span></div>
+<div class="np-toporn">✦ ✦ ✦</div>
 <div class="np-head"><span class="glogo lg-ring np-logo" role="img" aria-label="গাউছিয়া কমিটি বাংলাদেশ লোগো"></span>
 <div class="np-org">গাউছিয়া কমিটি বাংলাদেশ</div>
-<div class="np-branch">কাটাখালীকুল শাখা</div>
+<div><span class="np-branch">কাটাখালীকুল শাখা</span></div>
 <div><span class="np-slo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</span></div></div>
 <hr class="np-rule">
 <div class="np-meta"><span>স্মারক নং: ${esc(bn(n.memo||noticeMemo(n.no,n.date)))}</span><span>তারিখ: ${fmtDate(n.date)}</span></div>
 <div class="np-label"><span>বিজ্ঞপ্তি / নোটিশ</span></div>
 <div class="np-title">${esc(n.title||'')}</div>
 <div class="np-body">${esc(n.body||'')}</div>
-<div class="np-signwrap"><div class="np-sign"><div class="ln">${esc(n.signName||'স্বাক্ষর')}</div>
-<div class="rl">${n.signRole?esc(n.signRole)+'<br>':''}গাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখা</div></div></div>
-<div class="np-foot">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div>
+<div class="np-signwrap"><div class="np-seal"><span class="glogo"></span><span>গাউছিয়া কমিটি</span><span>কাটাখালীকুল শাখা</span><span>✓ অফিসিয়াল সিল</span></div>
+<div class="np-sign"><div class="ln">${esc(n.signName||'স্বাক্ষর')}</div>
+<div class="rl">${n.signRole?esc(n.signRole)+'<br>':''}গাউছিয়া কমিটি বাংলাদেশ<br>কাটাখালীকুল শাখা</div></div></div>
+<div class="np-foot">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।<br>গাউছিয়া কমিটি বাংলাদেশ • কাটাখালীকুল শাখা</div>
 </div>
 <div class="rc-actions noprint"><button class="btn" onclick="printNotice()">🖨️ প্রিন্ট / PDF (এক পেজ)</button>
 <button class="btn share" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG ছবি)</button></div>`;
@@ -1252,13 +1413,14 @@ function manualScan(){findByCode(scanManual.value)}
 /* SETTINGS */
 function fillSettings(){renderSettingsDeletes()}
 function renderSettingsDeletes(){
-const delBtn=fn=>`<button class="icobtn" style="color:#c0392b;font-weight:800;white-space:nowrap" onclick="${fn}">🗑️ ডিলিট</button>`;
+const delBtn=fn=>`<button class="icobtn delb" style="white-space:nowrap" onclick="${fn}">🗑️ ডিলিট</button>`;
+const editBtn=fn=>`<button class="icobtn editb" style="white-space:nowrap" onclick="${fn}">✏️ এডিট</button>`;
 const set=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html};
-set('delMemberList',DB.members.length?DB.members.map(m=>`<div class="item"><div class="inf"><b>${esc(m.name)}</b><small>${esc(bn(m.code||'অপেক্ষমাণ'))} • ${esc(bn(m.mobile||''))}${' • '+esc(memberTypeLabel(m))}</small></div>${delBtn(`delMember('${m.id}',true)`)}</div>`).join(''):`<div class="empty">কোনো সদস্য নেই</div>`);
-set('delAdvisorList',DB.advisors.length?DB.advisors.map(p=>`<div class="item"><div class="inf"><b>${esc(p.name)}</b><small>${esc(bn(p.mobile||''))}${(p.pesha||p.profession)?' • '+esc(p.pesha||p.profession):''}</small></div>${delBtn(`delPerson('advisor','${p.id}',true)`)}</div>`).join(''):`<div class="empty">কোনো উপদেষ্টা নেই</div>`);
-set('delReceiptList',DB.receipts.length?[...DB.receipts].reverse().map(r=>`<div class="item"><div class="inf"><b>${bn(rcCode(r))} — ${esc(r.name)}</b><small>${fmtDate(r.date)} • খাত: ${esc(r.khaat||'—')} • ${r.type==='out'?'প্রদান/খরচ (Dr)':'গ্রহণ/জমা (Cr)'} • ${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</small></div><span class="amt ${r.type==='out'?'minus':'plus'}">${r.type==='out'?'−':'+'} ${money(r.amt)}</span>${delBtn(`delReceipt('${r.id}',true)`)}</div>`).join(''):`<div class="empty">কোনো রশিদ/ভাউচার নেই</div>`);
+set('delMemberList',DB.members.length?DB.members.map(m=>`<div class="item"><div class="inf"><b>${esc(m.name)}</b><small>${esc(bn(m.code||'অপেক্ষমাণ'))} • ${esc(bn(m.mobile||''))}${' • '+esc(memberTypeLabel(m))}</small></div>${editBtn(`editMemberFn('${m.id}')`)}${delBtn(`delMember('${m.id}')`)}</div>`).join(''):`<div class="empty">কোনো সদস্য নেই</div>`);
+set('delAdvisorList',DB.advisors.length?DB.advisors.map(p=>`<div class="item"><div class="inf"><b>${esc(p.name)}</b><small>${esc(bn(p.mobile||''))}${(p.pesha||p.profession)?' • '+esc(p.pesha||p.profession):''}</small></div>${editBtn(`editPersonFn('advisor','${p.id}')`)}${delBtn(`delPerson('advisor','${p.id}')`)}</div>`).join(''):`<div class="empty">কোনো উপদেষ্টা নেই</div>`);
+set('delReceiptList',DB.receipts.length?[...DB.receipts].reverse().map(r=>`<div class="item"><div class="inf"><b>${bn(rcCode(r))} — ${esc(r.name)}</b><small>${fmtDate(r.date)} • খাত: ${esc(r.khaat||'—')} • ${r.type==='out'?'প্রদান/খরচ (Dr)':'গ্রহণ/জমা (Cr)'} • ${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</small></div><span class="amt ${r.type==='out'?'minus':'plus'}">${r.type==='out'?'−':'+'} ${money(r.amt)}</span>${editBtn(`editReceiptFn('${r.id}')`)}${delBtn(`delReceipt('${r.id}')`)}</div>`).join(''):`<div class="empty">কোনো রশিদ/ভাউচার নেই</div>`);
 const rcById={};(DB.receipts||[]).forEach(r=>rcById[r.id]=r);
-set('delCashList',DB.cash.length?[...DB.cash].reverse().map(e=>{const r=rcById[e.rcId];const nm=(r&&r.name)||String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';return `<div class="item"><div class="inf"><b>${esc(nm)}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.type==='out'?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'}${r?' • '+bn(rcCode(r)):''}</small></div><span class="amt ${e.type==='out'?'minus':'plus'}">${e.type==='out'?'−':'+'} ${money(e.amt)}</span>${delBtn(`delCashPosting('${e.id}',true)`)}</div>`}).join(''):`<div class="empty">ক্যাশ বইয়ে কোনো পোস্টিং নেই</div>`)}
+set('delCashList',DB.cash.length?[...DB.cash].reverse().map(e=>{const r=rcById[e.rcId];const nm=(r&&r.name)||String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';return `<div class="item"><div class="inf"><b>${esc(nm)}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.type==='out'?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'}${r?' • '+bn(rcCode(r)):''}</small></div><span class="amt ${e.type==='out'?'minus':'plus'}">${e.type==='out'?'−':'+'} ${money(e.amt)}</span>${editBtn(`editCashEntry('${e.id}')`)}${delBtn(`delCashPosting('${e.id}')`)}</div>`}).join(''):`<div class="empty">ক্যাশ বইয়ে কোনো পোস্টিং নেই</div>`)}
 function copyRules(){const rules={"rules": {"gawsia": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')"}, "gawsia_public_data": {".read": true, ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "pendingMembers": {"$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "submittedAt": {".validate": "newData.isNumber()"}, "pending": {".validate": "newData.isBoolean()"}, "$other": {".validate": false}}}}, "gawsia_public": {"members": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "no": {".validate": "newData.isNumber()"}, "code": {".validate": "newData.isString() && newData.val().length <= 20"}, "father": {".validate": "newData.isString() && newData.val().length <= 100"}, "email": {".validate": "newData.isString() && newData.val().length <= 100"}, "addr": {".validate": "newData.isString() && newData.val().length <= 300"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "submittedAt": {".validate": "newData.isNumber()"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "$other": {".validate": false}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
 /* FIREBASE BACKEND — Realtime Database (no secret in the file).
    SERVER-I MAIN SOURCE, localStorage sudhu cache + pending ops queue.
@@ -1548,7 +1710,7 @@ async function mergeSubmitted(pl,keyId){/* pl: inbox full ba pending projection 
   if(dup)m=dup}
  const _pt=memberType(pl);
   if(m){['father','mobile','email','addr','join','photo'].forEach(f=>{if(pl[f]&&!m[f])m[f]=pl[f]});
-  m.mtype=_pt;m.expat=_pt==='probasi';m.country=_pt==='probasi'?(pl.country||m.country||''):''}
+   if(!(m._editedAt&&(pl.submittedAt||0)<m._editedAt)){m.mtype=_pt;m.expat=_pt==='probasi';m.country=_pt==='probasi'?(pl.country||m.country||''):''}}
  else{m={id:pl.id||uid(),no:0,code:'',name:pl.name,father:pl.father||'',mobile:pl.mobile,email:pl.email||'',addr:pl.addr||'',join:pl.join||today(),mtype:_pt,expat:_pt==='probasi',country:_pt==='probasi'?(pl.country||''):'' ,photo:pl.photo||'',submittedAt:pl.submittedAt||Date.now()};
   DB.members.push(m)}
  if(!(Number(m.no)>0)&&FBDB){try{const sv=(await FBDB.ref('gawsia/members/'+m.id).once('value')).val();

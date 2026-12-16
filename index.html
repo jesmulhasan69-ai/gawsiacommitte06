@@ -295,6 +295,103 @@ body:not(.admin) .logoutonly{display:none!important}
 .lg-banner{width:76px;height:76px;display:block;margin:0 auto 8px}
 @media print{#loginOverlay{display:none!important}}
 </style>
+<style>
+/* ===== SMART ROSID — compact, ek page-e sob (print/PDF/JPG) ===== */
+#rcSheet{padding:12px}
+#rcBox{max-width:500px;margin:0 auto;border:2.5px solid var(--gd);border-radius:18px;box-shadow:0 8px 24px rgba(4,92,49,.20),inset 0 0 0 5px #fff,inset 0 0 0 7px #f5a800}
+.rc-head{display:flex;align-items:center;gap:11px;text-align:left;padding:12px 14px 10px;border-bottom:none}
+.rc-head .lg-rc{width:60px;height:60px;margin:0;border-width:2.5px}
+.rc-headtx{flex:1;min-width:0}
+.rc-head .org{font-size:20px;line-height:1.25}
+.rc-head .br{font-size:12.5px;padding:1px 10px;margin-top:3px}
+.rc-head .slo{font-size:10.5px;line-height:1.5;padding:4px 8px;margin-top:6px;border-radius:9px}
+.rc-pillbar{background:linear-gradient(135deg,#ffd54f,#f5a800);color:#221a00;font-weight:800;font-size:12px;letter-spacing:.4px;text-align:center;padding:5px 8px}
+.rc-body{padding:11px 13px 0}
+.rc-wm{top:52%}.rc-wm .lg-wm{width:190px;height:190px}
+.rc-top{margin-bottom:8px;gap:8px}
+.rc-date,.rc-uid{padding:6px 10px;font-size:11.5px;border-radius:10px}
+.rc-date b,.rc-uid b{font-size:15px}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.rc-cell{background:#f7fbf8;border:1px solid var(--line);border-radius:11px;padding:7px 11px;text-align:left;min-width:0}
+.rc-cell.span2{grid-column:span 2}
+.rc-cell span{display:block;font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.3px}
+.rc-cell b{display:block;font-size:15px;color:var(--ink);line-height:1.4;word-break:break-word}
+.rc-amt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:10px 14px;margin:10px 0 0;border-radius:13px}
+.rc-amt .lbl{font-size:10.5px;letter-spacing:2px}
+.rc-amt .words{font-size:12.5px;margin-top:2px;line-height:1.45}
+.rc-amt .big{font-size:26px;margin:0;white-space:nowrap}
+.rc-qrseal{margin:11px 2px 0;align-items:flex-start}
+.rc-qr{text-align:center}
+.rc-qr img{width:92px;height:92px;padding:4px;border-radius:10px}
+.rc-qr .cap{font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.45}
+.rc-seal{width:92px;height:92px;font-size:9.5px;padding:6px;border-width:3px}
+.rc-seal .lg-seal{width:34px;height:34px}
+.rc-sign{margin-top:16px;font-size:12px}
+.rc-sign span{padding-top:5px}
+.rc-foot{padding:9px 13px 11px;margin:11px -13px 0}
+.rc-foot .th{font-size:13px}
+.rc-foot .fslo{font-size:10.5px;line-height:1.5;margin-top:2px}
+.rc-foot .fv{font-size:10px;margin-top:2px}
+@page{margin:8mm}
+@media print{
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}
+ header,footer,main,#chromeBar,#toast,.noprint{display:none!important}
+ .modal{position:static!important;background:none!important;padding:0!important;overflow:visible!important}
+ .sheet{max-width:none!important;margin:0!important;padding:0!important;box-shadow:none!important}
+ #rcBox{width:100%;max-width:176mm;margin:0 auto;box-shadow:none;page-break-inside:avoid;break-inside:avoid}
+ .rc-head{padding:10px 14px 8px}.rc-head .lg-rc{width:54px;height:54px}
+ .rc-qr img{width:84px;height:84px}.rc-seal{width:84px;height:84px}
+ .rc-sign{margin-top:13px}
+}
+</style>
+<style>
+/* ===== NOTICE — official notice board + pad (Gausia green) ===== */
+.notice-board{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px 14px;margin-bottom:12px;box-shadow:0 3px 12px rgba(4,92,49,.07)}
+.nb-title{font-size:18.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;line-height:1.35}
+.nb-sub{font-size:13px;color:var(--mut);line-height:1.6;margin-top:3px}
+.nb-publish{width:100%;border:none;border-radius:13px;padding:13px;font-family:inherit;font-size:16px;font-weight:800;color:#fff;cursor:pointer;margin-top:12px;background:linear-gradient(90deg,#078647,#0a7a5c 55%,#1565c0);box-shadow:0 6px 16px rgba(7,134,71,.28)}
+.nb-all{width:100%;margin-top:10px}
+.notice-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px 14px;margin-bottom:12px;box-shadow:0 3px 12px rgba(4,92,49,.06)}
+.nt-memo{display:inline-block;background:#fff3cd;border:1px solid #f0d48a;color:#7a5200;border-radius:9px;padding:3px 10px;font-size:12.5px;font-weight:800}
+.nt-title{font-size:17.5px;font-weight:800;line-height:1.45;margin-top:8px;word-break:break-word}
+.nt-date{font-size:13px;color:var(--mut);font-weight:700;margin-top:4px}
+.nt-body{font-size:15px;line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.nt-sign{font-size:13.5px;color:var(--mut);font-weight:700;line-height:1.6;margin-top:12px;word-break:break-word}
+.nt-actions{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px}
+.nt-pad-btn{border:1.5px solid #bfe6d2;background:var(--gl);color:var(--gd);border-radius:12px;padding:11px 8px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;line-height:1.45}
+.nt-share-btn{border:1.5px solid var(--g);background:#fff;color:var(--gd);border-radius:12px;padding:11px 8px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.nt-admin{display:flex;gap:8px;margin-top:8px}
+.nt-admin .icobtn{flex:1;padding:9px 4px;font-weight:700}
+.nt-admin .nt-del{color:#c0392b;border-color:#f3c6c0;background:#fff5f4}
+#noticeFormCard{display:none}
+#noticeFormCard.open{display:block}
+#noticeSheet{padding:12px}
+.np-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.np-topbar b{font-size:15px;color:var(--gd)}
+.np-print{background:#c62828;color:#fff;border:none;border-radius:11px;padding:9px 16px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.notice-pad{background:#fff;border:2px solid var(--gd);border-radius:16px;padding:22px 20px 18px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #f5a800;position:relative;overflow:hidden}
+.np-head{text-align:center}
+.np-logo{width:78px;height:78px;border-width:2.5px}
+.np-org{font-size:23px;font-weight:800;color:var(--gd);line-height:1.3;margin-top:8px}
+.np-branch{font-size:15px;font-weight:800;color:var(--g);margin-top:2px}
+.np-slo{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1565c0,#0d47a1);border-radius:14px;padding:4px 11px;margin-top:7px;line-height:1.55}
+.np-rule{border:none;border-top:3px solid var(--gd);margin:14px 0 10px}
+.np-meta{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800;flex-wrap:wrap}
+.np-label{text-align:center;margin:16px 0 4px}
+.np-label span{display:inline-block;border:1.5px solid var(--line);background:#f7fbf8;border-radius:16px;padding:5px 18px;font-size:15px;font-weight:800;text-decoration:underline}
+.np-title{text-align:center;font-size:19px;font-weight:800;line-height:1.5;margin-top:8px;word-break:break-word}
+.np-body{font-size:15.5px;line-height:1.9;text-align:justify;white-space:pre-wrap;word-break:break-word;margin-top:14px;min-height:110px}
+.np-signwrap{display:flex;justify-content:flex-end;margin-top:34px}
+.np-sign{text-align:center;min-width:58%}
+.np-sign .ln{border-top:1.5px dashed #9db8a9;padding-top:7px;font-size:15px;font-weight:800;word-break:break-word}
+.np-sign .rl{font-size:13px;color:var(--mut);font-weight:700;margin-top:2px;line-height:1.55}
+.np-foot{margin-top:18px;padding-top:9px;border-top:2px dashed var(--gold);text-align:center;font-size:11px;font-weight:700;color:var(--gd);line-height:1.6}
+@media print{
+ #noticePad{width:100%;max-width:182mm;margin:0 auto;box-shadow:none;border-radius:10px;page-break-inside:avoid;break-inside:avoid;zoom:var(--np-zoom,1)}
+ .np-body{min-height:0;font-size:14.5px;line-height:1.75}
+ .np-org{font-size:22px}.np-logo{width:66px;height:66px}
+}
+</style>
 </head>
 <body>
 <script>/* public site: login charai khulbe; sudhu Admin session thakle admin class */
@@ -330,6 +427,13 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div class="bal" style="cursor:pointer" onclick="go('cash')"><span>💵 হাতে নগদ</span><b id="balCash">৳ ০</b></div>
 </div>
 <div class="card" style="text-align:center">মোট ব্যালেন্স <b id="balTotal" style="color:var(--gd);font-size:19px">৳ ০</b></div>
+<div class="notice-board" id="homeNoticeBoard">
+<div class="nb-title">📢 অফিসিয়াল নোটিশ বোর্ড</div>
+<div class="nb-sub">গাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখার জরুরি বিজ্ঞপ্তি ও নির্দেশনা</div>
+<button class="nb-publish adminonly" onclick="openNoticeForm()">＋ নতুন নোটিশ প্রকাশ করুন</button>
+<div id="homeNoticeList" style="margin-top:12px"></div>
+<button class="btn alt nb-all" onclick="go('notice')">📢 সব নোটিশ দেখুন</button>
+</div>
 <h2 class="t">প্রধান সার্ভিসগুলো</h2>
 <div class="grid">
 <button onclick="go('receipt')"><i>🧾</i>রশিদ</button>
@@ -339,6 +443,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button onclick="go('memberform')"><i>📝</i>সদস্য ফরম</button>
 <button onclick="go('members')"><i>📋</i>সদস্য তালিকা</button>
 <button onclick="go('expat')"><i>✈️</i>প্রবাসী সদস্য</button>
+<button class="adminonly" onclick="go('mohila')"><i>🧕</i>মহিলা সদস্য</button>
 <button onclick="go('banner')"><i>🖼️</i>ব্যানার</button>
 <button onclick="go('bank')"><i>🏦</i>ব্যাংক হিসাব</button>
 <button onclick="go('cash')"><i>💵</i>হাতে নগদ</button>
@@ -421,8 +526,8 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <label>ইমেইল</label><input id="mEmail" placeholder="example@gmail.com">
 <label>ঠিকানা</label><textarea id="mAddr" rows="2" placeholder="ঠিকানা"></textarea>
 <label>যোগদানের তারিখ</label><input id="mJoin" type="date">
-<label>প্রবাসী সদস্য?</label><select id="mExpat" onchange="document.getElementById('mCountryWrap').style.display=this.value==='yes'?'block':'none'"><option value="no">না</option><option value="yes">হ্যাঁ</option></select>
-<div id="mCountryWrap" style="display:none"><label>দেশের নাম</label><input id="mCountry" placeholder="যেমন: সৌদি আরব"></div>
+<label>সদস্যের ধরন</label><select id="mType" onchange="document.getElementById('mCountryWrap').style.display=this.value==='probasi'?'block':'none'"><option value="bangladeshi">বাংলাদেশি</option><option value="probasi">প্রবাসী</option><option value="mohila">মহিলা সদস্য</option></select>
+<div id="mCountryWrap" style="display:none"><label>দেশের নাম লিখুন *</label><input id="mCountry" placeholder="যেমন: সৌদি আরব"></div>
 <label>ছবি attach করুন (কার্ডে দেখা যাবে)</label><input id="mPhoto" type="file" accept="image/*">
 <button class="btn" onclick="askDeclaration()">সাবমিট করুন</button>
 </div>
@@ -438,6 +543,11 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <h2 class="t">✈️ প্রবাসী সদস্য</h2>
 <div id="expatList"></div>
 </section>
+<!-- MOHILA -->
+<section class="view" id="v-mohila">
+<h2 class="t">🧕 মহিলা সদস্য</h2>
+<div id="mohilaList"></div>
+</section>
 <!-- BANK -->
 <section class="view" id="v-bank">
 <h2 class="t">🏦 ব্যাংক হিসাব</h2>
@@ -449,6 +559,26 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <h2 class="t">💵 হাতে নগদ</h2>
 <div class="bal"><span>বর্তমান হাতে নগদ (Balance)</span><b id="cashBal2">৳ ০</b></div>
 <div id="cashOnlyList" style="margin-top:10px"></div>
+</section>
+<!-- NOTICE -->
+<section class="view" id="v-notice">
+<div class="notice-board">
+<div class="nb-title">📢 অফিসিয়াল নোটিশ বোর্ড</div>
+<div class="nb-sub">গাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখার জরুরি বিজ্ঞপ্তি ও নির্দেশনা</div>
+<button class="nb-publish adminonly" onclick="openNoticeForm()">＋ নতুন নোটিশ প্রকাশ করুন</button>
+</div>
+<div class="card adminonly" id="noticeFormCard">
+<h3 style="margin-bottom:2px" id="ntFormTitle">📢 নতুন নোটিশ প্রকাশ করুন</h3>
+<label>স্মারক নং</label><input id="ntMemo" placeholder="স্মারক নং">
+<label>শিরোনাম *</label><input id="ntTitle" placeholder="নোটিশের শিরোনাম লিখুন">
+<label>তারিখ</label><input id="ntDate" type="date">
+<label>বিবরণ *</label><textarea id="ntBody" rows="6" placeholder="নোটিশের বিবরণ লিখুন"></textarea>
+<label>স্বাক্ষরকারীর নাম</label><input id="ntSignName" placeholder="স্বাক্ষরকারীর নাম লিখুন">
+<label>পদবি</label><input id="ntSignRole" placeholder="যেমন: সভাপতি / সাধারণ সম্পাদক">
+<button class="btn" id="ntSaveBtn" onclick="saveNotice()">📢 নোটিশ প্রকাশ করুন</button>
+<button class="btn alt" onclick="closeNoticeForm()">বাতিল</button>
+</div>
+<div id="noticeList"></div>
 </section>
 <!-- BANNER -->
 <section class="view" id="v-banner">
@@ -506,6 +636,10 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div id="idWrap"></div>
 <button class="btn noprint" onclick="downloadID()">⬇️ কার্ড ডাউনলোড (PNG)</button>
 </div></div>
+<!-- NOTICE PAD MODAL -->
+<div class="modal" id="noticeModal"><div class="sheet" id="noticeSheet"></div></div>
+<!-- NOTICE JPG SHARE FALLBACK -->
+<div class="modal" id="noticeImgModal"><div class="sheet" id="noticeImgSheet"></div></div>
 <!-- SCAN MODAL -->
 <div class="modal" id="scanModal"><div class="sheet">
 <button class="x" onclick="stopScan()">✕</button>
@@ -525,7 +659,10 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button onclick="closeM('moreModal');go('cashbook')"><i>📒</i>ক্যাশ বই</button>
 <button onclick="closeM('moreModal');go('committee')"><i>👥</i>অনুমোদিত কমিটি তালিকা</button>
 <button onclick="closeM('moreModal');go('memberform')"><i>📝</i>সদস্য ফরম</button>
+<button onclick="closeM('moreModal');go('expat')"><i>✈️</i>প্রবাসী সদস্য</button>
+<button class="adminonly" onclick="closeM('moreModal');go('mohila')"><i>🧕</i>মহিলা সদস্য</button>
 <button onclick="closeM('moreModal');go('advisor')"><i>🎖️</i>উপদেষ্টা</button>
+<button onclick="closeM('moreModal');go('notice')"><i>📢</i>নোটিশ</button>
 <button onclick="closeM('moreModal');go('banner')"><i>🖼️</i>ব্যানার</button>
 <button onclick="closeM('moreModal');go('bank')"><i>🏦</i>ব্যাংক হিসাব</button>
 <button onclick="closeM('moreModal');go('cash')"><i>💵</i>হাতে নগদ</button>
@@ -536,9 +673,9 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 </div></div>
 <footer>
 <button data-nav="home" class="on" onclick="go('home')"><i>🏠</i>হোম</button>
-<button data-nav="members" onclick="go('members')"><i>📋</i>সদস্য তালিকা</button>
+<button data-nav="memberform" onclick="go('memberform')"><i>📝</i>সদস্য ফরম</button>
 <div class="scanwrap"><button id="scanBtn" onclick="startScan()" title="QR স্ক্যান" aria-label="QR স্ক্যান">📷</button><span>QR স্ক্যান</span></div>
-<button data-nav="expat" onclick="go('expat')"><i>✈️</i>প্রবাসী সদস্য</button>
+<button data-nav="members" onclick="go('members')"><i>📋</i>সদস্য তালিকা</button>
 <button data-nav="more" onclick="openM('moreModal')"><i>☰</i>আরও</button>
 </footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -547,7 +684,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const DBKEY='gawsia_committee_db_v1',SETKEY='gawsia_committee_settings_v1';
-const APP_VERSION='20261216e';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
+const APP_VERSION='20261216i';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
 const IN_APP_BROWSER=/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent||'');
 function openInChrome(){const u=location.origin+location.pathname+'?v='+APP_VERSION+'-'+Date.now()+(PUBLIC_FORM?'&form=member':'');
  if(/Android/i.test(navigator.userAgent)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
@@ -630,9 +767,9 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-let DB=loadDB(),SET=loadSET(),cashFilter='all',editReceipt=null,editPerson=null,editCommitteeList=null,pendingPhoto='',scanStream=null,CURRC=null;
-function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advisors:[],members:[],banners:[],activeBanner:null,khaats:['দান','সদস্য চাঁদা','যাকাত','ফিতরা','অনুষ্ঠান','অন্যান্য'],khaatsOut:['অনুষ্ঠান খরচ','অফিস খরচ','যাতায়াত খরচ','ছাপা ও স্টেশনারি','সাহায্য প্রদান','মেরামত খরচ','অন্যান্য খরচ'],seq:{receipt:0,member:0}}}
-function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});['receipts','cash','committee','committeeLists','advisors','members','banners','khaats','khaatsOut'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=defDB()[k]});if(!d.seq||typeof d.seq!=='object')d.seq={receipt:0,member:0};(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
+let DB=loadDB(),SET=loadSET(),cashFilter='all',editReceipt=null,editPerson=null,editCommitteeList=null,editNotice=null,CURNT=null,pendingPhoto='',scanStream=null,CURRC=null;
+function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advisors:[],members:[],banners:[],notices:[],activeBanner:null,khaats:['দান','সদস্য চাঁদা','যাকাত','ফিতরা','অনুষ্ঠান','অন্যান্য'],khaatsOut:['অনুষ্ঠান খরচ','অফিস খরচ','যাতায়াত খরচ','ছাপা ও স্টেশনারি','সাহায্য প্রদান','মেরামত খরচ','অন্যান্য খরচ'],seq:{receipt:0,member:0,notice:0}}}
+function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});['receipts','cash','committee','committeeLists','advisors','members','banners','notices','khaats','khaatsOut'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=defDB()[k]});if(!d.seq||typeof d.seq!=='object')d.seq={receipt:0,member:0,notice:0};if(!(Number(d.seq.notice)>0))d.seq.notice=Math.max(0,...(d.notices||[]).map(n=>Number(n&&n.no)||0));(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
 function defSET(){return{fb:{apiKey:'AIzaSyC2yEBIdxQmXC6LnB-zP4qGh-RVMxz6LSY',authDomain:'gawsia-committee-06.firebaseapp.com',dbUrl:'https://gawsia-committee-06-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'gawsia-committee-06',bucket:'gawsia-committee-06.firebasestorage.app',sender:'213688407021',appId:'1:213688407021:web:f813a131eab07d793dcde4',measure:'G-B1J896WV3Q'},fbStatus:''}}
 function loadSET(){try{const s=Object.assign(defSET(),JSON.parse(localStorage.getItem(SETKEY))||{});s.fb=defSET().fb;/* purono cache-er vul Firebase config thakleo sothik tai cholbe */delete s.driveFolder;delete s.driveScript;return s}catch(e){return defSET()}}
 const DIRTYKEY='gawsia_sync_dirty_v1';
@@ -644,9 +781,9 @@ let SAVE_WARNED=false;
 function safeLocalSave(){try{localStorage.setItem(DBKEY,JSON.stringify(DB));return true}catch(e){if(!SAVE_WARNED){SAVE_WARNED=true;try{toast('⚠️ ডিভাইসে জায়গা কম — ছবি বেশি হলে কিছু ডেটা এই ডিভাইসে সেভ নাও হতে পারে')}catch(_){}}return false}}
 function save(sync=true){safeLocalSave();if(sync&&isAdmin()){if(typeof queueOpsFromDiff==='function')queueOpsFromDiff();safeLocalSave();if(typeof schedulePush==='function')schedulePush()}}
 function saveSET(){localStorage.setItem(SETKEY,JSON.stringify(SET))}
-const ADMIN_VIEWS=['settings'];/* rosid/cash book/bank/hate nogod public view-only; posting form adminonly */
-function go(v){if(ADMIN_VIEWS.includes(v)&&!isAdmin()){toast('🔐 সেটিংস শুধু Admin-এর জন্য');openAdminLogin(v);return}
-document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','memberform','advisor','banner','bank','cash','settings'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
+const ADMIN_VIEWS=['settings','mohila'];/* rosid/cash book/bank/hate nogod public view-only; mohila sodosso + settings sudhu Admin */
+function go(v){if(ADMIN_VIEWS.includes(v)&&!isAdmin()){toast(v==='mohila'?'🔐 মহিলা সদস্য শুধু Admin-এর জন্য — Admin লগইন করুন':'🔐 সেটিংস শুধু Admin-এর জন্য');openAdminLogin(v);return}
+document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','advisor','notice','banner','bank','cash','settings','expat','mohila'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
 function closeM(id){document.getElementById(id).classList.remove('on');
  if(QR_HASH&&(id==='idModal'||id==='rcModal')){QR_HASH=false;history.replaceState(null,'',location.pathname)}}
 function openM(id){document.getElementById(id).classList.add('on')}
@@ -699,26 +836,27 @@ function decodeReceiptQr(b64){return JSON.parse(decodeURIComponent(escape(atob(S
 function showReceipt(id){const r=DB.receipts.find(x=>x.id===id);if(r)showReceiptData(r)}
 function showReceiptData(r){CURRC=r;rcSheet.innerHTML=`<button class="x noprint" onclick="closeM('rcModal')">✕</button>
 <div id="rcBox">
-<div class="rc-head"><div class="orn">✦ ☪ ✦</div><span class="glogo lg-ring lg-rc"></span><div class="org">গাউছিয়া কমিটি বাংলাদেশ</div><div class="br">কাটাখালীকুল শাখা</div><div class="slo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div><span class="rc-pill">🧾 অফিসিয়াল রশিদ • MONEY RECEIPT ✓ ORIGINAL</span></div>
+<div class="rc-head"><span class="glogo lg-ring lg-rc"></span><div class="rc-headtx"><div class="org">গাউছিয়া কমিটি বাংলাদেশ</div><div><span class="br">কাটাখালীকুল শাখা</span></div><div class="slo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div></div>
+<div class="rc-pillbar">🧾 অফিসিয়াল রশিদ • MONEY RECEIPT ✓ ORIGINAL</div>
 <div class="rc-body"><div class="rc-wm"><span class="glogo lg-wm"></span></div>
 <div class="rc-top"><div class="rc-date">📅 তারিখ<b>${fmtDate(r.date)}</b></div><div class="rc-uid">ইউনিক রশিদ নং<b>${bn(rcCode(r))}</b></div></div>
-<div>
-<div class="rc-row"><span>নাম</span><b>${esc(r.name)}</b></div>
-${r.addr?`<div class="rc-row"><span>ঠিকানা</span><b>${esc(r.addr)}</b></div>`:''}
-<div class="rc-row"><span>খাত</span><b>${esc(r.khaat)}</b></div>
-<div class="rc-row"><span>টাকার পরিমাণ</span><b>${money(r.amt)}</b></div>
-<div class="rc-row"><span>${r.type==='out'?'প্রদানের মাধ্যম':'জমার মাধ্যম'}</span><b>${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</b></div>
-<div class="rc-row" style="border-bottom:none"><span>ধরন</span><b>${r.type==='out'?'❌ খরচ (টাকা প্রদান)':'✅ জমা (টাকা গ্রহণ)'}</b></div>
+<div class="rc-grid">
+<div class="rc-cell span2"><span>নাম</span><b>${esc(r.name)}</b></div>
+${r.addr?`<div class="rc-cell span2"><span>ঠিকানা</span><b>${esc(r.addr)}</b></div>`:''}
+<div class="rc-cell"><span>খাত</span><b>${esc(r.khaat)}</b></div>
+<div class="rc-cell"><span>${r.type==='out'?'প্রদানের মাধ্যম':'জমার মাধ্যম'}</span><b>${r.med==='bank'?'🏦 ব্যাংক':'💵 হাতে নগদ'}</b></div>
+<div class="rc-cell"><span>টাকার পরিমাণ</span><b>${money(r.amt)}</b></div>
+<div class="rc-cell"><span>ধরন</span><b>${r.type==='out'?'❌ খরচ (টাকা প্রদান)':'✅ জমা (টাকা গ্রহণ)'}</b></div>
 </div>
-<div class="rc-amt"><div class="lbl">✦ মোট টাকা ✦</div><div class="big">${money(r.amt)}</div><div class="words">কথায়: ${esc(bnWords(r.amt))} টাকা মাত্র</div></div>
-<div class="rc-qrseal"><div class="rc-qr"><img crossorigin="anonymous" src="${receiptQrURL(r)}" alt="রশিদ QR কোড"><div style="font-size:12px;color:var(--mut);margin-top:4px">📷 স্ক্যান করলেই এই রশিদটি দেখা যাবে<br>যাচাই নং: <b>${bn(rcCode(r))}</b></div></div><div class="rc-seal"><span class="glogo lg-seal"></span><span>গাউছিয়া কমিটি</span><span>কাটাখালীকুল শাখা</span><span>✓ অফিসিয়াল সিল</span></div></div>
+<div class="rc-amt"><div><div class="lbl">✦ মোট টাকা ✦</div><div class="words">কথায়: ${esc(bnWords(r.amt))} টাকা মাত্র</div></div><div class="big">${money(r.amt)}</div></div>
+<div class="rc-qrseal"><div class="rc-qr"><img crossorigin="anonymous" src="${receiptQrURL(r)}" alt="রশিদ QR কোড"><div class="cap">📷 স্ক্যান করলেই এই রশিদটি দেখা যাবে<br>যাচাই নং: <b>${bn(rcCode(r))}</b></div></div><div class="rc-seal"><span class="glogo lg-seal"></span><span>গাউছিয়া কমিটি</span><span>কাটাখালীকুল শাখা</span><span>✓ অফিসিয়াল সিল</span></div></div>
 <div class="rc-sign"><span>টাকা দাতার স্বাক্ষর</span><span>গ্রহণকারীর স্বাক্ষর ও সিল</span></div>
 <div class="rc-foot"><div class="th">🤲 ধন্যবাদ — জাযাকাল্লাহু খাইরান</div><div class="fslo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div><div class="fv">এই রশিদটি ডিজিটালভাবে তৈরি — QR কোড স্ক্যান করে এর সত্যতা যাচাই করুন • যাচাই নং: ${bn(rcCode(r))}</div></div>
 </div></div>
-<div class="rc-actions noprint"><button class="btn" onclick="window.print()">🖨️ প্রিন্ট</button><button class="btn share" onclick="shareReceipt('${r.id}')">📤 শেয়ার (JPG ছবি)</button></div>`;openM('rcModal');prepareReceiptJpg(r)}
+<div class="rc-actions noprint"><button class="btn" onclick="window.print()">🖨️ প্রিন্ট / PDF (এক পেজ)</button><button class="btn share" onclick="shareReceipt('${r.id}')">📤 শেয়ার (JPG ছবি)</button></div>`;openM('rcModal');prepareReceiptJpg(r)}
 function checkQrHash(){const h=String(location.hash||'');
 const rm=h.match(/rc=([A-Za-z0-9\-_]+)/);if(rm){try{showReceiptData(Object.assign({id:'qr'},decodeReceiptQr(rm[1])))}catch(e){}return}
-const im=h.match(/idc=([A-Za-z0-9\-_]+)/);if(im){try{const p=decodeReceiptQr(im[1]);const local=p.code?DB.members.find(x=>x.code===p.code):null;showIDData(local||p)}catch(e){}return}
+const im=h.match(/idc=([A-Za-z0-9\-_]+)/);if(im){try{const p=decodeReceiptQr(im[1]);const local=p.code?DB.members.find(x=>x.code===p.code):null;showIDData(local||p,p.tok||'')}catch(e){}return}
 const cm=h.match(/id=(GCK-\d+)/i);if(cm){const code='GCK-'+String(Number(cm[1].split('-')[1])).padStart(4,'0');const m=DB.members.find(x=>x.code===code);if(m)showIDData(m);else{window.PENDING_QR_CODE=code;toast('ডেটা লোড হচ্ছে — কার্ড খুলবে: '+bn(code))}}}
 function checkReceiptHash(){checkQrHash()}
 let RCJPG={key:'',blob:null,promise:null};
@@ -843,15 +981,15 @@ el.innerHTML=list.length?[...list].reverse().map(x=>`<div class="cl-item"><h3>${
 </script>
 <script>
 function askDeclaration(){/* form puron public + admin, share link-eo hobe */if(!mName.value.trim()||!mMobile.value.trim()){toast('নাম ও মোবাইল দিন');return}
-if(mExpat.value==='yes'&&!mCountry.value.trim()){toast('প্রবাসী হলে দেশের নাম দিন');return}
+if(mType.value==='probasi'&&!mCountry.value.trim()){toast('প্রবাসী হলে দেশের নাম লিখুন');return}
 const dup=DB.members.find(x=>normMobile(x.mobile)===normMobile(mMobile.value)&&(x.name||'').trim().toLowerCase()===mName.value.trim().toLowerCase());
 if(dup){toast('এই নাম ও মোবাইলে আগেই সদস্য আছেন'+(dup.code?' — '+bn(dup.code):''));showID(dup.id);return}
 fileToData(mPhoto.files&&mPhoto.files[0],600).then(d=>{pendingPhoto=d||'';openM('declModal')})}
 let SUBMITTING_MEMBER=false;
 async function submitMember(){if(SUBMITTING_MEMBER)return;SUBMITTING_MEMBER=true;try{let no=0,code='';
 if(isAdmin()&&typeof nextNumber==='function'&&typeof isFbAdmin==='function'&&isFbAdmin()&&PRIVATE_LOADED){no=await nextNumber('member');if(no)code='GCK-'+String(no).padStart(4,'0')}
-const m={id:uid(),no,code,name:mName.value.trim().slice(0,100),father:mFather.value.trim().slice(0,100),mobile:normMobile(mMobile.value),email:mEmail.value.trim().slice(0,100),addr:mAddr.value.trim().slice(0,300),join:/^\d{4}-\d{2}-\d{2}$/.test(mJoin.value)?mJoin.value:today(),expat:mExpat.value==='yes',country:mCountry.value.trim().slice(0,60),photo:pendingPhoto};
-DB.members.push(m);save();closeM('declModal');['mName','mFather','mMobile','mEmail','mAddr','mCountry'].forEach(i=>document.getElementById(i).value='');mPhoto.value='';pendingPhoto='';renderAll();
+const m={id:uid(),no,code,name:mName.value.trim().slice(0,100),father:mFather.value.trim().slice(0,100),mobile:normMobile(mMobile.value),email:mEmail.value.trim().slice(0,100),addr:mAddr.value.trim().slice(0,300),join:/^\d{4}-\d{2}-\d{2}$/.test(mJoin.value)?mJoin.value:today(),mtype:mType.value,expat:mType.value==='probasi',country:mType.value==='probasi'?mCountry.value.trim().slice(0,60):'',photo:pendingPhoto};
+DB.members.push(m);save();closeM('declModal');['mName','mFather','mMobile','mEmail','mAddr','mCountry'].forEach(i=>document.getElementById(i).value='');mType.value='bangladeshi';document.getElementById('mCountryWrap').style.display='none';mPhoto.value='';pendingPhoto='';renderAll();
 if(!isAdmin()){try{const q=JSON.parse(localStorage.getItem('gawsia_my_submitted')||'[]');q.push(m.id);localStorage.setItem('gawsia_my_submitted',JSON.stringify(q.slice(-20)))}catch(e){}sendPublicMember(m);toast('আপনার ফরম জমা হয়েছে — গাউছিয়া কমিটি বাংলাদেশে স্বাগতম!');showID(m.id)}
 else{toast('সদস্য তালিকায় জমা হয়েছে');go('members');showID(m.id)}}finally{SUBMITTING_MEMBER=false}}
 /* ===== Public form submission + recovery =====
@@ -867,11 +1005,11 @@ function subState(){try{return JSON.parse(localStorage.getItem(SUBSTATEKEY)||'{}
 function saveSubState(x){try{localStorage.setItem(SUBSTATEKEY,JSON.stringify(x))}catch(e){}}
 function pubQueue(){try{const q=JSON.parse(localStorage.getItem(PUBQKEY)||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}}
 function savePubQueue(q){try{localStorage.setItem(PUBQKEY,JSON.stringify(q));return true}catch(e){return false}}
-function submissionEntry(m){const payload={id:m.id,no:0,code:'',name:String(m.name||'').slice(0,100),father:String(m.father||'').slice(0,100),mobile:normMobile(m.mobile),email:String(m.email||'').slice(0,100),addr:String(m.addr||'').slice(0,300),join:String(m.join||'').slice(0,20),expat:!!m.expat,country:String(m.country||'').slice(0,60),submittedAt:m.submittedAt||Date.now()};
+function submissionEntry(m){const _t=memberType(m);const _c=_t==='probasi'?String(m.country||'').slice(0,60):(_t==='mohila'?MOHILA_MARK:'');const payload={id:m.id,no:0,code:'',name:String(m.name||'').slice(0,100),father:String(m.father||'').slice(0,100),mobile:normMobile(m.mobile),email:String(m.email||'').slice(0,100),addr:String(m.addr||'').slice(0,300),join:String(m.join||'').slice(0,20),expat:_t==='probasi',country:_c,submittedAt:m.submittedAt||Date.now()};
  if(m.photo&&m.photo.length<=280000)payload.photo=m.photo;
- const pending={id:m.id,name:payload.name,mobile:payload.mobile,join:payload.join,expat:payload.expat,country:payload.country,submittedAt:payload.submittedAt,pending:true};
+ const pending={id:m.id,name:payload.name,mobile:payload.mobile,join:payload.join,expat:payload.expat,country:payload.country,submittedAt:payload.submittedAt,pending:true};/* mohila marker country-tei ache, pending list-eo dhoron dekhabe */
  if(payload.photo)pending.photo=payload.photo;
- return{payload,pending,attempts:0,queuedAt:Date.now()}}
+ return{payload,pending,mohila:_t==='mohila',attempts:0,queuedAt:Date.now()}}
 function enqueueSubmission(entry){const q=pubQueue();const i=q.findIndex(x=>(x.payload||x).id===entry.payload.id);
  if(i>=0)q[i]=entry;else q.push(entry);
  if(!savePubQueue(q)){/* storage full: chobi bad diye holeo form-ta queue-te thakuk */
@@ -884,7 +1022,7 @@ async function writePublicSubmission(entry){/* true = server confirm koreche (pe
  const id=entry.payload.id;const st=subState();const s=st[id]||(st[id]={});
  if(s.done)return true;
  if(typeof firebase==='undefined'||!FBDB)return false;
- if(!s.pending){try{const ex=(await FBDB.ref('gawsia_public_data/pendingMembers/'+id).once('value')).val();
+ if(!entry.mohila&&!s.pending){try{const ex=(await FBDB.ref('gawsia_public_data/pendingMembers/'+id).once('value')).val();
    if(ex)s.pending=true;
    else{await FBDB.ref('gawsia_public_data/pendingMembers/'+id).set(entry.pending);s.pending=true}
   }catch(e){try{await FBDB.ref('gawsia_public_data/pendingMembers/'+id).set(entry.pending);s.pending=true}
@@ -893,7 +1031,8 @@ async function writePublicSubmission(entry){/* true = server confirm koreche (pe
   catch(e){s.inboxTries=(s.inboxTries||0)+1}}
  /* ek path server-e poucheche, onno path bar bar reject holeo form harabe na:
     pending hole admin pending theke, inbox hole full data theke merge korbe */
- if((s.pending&&s.inbox)||(s.pending&&(s.inboxTries||0)>=3)||(s.inbox&&(s.pendingTries||0)>=3))s.done=true;
+ if(entry.mohila){if(s.inbox)s.done=true}/* mohila form sudhu admin inbox confirm holei done, public pending-e jay na */
+ else if((s.pending&&s.inbox)||(s.pending&&(s.inboxTries||0)>=3)||(s.inbox&&(s.pendingTries||0)>=3))s.done=true;
  st[id]=s;saveSubState(st);return !!s.done}
 async function flushPublicQueue(){if(PUB_FLUSHING)return;const q0=pubQueue();if(!q0.length)return;
  if(typeof firebase==='undefined'||!FBDB)return;
@@ -923,20 +1062,25 @@ function recoverLocalSubmissions(){/* admin device-e atke thaka form-o auto jabe
   if(!pubQueue().some(x=>(x.payload||x).id===m.id))enqueueSubmission(submissionEntry(m))});
  if(changed)saveSubState(st);
  if(RECOVERY_READY)flushPublicQueue()}
-function memberItem(m){return `<div class="item">${avatar(m,m.name)}<div class="inf"><b>${esc(m.name)}</b><small>${esc(bn(m.code||'অপেক্ষমাণ'))}${m.mobile?' • '+esc(bn(m.mobile)):''}${m.expat?' • ✈️ '+esc(m.country||'প্রবাসী'):''}</small></div><button class="icobtn" onclick="showID('${m.id}')">🪪 ID কার্ড</button></div>`}
+const MOHILA_MARK='মহিলা সদস্য';
+function memberType(m){if(!m)return'bangladeshi';if(['bangladeshi','probasi','mohila'].includes(m.mtype))return m.mtype;if(m.expat)return'probasi';if(String(m.country||'').trim()===MOHILA_MARK)return'mohila';return'bangladeshi'}
+function memberTypeLabel(m){const t=memberType(m);return t==='probasi'?('✈️ প্রবাসী সদস্য'+(m.country&&String(m.country).trim()!==MOHILA_MARK?' • '+m.country:'')):t==='mohila'?'🧕 মহিলা সদস্য':'বাংলাদেশি সদস্য'}
+function memberItem(m){return `<div class="item">${avatar(m,m.name)}<div class="inf"><b>${esc(m.name)}</b><small>${esc(bn(m.code||'অপেক্ষমাণ'))}${m.mobile?' • '+esc(bn(m.mobile)):''}${' • '+esc(memberTypeLabel(m))}</small></div><button class="icobtn" onclick="showID('${m.id}')">🪪 ID কার্ড</button></div>`}
 function sortedMembers(list){return [...list].sort((a,b)=>((Number(a.no)||999999)-(Number(b.no)||999999))||String(a.name||'').localeCompare(String(b.name||'')))}
-function renderMembers(){const q=normDigits(memSearch.value||'').trim().toLowerCase();const list=sortedMembers(DB.members.filter(m=>!q||(m.name||'').toLowerCase().includes(q)||(m.code||'').toLowerCase().includes(q)||normDigits(m.mobile||'').includes(q)));
+function renderMembers(){const q=normDigits(memSearch.value||'').trim().toLowerCase();const visible=isAdmin()?DB.members:DB.members.filter(m=>memberType(m)!=='mohila');/* public talika/search-e mohila sodosso dekhabe na */const list=sortedMembers(visible.filter(m=>!q||(m.name||'').toLowerCase().includes(q)||(m.code||'').toLowerCase().includes(q)||normDigits(m.mobile||'').includes(q)||memberTypeLabel(m).toLowerCase().includes(q)||String(m.country||'').toLowerCase().includes(q)));
 memberList.innerHTML=list.length?list.map(memberItem).join(''):`<div class="empty">কোনো সদস্য নেই</div>`;
-const ex=sortedMembers(DB.members.filter(m=>m.expat));expatList.innerHTML=ex.length?ex.map(memberItem).join(''):`<div class="empty">কোনো প্রবাসী সদস্য নেই</div>`}
+const ex=sortedMembers(DB.members.filter(m=>memberType(m)==='probasi'));expatList.innerHTML=ex.length?ex.map(memberItem).join(''):`<div class="empty">কোনো প্রবাসী সদস্য নেই</div>`;
+const moEl=document.getElementById('mohilaList');if(moEl){if(!isAdmin())moEl.innerHTML='';else{const mo=sortedMembers(DB.members.filter(m=>memberType(m)==='mohila'));moEl.innerHTML=mo.length?mo.map(memberItem).join(''):`<div class="empty">কোনো মহিলা সদস্য নেই</div>`}}}
 function delMember(id,fromSettings){if(!requireSettingsDelete(fromSettings))return;const m=DB.members.find(x=>x.id===id);if(!confirm('সদস্য '+(m?m.name+' ('+bn(m.code||'')+')':'')+' মুছে যাবে। নিশ্চিত?'))return;DB.members=DB.members.filter(x=>x.id!==id);save();renderAll();toast('সদস্য ডিলিট হয়েছে')}
-function memberQrData(m){const payload={code:m.code,no:m.no,name:m.name,mobile:m.mobile||'',join:m.join||'',expat:!!m.expat,country:m.country||''};
+function ensureQrToken(m){if(m&&/^[a-f0-9]{32,64}$/i.test(String(m.qrToken||'')))return m.qrToken;let tok='';try{const a=new Uint8Array(16);crypto.getRandomValues(a);tok=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){tok='';for(let i=0;i<32;i++)tok+='0123456789abcdef'[Math.floor(Math.random()*16)]}if(m){m.qrToken=tok;if(DB.members&&DB.members.includes(m)){try{save()}catch(e){}}}return tok}
+function memberQrData(m){const payload={code:m.code,no:m.no,name:m.name,mobile:m.mobile||'',join:m.join||'',mtype:memberType(m),expat:memberType(m)==='probasi',country:memberType(m)==='probasi'?(m.country||''):'' ,tok:ensureQrToken(m)};
 try{const b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 if(/^https?:$/.test(location.protocol))return location.origin+location.pathname+'?v='+APP_VERSION+'#idc='+b64}catch(e){}
 return m.code+' | '+m.name+' | '+(m.mobile||'')+' | '+(m.join||'')}
-function qrURL(m){return 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(memberQrData(m))}
+function qrURL(m){return 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&data='+encodeURIComponent(memberQrData(m))}
 function showID(id){const m=DB.members.find(x=>x.id===id);if(m)showIDData(m)}
 let CURID=null;
-function showIDData(m){CURID=m;const ph=imgSrc(m.photo);
+function showIDData(m,qrTok){if(m&&!m.qrToken&&typeof qrTok==='string'&&/^[a-f0-9]{32,64}$/i.test(qrTok))m.qrToken=qrTok;const _tokOk=typeof qrTok==='string'&&/^[a-f0-9]{32,64}$/i.test(qrTok)&&(!m.qrToken||m.qrToken===qrTok);if(memberType(m)==='mohila'&&!isAdmin()&&!_tokOk){/* sudhu private token-soho QR scan-e oi card khulbe; talika/search/manual GCK code-e mohila lock thakbe */let _mine=false;try{_mine=JSON.parse(localStorage.getItem('gawsia_my_submitted')||'[]').includes(m.id)}catch(e){}if(!_mine){toast('🔐 মহিলা সদস্যের তথ্য শুধু Admin দেখতে পারবে');return}}CURID=m;const ph=imgSrc(m.photo);
 idWrap.innerHTML=`<div id="idCardBox">
 <div class="atm-label">🪪 SMART ID CARD — সামনের দিক (FRONT)</div>
 <div class="atm">
@@ -945,7 +1089,7 @@ idWrap.innerHTML=`<div id="idCardBox">
 <div class="atm-photo">${ph?`<img src="${esc(ph)}" alt="">`:esc((m.name||'?').trim().charAt(0))}</div>
 <div class="atm-qr"><img crossorigin="anonymous" src="${qrURL(m)}" alt="স্মার্ট ID QR কোড"></div></div>
 <div class="atm-num"><small>MEMBER CARD NO • ইউনিক কার্ড নম্বর</small>${esc(bn(m.code||'অপেক্ষমাণ'))}</div>
-<div class="atm-bot"><div><div class="atm-name">${esc(m.name)}</div><div class="atm-role">সাধারণ সদস্য${m.expat?' • ✈️ প্রবাসী সদস্য':''}</div></div><div class="atm-holo">☪</div><div class="atm-valid">VALID FROM<b>${esc(bn(m.join||'—'))}</b></div></div>
+<div class="atm-bot"><div><div class="atm-name">${esc(m.name)}</div><div class="atm-role">${esc(memberTypeLabel(m))}</div></div><div class="atm-holo">☪</div><div class="atm-valid">VALID FROM<b>${esc(bn(m.join||'—'))}</b></div></div>
 </div>
 <div class="atm-label">পেছনের দিক (BACK)</div>
 <div class="atm back"><div class="atm-stripe"></div><div class="atm-backin">
@@ -956,7 +1100,7 @@ ${isAdmin()&&m.father?`<div class="r"><span>পিতার নাম</span><b>$
 <div class="r"><span>মোবাইল</span><b>${esc(bn(m.mobile||'—'))}</b></div>
 ${isAdmin()&&m.email?`<div class="r"><span>ইমেইল</span><b>${esc(m.email)}</b></div>`:''}
 ${isAdmin()&&m.addr?`<div class="r"><span>ঠিকানা</span><b>${esc(m.addr)}</b></div>`:''}
-${m.expat?`<div class="r"><span>প্রবাসী</span><b>${esc(m.country||'প্রবাসী সদস্য')}</b></div>`:''}
+<div class="r"><span>সদস্যের ধরন</span><b>${esc(memberTypeLabel(m))}</b></div>
 <div class="r"><span>যোগদান</span><b>${esc(fmtDate(m.join)||bn(m.join||'—'))}</b></div>
 </div><div class="atm-qr"><img crossorigin="anonymous" src="${qrURL(m)}" alt="স্মার্ট ID QR কোড"></div></div>
 <div class="atm-backfoot"><span class="glogo lg-back"></span>📷 <b>QR কোড স্ক্যান করলেই এই সদস্যের স্মার্ট ID কার্ড খুলবে</b><br>সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।<br>এই কার্ডটি গাউছিয়া কমিটি বাংলাদেশ কাটাখালীকুল শাখার সম্পত্তি</div>
@@ -964,12 +1108,127 @@ ${m.expat?`<div class="r"><span>প্রবাসী</span><b>${esc(m.country||
 </div>`;openM('idModal')}
 let DOWNLOADING_ID=false;
 async function downloadID(){if(DOWNLOADING_ID)return;if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
-DOWNLOADING_ID=true;try{const c=await html2canvas(document.getElementById('idCardBox'),{scale:2,useCORS:true});const a=document.createElement('a');a.download='smart-id-'+((CURID&&CURID.code)||'pending')+'.png';a.href=c.toDataURL('image/png');a.click()}catch(e){toast('কার্ড ডাউনলোড হয়নি — আবার চেষ্টা করুন')}finally{DOWNLOADING_ID=false}}
+DOWNLOADING_ID=true;try{const _box=document.getElementById('idCardBox');await Promise.all([..._box.querySelectorAll('img')].map(im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(res=>{im.onload=im.onerror=res;setTimeout(res,4000)})));const c=await html2canvas(_box,{scale:4,useCORS:true,backgroundColor:'#ffffff'});const a=document.createElement('a');a.download='smart-id-'+((CURID&&CURID.code)||'pending')+'.png';a.href=c.toDataURL('image/png');a.click()}catch(e){toast('কার্ড ডাউনলোড হয়নি — আবার চেষ্টা করুন')}finally{DOWNLOADING_ID=false}}
 let POSTING_BANNER=false;
 async function postBanner(){if(POSTING_BANNER||!requireAdmin())return;POSTING_BANNER=true;try{const f=bFile.files&&bFile.files[0];let img='';if(f){img=await fileToData(f,900)}
 if(!img){toast('ব্যানারের ছবি attach করুন');return}
 const b={id:uid(),img,title:bTitle.value.trim(),date:today()};DB.banners.push(b);DB.activeBanner=b.id;save();bFile.value=bTitle.value='';renderAll();toast('ব্যানার পোস্ট হয়েছে')}finally{POSTING_BANNER=false}}
 function renderBanners(){bannerList.innerHTML=DB.banners.length?[...DB.banners].reverse().map(b=>`<div class="item">${imgSrc(b.img)?`<img src="${esc(imgSrc(b.img))}" style="width:64px;height:48px;object-fit:cover;border-radius:8px">`:'<div style="width:64px;height:48px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center">🖼️</div>'}<div class="inf"><b>${esc(b.title||'ব্যানার')}</b><small>${fmtDate(b.date)} ${DB.activeBanner===b.id?'• <span class=chip>এখন শো হচ্ছে</span>':''}</small></div><button class="icobtn adminonly" onclick="setActiveBanner('${b.id}')">শো করুন</button><button class="icobtn" onclick="dlBanner('${b.id}')">⬇️</button><button class="icobtn adminonly" onclick="delBanner('${b.id}')">🗑️</button></div>`).join(''):`<div class="empty">কোনো ব্যানার নেই</div>`}
+
+/* ===== NOTICE: public board, Admin publish/edit/delete, official pad ===== */
+let SAVING_NOTICE=false;
+function noticeMemo(no,date){const y=/^\d{4}/.test(date||'')?date.slice(0,4):today().slice(0,4);
+return 'গাউছিয়া কমিটি/কাটাখালীকুল/'+bn(y)+'/'+bn(String(Math.max(1,Number(no)||1)).padStart(2,'0'))}
+function nextNoticeNoLocal(){return Math.max(Number(DB.seq&&DB.seq.notice)||0,...(DB.notices||[]).map(n=>Number(n.no)||0))+1}
+function sortedNotices(){if(!Array.isArray(DB.notices))DB.notices=[];
+return [...DB.notices].sort((a,b)=>((b.date||'').localeCompare(a.date||''))||((b._ts||0)-(a._ts||0))||((Number(b.no)||0)-(Number(a.no)||0)))}
+function openNoticeForm(){if(!requireAdmin())return;editNotice=null;go('notice');
+ntFormTitle.textContent='📢 নতুন নোটিশ প্রকাশ করুন';ntSaveBtn.textContent='📢 নোটিশ প্রকাশ করুন';
+ntDate.value=today();ntMemo.value=noticeMemo(nextNoticeNoLocal(),ntDate.value);
+ntTitle.value=ntBody.value=ntSignName.value=ntSignRole.value='';
+noticeFormCard.classList.add('open');setTimeout(()=>ntTitle.focus(),60)}
+function closeNoticeForm(){editNotice=null;noticeFormCard.classList.remove('open');
+ntFormTitle.textContent='📢 নতুন নোটিশ প্রকাশ করুন';ntSaveBtn.textContent='📢 নোটিশ প্রকাশ করুন'}
+function editNoticeFn(id){if(!requireAdmin())return;const n=(DB.notices||[]).find(x=>x.id===id);if(!n)return;
+editNotice=id;go('notice');ntFormTitle.textContent='✏️ নোটিশ এডিট করুন';ntSaveBtn.textContent='আপডেট করুন';
+ntMemo.value=n.memo||noticeMemo(n.no||nextNoticeNoLocal(),n.date);ntTitle.value=n.title||'';
+ntDate.value=/^\d{4}-\d{2}-\d{2}$/.test(n.date||'')?n.date:today();ntBody.value=n.body||'';
+ntSignName.value=n.signName||'';ntSignRole.value=n.signRole||'';
+noticeFormCard.classList.add('open');document.querySelector('main').scrollTop=0}
+async function saveNotice(){if(SAVING_NOTICE||!requireAdmin())return;SAVING_NOTICE=true;
+try{const title=ntTitle.value.trim(),body=ntBody.value.trim();
+if(!title||!body){toast('শিরোনাম ও বিবরণ লিখুন');return}
+const date=/^\d{4}-\d{2}-\d{2}$/.test(ntDate.value)?ntDate.value:today();
+const signName=ntSignName.value.trim(),signRole=ntSignRole.value.trim();
+let memo=ntMemo.value.trim();
+if(editNotice){const n=(DB.notices||[]).find(x=>x.id===editNotice);if(!n){closeNoticeForm();return}
+if(!memo)memo=noticeMemo(n.no||nextNoticeNoLocal(),date);
+Object.assign(n,{memo,memoAuto:(n.memoAuto&&memo===n.memo)||memo===noticeMemo(n.no||0,date),title,date,body,signName,signRole});
+closeNoticeForm();save();renderAll();toast('নোটিশ আপডেট হয়েছে');showNotice(n.id);return}
+const provisional=nextNoticeNoLocal();let no=0;
+if(typeof nextNumber==='function'&&typeof isFbAdmin==='function'&&isFbAdmin()&&PRIVATE_LOADED)no=await nextNumber('notice');
+const memoAuto=!memo||memo===noticeMemo(provisional,date)||(no>0&&memo===noticeMemo(no,date))||(memo.startsWith('গাউছিয়া কমিটি/কাটাখালীকুল/')&&memo.endsWith('/'+bn(String(provisional).padStart(2,'0'))));
+if(memoAuto)memo=noticeMemo(no>0?no:provisional,date);
+const n={id:uid(),no,memo,memoAuto,title,date,body,signName,signRole};
+if(!Array.isArray(DB.notices))DB.notices=[];DB.notices.push(n);
+DB.seq.notice=Math.max(Number(DB.seq.notice)||0,no||provisional);
+closeNoticeForm();save();renderAll();toast('নোটিশ প্রকাশ হয়েছে');showNotice(n.id)}
+finally{SAVING_NOTICE=false}}
+function delNotice(id){if(!requireAdmin())return;const n=(DB.notices||[]).find(x=>x.id===id);if(!n)return;
+if(!confirm('এই নোটিশটি মুছে যাবে: '+n.title+'\nনিশ্চিত?'))return;
+DB.notices=DB.notices.filter(x=>x.id!==id);if(editNotice===id)closeNoticeForm();
+save();renderAll();toast('নোটিশ ডিলিট হয়েছে')}
+
+function noticeCard(n){return `<div class="notice-card">
+<span class="nt-memo">স্মারক নং: ${esc(bn(n.memo||noticeMemo(n.no,n.date)))}</span>
+<div class="nt-title">${esc(n.title||'')}</div>
+<div class="nt-date">📅 ${fmtDate(n.date)}</div>
+<div class="nt-body">${esc(n.body||'')}</div>
+${(n.signName||n.signRole)?`<div class="nt-sign">✍️ ${esc(n.signName||'')}${n.signName&&n.signRole?', ':''}${esc(n.signRole||'')}</div>`:''}
+<div class="nt-actions"><button class="nt-pad-btn" onclick="showNotice('${n.id}')">📄 প্যাডে দেখুন ও প্রিন্ট করুন</button>
+<button class="nt-share-btn" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG)</button></div>
+<div class="nt-admin adminonly"><button class="icobtn" onclick="editNoticeFn('${n.id}')">✏️ এডিট</button>
+<button class="icobtn nt-del" onclick="delNotice('${n.id}')">🗑️ ডিলিট</button></div></div>`}
+function renderNotices(){const list=sortedNotices();
+const el=document.getElementById('noticeList');
+if(el)el.innerHTML=list.length?list.map(noticeCard).join(''):`<div class="empty">কোনো নোটিশ নেই</div>`;
+const home=document.getElementById('homeNoticeList');
+if(home)home.innerHTML=list.length?list.slice(0,3).map(n=>`<div class="notice-card" style="margin-bottom:9px">
+<span class="nt-memo">স্মারক নং: ${esc(bn(n.memo||noticeMemo(n.no,n.date)))}</span>
+<div class="nt-title">${esc(n.title||'')}</div><div class="nt-date">📅 ${fmtDate(n.date)}</div>
+<div class="nt-actions"><button class="nt-pad-btn" onclick="showNotice('${n.id}')">📄 প্যাডে দেখুন ও প্রিন্ট করুন</button>
+<button class="nt-share-btn" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG)</button></div></div>`).join('')
+:`<div class="empty" style="padding:14px 10px">কোনো নোটিশ নেই</div>`}
+function showNotice(id){const n=(DB.notices||[]).find(x=>x.id===id);if(!n)return;CURNT=n;
+noticeSheet.innerHTML=`<div class="np-topbar noprint"><b>কমিটির অফিসিয়াল প্যাড ভিউ</b>
+<span><button class="np-print" onclick="printNotice()">🖨️ প্রিন্ট</button>
+<button class="x" onclick="closeM('noticeModal')" aria-label="বন্ধ করুন">✕</button></span></div>
+<div class="notice-pad" id="noticePad">
+<div class="np-head"><span class="glogo lg-ring np-logo" role="img" aria-label="গাউছিয়া কমিটি বাংলাদেশ লোগো"></span>
+<div class="np-org">গাউছিয়া কমিটি বাংলাদেশ</div>
+<div class="np-branch">কাটাখালীকুল শাখা</div>
+<div><span class="np-slo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</span></div></div>
+<hr class="np-rule">
+<div class="np-meta"><span>স্মারক নং: ${esc(bn(n.memo||noticeMemo(n.no,n.date)))}</span><span>তারিখ: ${fmtDate(n.date)}</span></div>
+<div class="np-label"><span>বিজ্ঞপ্তি / নোটিশ</span></div>
+<div class="np-title">${esc(n.title||'')}</div>
+<div class="np-body">${esc(n.body||'')}</div>
+<div class="np-signwrap"><div class="np-sign"><div class="ln">${esc(n.signName||'স্বাক্ষর')}</div>
+<div class="rl">${n.signRole?esc(n.signRole)+'<br>':''}গাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখা</div></div></div>
+<div class="np-foot">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div>
+</div>
+<div class="rc-actions noprint"><button class="btn" onclick="printNotice()">🖨️ প্রিন্ট / PDF (এক পেজ)</button>
+<button class="btn share" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG ছবি)</button></div>`;
+openM('noticeModal')}
+function printNotice(){const pad=document.getElementById('noticePad');
+if(pad&&pad.scrollHeight>0){const est=pad.scrollHeight*Math.min(1,(pad.clientWidth||340)/688);
+const z=Math.max(.55,Math.min(1,1040/Math.max(est,1)));
+document.documentElement.style.setProperty('--np-zoom',z);
+const reset=()=>document.documentElement.style.removeProperty('--np-zoom');
+window.addEventListener('afterprint',reset,{once:true});setTimeout(reset,1500)}
+window.print()}
+async function makeNoticeJpg(n){if(!CURNT||CURNT.id!==n.id||!document.getElementById('noticePad')){
+showNotice(n.id);await new Promise(res=>setTimeout(res,450))}
+const box=document.getElementById('noticePad');if(!box)throw new Error('no notice pad');
+const c=await html2canvas(box,{scale:2,useCORS:true,backgroundColor:'#ffffff'});
+const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));
+if(!blob)throw new Error('jpg failed');return blob}
+function showNoticeJpgFallback(n,blob){const url=URL.createObjectURL(blob);
+noticeImgSheet.innerHTML=`<button class="x" onclick="closeM('noticeImgModal')">✕</button>
+<h3>📤 নোটিশের JPG ছবি</h3>
+<img src="${url}" alt="নোটিশ: ${esc(n.title||'')}" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)">
+<button class="btn" onclick="shareNotice('${n.id}')">📤 আবার শেয়ার চেষ্টা করুন</button>
+<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="${url}" download="notice-${esc(String(n.no||n.id))}.jpg">⬇️ ছবি সেভ করুন (JPG)</a>`;
+openM('noticeImgModal')}
+async function shareNotice(id){const n=(DB.notices||[]).find(x=>x.id===id)||(CURNT&&CURNT.id===id?CURNT:null);if(!n)return;
+if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+try{toast('JPG ছবি তৈরি হচ্ছে…');const blob=await makeNoticeJpg(n);
+const file=new File([blob],'notice-'+(n.no||n.id)+'.jpg',{type:'image/jpeg'});
+if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+try{await navigator.share({files:[file],title:n.title||'নোটিশ'});closeM('noticeImgModal');return}
+catch(e){if(e&&e.name==='AbortError')return}}
+showNoticeJpgFallback(n,blob)}
+catch(e){if(e&&e.name==='AbortError')return;toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
 function setActiveBanner(id){if(!requireAdmin())return;DB.activeBanner=id;save();renderAll()}
 function dlBanner(id){const b=DB.banners.find(x=>x.id===id);if(!b||!imgSrc(b.img))return;const a=document.createElement('a');a.href=imgSrc(b.img);a.download='banner.png';a.target='_blank';a.click()}
 function delBanner(id){if(!requireAdmin())return;DB.banners=DB.banners.filter(x=>x.id!==id);if(DB.activeBanner===id)DB.activeBanner=DB.banners.length?DB.banners[DB.banners.length-1].id:null;save();renderAll()}
@@ -984,7 +1243,7 @@ setTimeout(tickScan,700)}
 function stopScan(){if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}closeM('scanModal')}
 function findByCode(raw){raw=String(raw||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 const hm=raw.match(/rc=([A-Za-z0-9\-_]+)/);if(hm){try{const p=decodeReceiptQr(hm[1]);stopScan();showReceiptData(Object.assign({id:'qr'},p));return}catch(e){}}
-const im=raw.match(/idc=([A-Za-z0-9\-_]+)/);if(im){try{const p=decodeReceiptQr(im[1]);stopScan();const local=p.code?DB.members.find(x=>x.code===p.code):null;showIDData(local||p);return}catch(e){}}
+const im=raw.match(/idc=([A-Za-z0-9\-_]+)/);if(im){try{const p=decodeReceiptQr(im[1]);stopScan();const local=p.code?DB.members.find(x=>x.code===p.code):null;showIDData(local||p,p.tok||'');return}catch(e){}}
 const gm=raw.match(/GCK-R-(\d+)/i);const rm=raw.match(/ROSHID-(\d+)/i);const rno=gm?Number(gm[1]):(rm?Number(rm[1]):(/^\d+$/.test(raw.trim())?Number(raw.trim()):null));
 if(rno){const r=DB.receipts.find(x=>Number(x.no)===rno);if(r){stopScan();showReceipt(r.id);return}toast('এই নম্বরের রশিদ পাওয়া যায়নি — ডেটা লোড হলে আবার চেষ্টা করুন');return}
 const gm2=raw.match(/GCK-(\d+)/i);const code=gm2?('GCK-'+String(Number(gm2[1])).padStart(4,'0')):raw.trim();const m=DB.members.find(x=>x.code===code||x.name===code||normMobile(x.mobile)===normMobile(code));
@@ -995,12 +1254,12 @@ function fillSettings(){renderSettingsDeletes()}
 function renderSettingsDeletes(){
 const delBtn=fn=>`<button class="icobtn" style="color:#c0392b;font-weight:800;white-space:nowrap" onclick="${fn}">🗑️ ডিলিট</button>`;
 const set=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html};
-set('delMemberList',DB.members.length?DB.members.map(m=>`<div class="item"><div class="inf"><b>${esc(m.name)}</b><small>${esc(bn(m.code||'অপেক্ষমাণ'))} • ${esc(bn(m.mobile||''))}${m.expat?' • ✈️ '+esc(m.country||'প্রবাসী'):''}</small></div>${delBtn(`delMember('${m.id}',true)`)}</div>`).join(''):`<div class="empty">কোনো সদস্য নেই</div>`);
+set('delMemberList',DB.members.length?DB.members.map(m=>`<div class="item"><div class="inf"><b>${esc(m.name)}</b><small>${esc(bn(m.code||'অপেক্ষমাণ'))} • ${esc(bn(m.mobile||''))}${' • '+esc(memberTypeLabel(m))}</small></div>${delBtn(`delMember('${m.id}',true)`)}</div>`).join(''):`<div class="empty">কোনো সদস্য নেই</div>`);
 set('delAdvisorList',DB.advisors.length?DB.advisors.map(p=>`<div class="item"><div class="inf"><b>${esc(p.name)}</b><small>${esc(bn(p.mobile||''))}${(p.pesha||p.profession)?' • '+esc(p.pesha||p.profession):''}</small></div>${delBtn(`delPerson('advisor','${p.id}',true)`)}</div>`).join(''):`<div class="empty">কোনো উপদেষ্টা নেই</div>`);
 set('delReceiptList',DB.receipts.length?[...DB.receipts].reverse().map(r=>`<div class="item"><div class="inf"><b>${bn(rcCode(r))} — ${esc(r.name)}</b><small>${fmtDate(r.date)} • খাত: ${esc(r.khaat||'—')} • ${r.type==='out'?'প্রদান/খরচ (Dr)':'গ্রহণ/জমা (Cr)'} • ${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</small></div><span class="amt ${r.type==='out'?'minus':'plus'}">${r.type==='out'?'−':'+'} ${money(r.amt)}</span>${delBtn(`delReceipt('${r.id}',true)`)}</div>`).join(''):`<div class="empty">কোনো রশিদ/ভাউচার নেই</div>`);
 const rcById={};(DB.receipts||[]).forEach(r=>rcById[r.id]=r);
 set('delCashList',DB.cash.length?[...DB.cash].reverse().map(e=>{const r=rcById[e.rcId];const nm=(r&&r.name)||String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';return `<div class="item"><div class="inf"><b>${esc(nm)}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.type==='out'?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'}${r?' • '+bn(rcCode(r)):''}</small></div><span class="amt ${e.type==='out'?'minus':'plus'}">${e.type==='out'?'−':'+'} ${money(e.amt)}</span>${delBtn(`delCashPosting('${e.id}',true)`)}</div>`}).join(''):`<div class="empty">ক্যাশ বইয়ে কোনো পোস্টিং নেই</div>`)}
-function copyRules(){const rules={"rules": {"gawsia": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')"}, "gawsia_public_data": {".read": true, ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "pendingMembers": {"$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "submittedAt": {".validate": "newData.isNumber()"}, "pending": {".validate": "newData.isBoolean()"}, "$other": {".validate": false}}}}, "gawsia_public": {"members": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "no": {".validate": "newData.isNumber()"}, "code": {".validate": "newData.isString() && newData.val().length <= 20"}, "father": {".validate": "newData.isString() && newData.val().length <= 100"}, "email": {".validate": "newData.isString() && newData.val().length <= 100"}, "addr": {".validate": "newData.isString() && newData.val().length <= 300"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "submittedAt": {".validate": "newData.isNumber()"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "$other": {".validate": false}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
+function copyRules(){const rules={"rules": {"gawsia": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')"}, "gawsia_public_data": {".read": true, ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "pendingMembers": {"$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "submittedAt": {".validate": "newData.isNumber()"}, "pending": {".validate": "newData.isBoolean()"}, "$other": {".validate": false}}}}, "gawsia_public": {"members": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "no": {".validate": "newData.isNumber()"}, "code": {".validate": "newData.isString() && newData.val().length <= 20"}, "father": {".validate": "newData.isString() && newData.val().length <= 100"}, "email": {".validate": "newData.isString() && newData.val().length <= 100"}, "addr": {".validate": "newData.isString() && newData.val().length <= 300"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "submittedAt": {".validate": "newData.isNumber()"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "$other": {".validate": false}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
 /* FIREBASE BACKEND — Realtime Database (no secret in the file).
    SERVER-I MAIN SOURCE, localStorage sudhu cache + pending ops queue.
    - Puro node kokhono overwrite hoy na: prottek record alada path-e
@@ -1015,24 +1274,25 @@ function copyRules(){const rules={"rules": {"gawsia": {".read": "auth != null &&
      (public projection) — pending sathe sathe sob device-e show hoy,
      admin merge korle number boshe approved member hoye jay.
    PRIVATE gawsia/ = full data, sudhu Admin. PUBLIC gawsia_public_data/
-   = banner/member(mobile shoho)/advisor/committee list/rosid/cash book,
+   = banner/member(mobile shoho)/advisor/committee list/rosid/cash book/notice,
    login chara pora jay, lekha sudhu Admin (pending create-only chara). */
 let FBAPP=null,FBAUTH=null,FBDB=null,FBUSER=null,FBREADY=false,FBAPPLYING=false,FBLISTENING=false,FBREFS=[],FB_CONNECTED=false,FBAUTH_WATCHING=false,FB_SDK_LOADING=false;
 const DEVICEID=(()=>{try{let d=localStorage.getItem('gawsia_device_id');if(!d){d=uid()+Date.now().toString(36);localStorage.setItem('gawsia_device_id',d)}return d}catch(e){return uid()}})();
 function fbConfig(){return{apiKey:SET.fb.apiKey,authDomain:SET.fb.authDomain,databaseURL:SET.fb.dbUrl,projectId:SET.fb.projectId,storageBucket:SET.fb.bucket,messagingSenderId:SET.fb.sender,appId:SET.fb.appId,measurementId:SET.fb.measure}}
 function isFbAdmin(){return !!FBUSER&&(FBUSER.email===ADMIN_FB_EMAIL||FBUSER.email===ADMIN_SYNC_EMAIL)}
-const COLLS=['receipts','cash','committee','committeeLists','advisors','members','banners'];
-const PUBCOLLS=['members','advisors','committeeLists','banners','receipts','cash'];
+const COLLS=['receipts','cash','committee','committeeLists','advisors','members','banners','notices'];
+const PUBCOLLS=['members','advisors','committeeLists','banners','receipts','cash','notices'];
 const cloneO=o=>JSON.parse(JSON.stringify(o==null?null:o));
 function sanitizeSync(o){const clean=x=>{if(Array.isArray(x))return x.map(clean);if(x&&typeof x==='object'){const r={};Object.keys(x).forEach(k=>{if(/[.#$\[\]\/]/.test(k)||x[k]===undefined)return;r[k]=clean(x[k])});return r}return x};
  const c=clean(cloneO(o))||{};['photo','file','img'].forEach(k=>{if(typeof c[k]==='string'&&c[k].startsWith('data:')&&c[k].length>600000)delete c[k]});return c}
 function unkeyed(v){if(!v)return[];if(Array.isArray(v))return v.filter(x=>x&&validId(x.id));return Object.keys(v).sort().filter(k=>validId(k)&&v[k]&&typeof v[k]==='object').map(k=>Object.assign({},v[k],{id:k}))}
 function keyedMap(v){const o={};unkeyed(v).forEach(x=>{o[x.id]=x});return o}/* server key-i asol id — crafted id diye onclick/XSS hobe na */
-function publicMember(m){return{id:m.id,no:m.no||0,code:m.code||'',name:m.name,mobile:m.mobile||'',join:m.join||'',expat:!!m.expat,country:m.country||'',photo:m.photo||'',_ts:m._ts||0}}
+function publicMember(m){const t=memberType(m);if(t==='mohila')return null;/* mohila sodosso public data-te jabe na, sudhu private (admin) node-e thakbe */return{id:m.id,no:m.no||0,code:m.code||'',name:m.name,mobile:m.mobile||'',join:m.join||'',mtype:t,expat:t==='probasi',country:t==='probasi'?(m.country||''):'' ,photo:m.photo||'',_ts:m._ts||0}}
 function publicAdvisor(x){return{id:x.id,name:x.name,addr:x.addr||x.address||'',mobile:x.mobile||'',pesha:x.pesha||x.profession||'',photo:x.photo||'',_ts:x._ts||0}}
 function publicReceipt(r){return{id:r.id,no:r.no||0,name:r.name,addr:r.addr||'',khaat:r.khaat||'',amt:Number(r.amt)||0,med:r.med||'cash',date:r.date||'',type:r.type||'in',_ts:r._ts||0}}
 function publicCash(e){return{id:e.id,type:e.type||'in',desc:e.desc||'',khaat:e.khaat||'',amt:Number(e.amt)||0,med:e.med||'cash',date:e.date||'',rcId:e.rcId||'',_ts:e._ts||0}}
-function projRec(coll,r){if(coll==='members')return publicMember(r);if(coll==='advisors')return publicAdvisor(r);if(coll==='receipts')return publicReceipt(r);if(coll==='cash')return publicCash(r);return sanitizeSync(r)}
+function publicNotice(n){return{id:n.id,no:Number(n.no)||0,memo:n.memo||'',memoAuto:!!n.memoAuto,title:n.title||'',date:n.date||'',body:n.body||'',signName:n.signName||'',signRole:n.signRole||'',_ts:n._ts||0}}
+function projRec(coll,r){if(coll==='notices')return publicNotice(r);if(coll==='members')return publicMember(r);if(coll==='advisors')return publicAdvisor(r);if(coll==='receipts')return publicReceipt(r);if(coll==='cash')return publicCash(r);return sanitizeSync(r)}
 let PRIVATE_LOADED=false,PUB_SNAP_GOT=false,INBOX_GOT=false,SERVER_HAS_DATA=false,PUB_HAS_DATA=false;
 let PUB_VERIFIED=false,PRIV_VERIFIED=false,LAST_PUB_OK=0,LAST_PRIV_OK=0,INBOX_ERR=false;/* green-er proman: server snapshot sotti esheche */
 let PRIV_SNAP=null,PUB_SNAP=null,INBOX_SNAP={};
@@ -1125,7 +1385,7 @@ function handlePublicSnapshot(v){
 function applyPublicRemote(v){FBAPPLYING=true;
  const snap=PUB_SNAP||parseSnap(v,PUBCOLLS);
  let myIds=[];try{myIds=JSON.parse(localStorage.getItem('gawsia_my_submitted')||'[]')}catch(e){}
- PUBCOLLS.forEach(coll=>{const remote=unkeyed(v&&v[coll]);const rIds={};remote.forEach(r=>rIds[r.id]=1);
+ PUBCOLLS.forEach(coll=>{let remote=unkeyed(v&&v[coll]);if(coll==='members')remote=remote.filter(r=>memberType(r)!=='mohila');const rIds={};remote.forEach(r=>rIds[r.id]=1);
   const localMap={};(DB[coll]||[]).forEach(r=>{if(r&&r.id)localMap[r.id]=r});
   const out=remote.map(r=>{const old=localMap[r.id];if(old)['father','mobile','email','addr','photo','img','file'].forEach(f=>{if(old[f]&&!r[f])r[f]=old[f]});return r});
   (DB[coll]||[]).forEach(r=>{if(!r||!r.id||rIds[r.id])return;
@@ -1134,13 +1394,14 @@ function applyPublicRemote(v){FBAPPLYING=true;
    if(!remote.length)out.push(r)/* khali public node local cache muche dibe na */});
   DB[coll]=out});
  /* pending form submission: approved na holeo sob device-e sathe sathe show */
- const pend=Object.values((PUB_SNAP&&PUB_SNAP.pendingMembers)||{});
+ const pend=Object.values((PUB_SNAP&&PUB_SNAP.pendingMembers)||{}).filter(p=>memberType(p)!=='mohila');
  pend.forEach(p=>{if(!DB.members.some(m=>m.id===p.id)&&!DB.members.some(m=>Number(m.no)>0&&normMobile(m.mobile)===normMobile(p.mobile)&&(m.name||'').trim().toLowerCase()===(p.name||'').trim().toLowerCase())&&!isTomb(snap,'members',p.id))
   DB.members.push(Object.assign({no:0,code:'',father:'',email:'',addr:''},p))});
  if(v&&v.meta&&v.meta.activeBanner)DB.activeBanner=v.meta.activeBanner;
  if(DB.banners.length&&!DB.banners.some(x=>x.id===DB.activeBanner))DB.activeBanner=DB.banners[DB.banners.length-1].id;
  DB.seq.member=Math.max(DB.seq.member||0,...DB.members.map(m=>Number(m.no)||0),0);
  DB.seq.receipt=Math.max(DB.seq.receipt||0,...DB.receipts.map(r=>Number(r.no)||0),0);
+ DB.seq.notice=Math.max(Number(DB.seq.notice)||0,...(DB.notices||[]).map(n=>Number(n.no)||0),0);
  safeLocalSave();LAST_LOCAL=cloneO(DB);FBAPPLYING=false;renderAll()}
 /* Messenger/in-app browser-e websocket atke gele REST polling-e public data asbe */
 let LAST_PUB_JSON='',PUB_POLLING=false;
@@ -1161,15 +1422,15 @@ async function ensureCounter(kind,min){if(!FBDB||!isFbAdmin())return false;
  if(COUNTER_OK[kind]&&(min||0)<=(COUNTER_MIN[kind]||0))return true;/* bar bar transaction = listener loop */
  try{await FBDB.ref('gawsia/counters/'+kind).transaction(cur=>Math.max(Number(cur)||0,min||0));COUNTER_OK[kind]=true;COUNTER_MIN[kind]=Math.max(COUNTER_MIN[kind]||0,min||0);return true}catch(e){return false}}
 async function nextNumber(kind){if(!FBDB||!isFbAdmin())return 0;
- const min=kind==='member'?Math.max(0,...DB.members.map(m=>Number(m.no)||0)):Math.max(0,...DB.receipts.map(r=>Number(r.no)||0));
+ const min=kind==='member'?Math.max(0,...DB.members.map(m=>Number(m.no)||0)):kind==='notice'?Math.max(0,...(DB.notices||[]).map(n=>Number(n.no)||0)):Math.max(0,...DB.receipts.map(r=>Number(r.no)||0));
  if(!COUNTER_OK[kind])await ensureCounter(kind,min);
  try{const res=await FBDB.ref('gawsia/counters/'+kind).transaction(cur=>(Number(cur)||0)+1);
   const val=res&&res.snapshot?Number(res.snapshot.val())||0:0;if(val)COUNTER_OK[kind]=true;return val}catch(e){return 0}}
-async function assignNumber(coll,rec){const kind=coll==='members'?'member':'receipt';const no=await nextNumber(kind);
- if(!no)return false;rec.no=no;if(coll==='members')rec.code='GCK-'+String(no).padStart(4,'0');return true}
+async function assignNumber(coll,rec){const kind=coll==='members'?'member':coll==='notices'?'notice':'receipt';const no=await nextNumber(kind);
+ if(!no)return false;rec.no=no;if(coll==='members')rec.code='GCK-'+String(no).padStart(4,'0');if(coll==='notices'&&rec.memoAuto&&typeof noticeMemo==='function')rec.memo=noticeMemo(no,rec.date);return true}
 /* Duplicate number merge: server record number rekhe dibe, baki der notun number */
 async function dedupeNumbers(serverIds){let changed=false;
- for(const coll of['members','receipts']){const groups={};
+ for(const coll of['members','receipts','notices']){const groups={};
   (DB[coll]||[]).forEach(r=>{const no=Number(r.no)||0;if(no>0){(groups[no]=groups[no]||[]).push(r)}});
   for(const no of Object.keys(groups)){const g=groups[no];if(g.length<2)continue;
    g.sort((a,b)=>((serverIds&&serverIds[coll+'/'+b.id]?1:0)-(serverIds&&serverIds[coll+'/'+a.id]?1:0))||((a._ts||a.submittedAt||0)-(b._ts||b.submittedAt||0))||String(a.id).localeCompare(String(b.id)));
@@ -1189,10 +1450,10 @@ async function flushOps(){if(FLUSHING||!OPS.length){updateSyncDot();return}
    if(srv&&(srv._ts||0)>op.ts&&stripTsJson(srv)!==stripTsJson(op.data))return false;
    return true});persistOps();
   /* number na thaka member/receipt server-e jawar age counter theke number pabe */
-  for(const op of[...OPS]){if(!op.del&&(op.coll==='members'||op.coll==='receipts')&&!(Number(op.data&&op.data.no)>0)){
+  for(const op of[...OPS]){if(!op.del&&(op.coll==='members'||op.coll==='receipts'||op.coll==='notices')&&!(Number(op.data&&op.data.no)>0)){
    const rec=(DB[op.coll]||[]).find(r=>r.id===op.id)||op.data;
    if(rec&&await assignNumber(op.coll,rec)){op.data=cloneO(rec);const local=(DB[op.coll]||[]).find(r=>r.id===op.id);
-    if(local){local.no=rec.no;if(op.coll==='members')local.code=rec.code}
+    if(local){local.no=rec.no;if(op.coll==='members')local.code=rec.code;if(op.coll==='notices'&&rec.memo)local.memo=rec.memo}
     safeLocalSave();LAST_LOCAL=cloneO(DB);renderAll()}
    else throw new Error('counter unavailable')}}
   while(OPS.length){const batch=OPS.slice(0,20);const up={};
@@ -1201,7 +1462,7 @@ async function flushOps(){if(FLUSHING||!OPS.length){updateSyncDot();return}
      up['gawsia_public_data/meta']={activeBanner:op.data.activeBanner||null,financialPublic:true,mobilePublic:true,updatedAt:Date.now()};return}
     if(!op.pubOnly){up['gawsia/'+op.coll+'/'+op.id]=op.del?null:sanitizeSync(op.data);
     up['gawsia/tombstones/'+op.coll+'/'+op.id]=op.del?op.ts:null}
-    if(PUBCOLLS.includes(op.coll)){up['gawsia_public_data/'+op.coll+'/'+op.id]=op.del?null:sanitizeSync(projRec(op.coll,op.data));
+    if(PUBCOLLS.includes(op.coll)){const _proj=op.del?null:projRec(op.coll,op.data);up['gawsia_public_data/'+op.coll+'/'+op.id]=_proj?sanitizeSync(_proj):null;
      if(!op.pubOnly)up['gawsia_public_data/tombstones/'+op.coll+'/'+op.id]=op.del?op.ts:null}});
    up['gawsia/meta/updatedAt']=Date.now();up['gawsia/meta/updatedBy']=DEVICEID;
    await FBDB.ref().update(up);
@@ -1209,7 +1470,7 @@ async function flushOps(){if(FLUSHING||!OPS.length){updateSyncDot();return}
    OPS=OPS.filter(o=>!doneKeys[o.k+'@'+o.ts]);persistOps();
    batch.forEach(op=>{if(op.coll==='_meta')return;
     if(PRIV_SNAP){if(op.del)delete PRIV_SNAP[op.coll][op.id];else PRIV_SNAP[op.coll][op.id]=cloneO(op.data)}
-    if(PUB_SNAP&&PUBCOLLS.includes(op.coll)){if(op.del)delete PUB_SNAP[op.coll][op.id];else PUB_SNAP[op.coll][op.id]=projRec(op.coll,op.data)}});
+    if(PUB_SNAP&&PUBCOLLS.includes(op.coll)){const _pp=op.del?null:projRec(op.coll,op.data);if(_pp)PUB_SNAP[op.coll][op.id]=_pp;else delete PUB_SNAP[op.coll][op.id]}});
    if(batch.some(o=>!o.del&&o.coll!=='_meta'))SERVER_HAS_DATA=true;
    if(batch.some(o=>!o.del&&PUBCOLLS.includes(o.coll)))PUB_HAS_DATA=true}
   setSyncStatus('সিঙ্ক হয়েছে ✓');
@@ -1218,7 +1479,9 @@ async function flushOps(){if(FLUSHING||!OPS.length){updateSyncDot();return}
 function repairPublic(){/* public node khali/bhul hole private data theke per-record repair */
  if(!isAdmin()||!isFbAdmin()||!PRIVATE_LOADED||!PUB_SNAP_GOT)return;let queued=false;
  PUBCOLLS.forEach(coll=>{(DB[coll]||[]).forEach(r=>{if(!r||!r.id||pendingOp(coll,r.id))return;
-   const pub=PUB_SNAP[coll][r.id];const proj=sanitizeSync(projRec(coll,r));
+   const pub=PUB_SNAP[coll][r.id];const rawProj=projRec(coll,r);
+   if(!rawProj){if(pub){enqueueOp(coll,r.id,true,null,Date.now(),true);queued=true}return}/* mohila: public node-e thakle muche jabe, private thakbe */
+   const proj=sanitizeSync(rawProj);
    if(!pub||canonJson(sanitizeSync(pub))!==canonJson(proj)){enqueueOp(coll,r.id,false,r,r._ts||Date.now(),true);queued=true}})});
  if(!pendingOp('_meta','meta')&&(!PUB_SNAP.meta||(PUB_SNAP.meta.activeBanner||null)!==(DB.activeBanner||null))){
   enqueueOp('_meta','meta',false,{activeBanner:DB.activeBanner||null,khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]},Date.now());queued=true}
@@ -1262,9 +1525,10 @@ async function handlePrivateSnapshot(v){if(!isAdmin())return;FBAPPLYING=true;PRI
  migrateLegacyCash();
  DB.seq.member=Math.max(0,...DB.members.map(m=>Number(m.no)||0));
  DB.seq.receipt=Math.max(0,...DB.receipts.map(r=>Number(r.no)||0));
+ DB.seq.notice=Math.max(0,...(DB.notices||[]).map(n=>Number(n.no)||0));
  safeLocalSave();LAST_LOCAL=cloneO(DB);FBAPPLYING=false;PRIVATE_LOADED=true;
  renderAll();
- await ensureCounter('member',DB.seq.member);await ensureCounter('receipt',DB.seq.receipt);
+ await ensureCounter('member',DB.seq.member);await ensureCounter('receipt',DB.seq.receipt);await ensureCounter('notice',DB.seq.notice);
  await dedupeNumbers(serverIds);
  repairPublic();processPendingForAdmin();queueInboxProcessing();
  if(OPS.length)schedulePush();updateSyncDot()}
@@ -1282,9 +1546,10 @@ async function mergeSubmitted(pl,keyId){/* pl: inbox full ba pending projection 
  let m=DB.members.find(x=>x.id===pl.id);
  if(!m){const dup=DB.members.find(x=>normMobile(x.mobile)===pl.mobile&&(x.name||'').trim().toLowerCase()===pl.name.trim().toLowerCase());
   if(dup)m=dup}
- if(m){['father','mobile','email','addr','join','country','photo'].forEach(f=>{if(pl[f]&&!m[f])m[f]=pl[f]});
-  if(pl.expat)m.expat=true}
- else{m={id:pl.id||uid(),no:0,code:'',name:pl.name,father:pl.father||'',mobile:pl.mobile,email:pl.email||'',addr:pl.addr||'',join:pl.join||today(),expat:!!pl.expat,country:pl.country||'',photo:pl.photo||'',submittedAt:pl.submittedAt||Date.now()};
+ const _pt=memberType(pl);
+  if(m){['father','mobile','email','addr','join','photo'].forEach(f=>{if(pl[f]&&!m[f])m[f]=pl[f]});
+  m.mtype=_pt;m.expat=_pt==='probasi';m.country=_pt==='probasi'?(pl.country||m.country||''):''}
+ else{m={id:pl.id||uid(),no:0,code:'',name:pl.name,father:pl.father||'',mobile:pl.mobile,email:pl.email||'',addr:pl.addr||'',join:pl.join||today(),mtype:_pt,expat:_pt==='probasi',country:_pt==='probasi'?(pl.country||''):'' ,photo:pl.photo||'',submittedAt:pl.submittedAt||Date.now()};
   DB.members.push(m)}
  if(!(Number(m.no)>0)&&FBDB){try{const sv=(await FBDB.ref('gawsia/members/'+m.id).once('value')).val();
    if(sv&&Number(sv.no)>0){m.no=sv.no;m.code=sv.code||('GCK-'+String(sv.no).padStart(4,'0'))}}catch(e){}}
@@ -1313,7 +1578,7 @@ function processPendingForAdmin(){if(!isAdmin()||!isFbAdmin()||!PRIVATE_LOADED||
    FBDB.ref('gawsia_public_data/pendingMembers/'+p.id).remove().catch(()=>{})}).catch(()=>{})})}
 function exportData(){if(!requireAdmin())return;const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(DB));a.download='gausia-committee-backup.json';a.click()}
 function importData(inp){if(!requireAdmin())return;const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=Object.assign(defDB(),JSON.parse(r.result));save();renderAll();toast('Import হয়েছে')}catch(e){toast('ফাইলটি পড়া যায়নি')}};r.readAsText(f)}
-function renderAll(){updateReceiptTypeUI();renderKhaats();renderHome();renderReceipts();renderCash();renderPeople();renderCommitteeLists();renderMembers();renderBanners();fillSettings();
+function renderAll(){updateReceiptTypeUI();renderKhaats();renderHome();renderReceipts();renderCash();renderPeople();renderCommitteeLists();renderMembers();renderBanners();renderNotices();fillSettings();
 if(window.PENDING_QR_CODE){const m=DB.members.find(x=>x.code===window.PENDING_QR_CODE);if(m){window.PENDING_QR_CODE=null;showIDData(m)}}}
 document.querySelectorAll('input[type=date]').forEach(i=>{if(!i.value)i.value=today()});
 migrateLegacyCash();

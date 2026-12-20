@@ -70,6 +70,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
 .prayer-grid span{display:block;font-size:12.5px;font-weight:700;opacity:.92}
 .prayer-grid b{font-size:15.5px;white-space:nowrap}
 .prayer-note{font-size:11.5px;color:#d8f3e3;margin-top:9px;line-height:1.55}
+.dt-card{background:linear-gradient(150deg,#fffdf4,#e8f6ee);border:1.5px solid #f0d48a;border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 8px 20px rgba(4,92,49,.14)}
+.dt-title{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--gd);font-weight:800;font-size:15.5px}
+.dt-title small{color:#8a6d00;font-size:11.5px;font-weight:800;white-space:nowrap}
+.dt-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e53935;margin-right:4px;animation:dtpulse 1s infinite}
+@keyframes dtpulse{0%,100%{opacity:1}50%{opacity:.25}}
+.dt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.dt-box{background:#fff;border:1.5px solid #bfe6d2;border-radius:14px;padding:9px 3px;text-align:center;min-width:0}
+.dt-box.bn{border-color:#8fd0ab;background:#f2fbf5}
+.dt-box.hj{border-color:#f0d48a;background:#fff8e1}
+.dt-box span{display:block;font-size:11.5px;font-weight:800;color:var(--mut)}
+.dt-box b{display:block;font-size:15.5px;line-height:1.4;color:var(--gd);overflow-wrap:break-word}
+.dt-box.hj b{color:#7a5200}
+.dt-box small{display:block;font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.45}
+.dt-clock{margin-top:9px;background:linear-gradient(135deg,#033d22,#078647);border-radius:13px;padding:8px 10px;text-align:center;color:#fff}
+.dt-clock span{display:block;font-size:11.5px;font-weight:800;color:#ffe9a8}
+.dt-clock b{font-size:23px;line-height:1.35;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+@media(max-width:360px){.dt-box b{font-size:13.5px}.dt-clock b{font-size:20px}}
 .hadith-card{background:#fffdf4;border:1.5px solid #f0d48a;border-radius:18px;padding:15px 14px;margin-bottom:12px}
 .hadith-card h3{margin:0;color:var(--gd);font-size:16.5px}
 .hadith-txt{font-size:16px;line-height:1.85;color:#333;margin:8px 0 4px}
@@ -88,6 +105,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
 .zakat-big{text-align:center;background:#fff;border:2px solid var(--gold);border-radius:14px;padding:12px;margin-top:10px}
 .zakat-big span{display:block;font-size:13.5px;font-weight:700;color:var(--mut)}
 .zakat-big b{font-size:27px;color:var(--gd)}
+/* FACEBOOK POST/SHARE (auto na, ek chap-e share menu) */
+.btn.fb-share,.icobtn.fb-share{background:linear-gradient(135deg,#1877f2,#0d5bd6);color:#fff;border:none;font-weight:800;box-shadow:0 6px 16px rgba(24,119,242,.32)}
+.btn.fb-share:active,.icobtn.fb-share:active{transform:scale(.985)}
+.fb-f{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#fff;color:#1877f2;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:16px;line-height:1;vertical-align:-5px;margin-right:6px}
+.icobtn.fb-share .fb-f{width:18px;height:18px;font-size:13px;vertical-align:-4px;margin-right:4px}
+.nt-actions .fb-share,.rc-actions .fb-share,.fest-actions .fb-share,.shok-actions .fb-share,.bday-home-actions .fb-share,.bday-actions .fb-share,.cl-actions .fb-share{grid-column:1/-1}
+.bday-home-actions .btn.fb-share,.bday-actions .btn.fb-share,.fest-actions .btn.fb-share,.shok-actions .btn.fb-share{margin-top:0}
+.home-banner-fb{margin-top:0;border-radius:0;padding:12px}
+.item.fb-wrap{flex-wrap:wrap}.item.fb-wrap .inf{flex:1 1 150px}
+.item .fb-full-sm{flex:1 1 100%;padding:10px;font-size:14.5px}
+.prog-home .btn.fb-share{margin-top:12px}
+.fb-page-btn{display:block;width:100%;background:linear-gradient(135deg,#1877f2,#0d5bd6);color:#fff;border:none;border-radius:16px;padding:16px 14px;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(24,119,242,.32);line-height:1.5}
+.fb-page-btn small{display:block;font-size:12.5px;font-weight:700;opacity:.92}
+textarea.fb-caption{width:100%;min-height:150px;line-height:1.7;font-size:14.5px;background:#f4f8ff;border:1.5px solid #bcd6fb}
 </style>
 <style>
 footer{position:relative;width:100%;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 2px calc(10px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -3px 14px rgba(0,0,0,.06)}
@@ -749,6 +780,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div id="homeBirthday" style="display:none"></div>
 <div id="homeProgram" style="display:none"></div>
 <div class="bannerbox" id="homeBanner" style="display:none"></div>
+<div id="homeDateTime"></div>
 <div id="homePrayer"></div>
 <div id="homeHadith"></div>
 <div class="balrow">
@@ -788,6 +820,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div class="joinhead"><span class="glogo lg-ring lg-join"></span><div class="jh-org">📝 সদস্য ফরম শেয়ার করুন</div><h3>গাউছিয়া কমিটি বাংলাদেশের সাথে যুক্ত হয়ে নিজেকে মানবসেবা ও ক্যাদেরিয়া তরিকায় অন্তর্ভুক্ত করুন।</h3><button class="btn" style="background:#fff;color:var(--gd);margin-top:8px" onclick="shareMemberForm()">📤 ফরমের লিংক শেয়ার করুন</button></div>
 <h2 class="t">সাম্প্রতিক লেনদেন</h2>
 <div id="homeRecent"></div>
+<div id="homeFbPage" style="display:none;margin-top:14px"></div>
 </section>
 <!-- ABOUT: GAUSIA COMMITTEE KI EBONG KENO (public) -->
 <section class="view" id="v-about">
@@ -813,6 +846,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div class="card about-card"><h3>✍️ আমাদের সাথে যুক্ত হোন</h3>
 <p>আপনিও গাউছিয়া কমিটি বাংলাদেশের সাথে যুক্ত হয়ে নিজেকে মানবসেবা ও ক্যাদেরিয়া তরিকায় অন্তর্ভুক্ত করুন। সদস্য হতে নিচের বোতামে চাপ দিয়ে সদস্য ফরমটি পূরণ করুন।</p>
 <button class="btn" onclick="go('memberform')">📝 সদস্য ফরম পূরণ করুন</button></div>
+<div id="aboutFbPage" style="display:none;margin-top:12px"></div>
 </section>
 <!-- RECEIPT -->
 <section class="view" id="v-receipt">
@@ -966,6 +1000,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div id="festPreview" style="margin-top:14px"></div>
 <button class="btn" id="festPostBtn" onclick="postFest()">🌙 পোস্ট করুন (Home + সেভ)</button>
 <div class="fest-actions">
+<button class="btn fb-share" onclick="facebookFest()"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button>
 <button class="btn share" onclick="shareFest()">📤 Share JPG</button>
 <button class="btn alt" onclick="downloadFest()">⬇️ Download JPG</button>
 </div>
@@ -1015,6 +1050,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button class="shok-postbtn" id="shokHomeBtn" onclick="setShokHome()">🖤 পোস্ট করুন</button>
 <p class="note" style="text-align:center;margin:8px 0 0">পোস্ট করলেই Home ব্যানার হবে + সেভ লিস্টে সেভ থাকবে</p>
 <div class="shok-actions">
+<button class="btn fb-share" onclick="facebookShok()"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button>
 <button class="btn share" onclick="shareShok()">📤 Share JPG</button>
 <button class="btn alt" onclick="downloadShok()">⬇️ Download JPG</button>
 <button class="btn alt" onclick="closeShokForm()">বাতিল</button>
@@ -1142,6 +1178,13 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <p class="note">লিংক বদলালে সব ডিভাইসে নতুন লিংকই খুলবে।</p>
 </div>
 <div class="card">
+<h3 style="margin-bottom:6px"><span class="fb-f">f</span>Facebook Page লিংক</h3>
+<label>গাউছিয়া কমিটির Facebook Page-এর লিংক বসান</label>
+<input id="fbPageLinkInput" placeholder="https://www.facebook.com/...">
+<button class="btn fb-share" type="button" onclick="saveFbPageLink()">💾 Facebook Page লিংক সেভ করুন</button>
+<p class="note">লিংক সেভ করলে Home ও আরও মেনুতে "আমাদের Facebook Page" বাটন দেখাবে, সব ডিভাইসে সিঙ্ক হবে। হাদিস/ব্যানার/নোটিশের Facebook পোস্টের caption-এও Page-এর লিংক যাবে।</p>
+</div>
+<div class="card">
 <h3 style="margin-bottom:6px">✏️ এডিট / 🗑️ ডিলিট অপশন</h3>
 <label>👥 সদস্য এডিট / ডিলিট করুন</label>
 <div id="delMemberList"></div>
@@ -1169,6 +1212,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div class="modal" id="idModal"><div style="max-width:380px;margin:0 auto">
 <button class="x noprint" onclick="closeM('idModal')">✕</button>
 <div id="idWrap"></div>
+<button class="btn fb-share noprint" onclick="facebookIDCard()"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button>
 <button class="btn noprint" onclick="downloadID()">⬇️ কার্ড ডাউনলোড (PNG)</button>
 </div></div>
 <!-- MEMBER EDIT MODAL (Admin only) -->
@@ -1211,6 +1255,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <label>কার্ড নম্বর / সদস্য নম্বর / রশিদ নং</label><input id="scanManual" placeholder="যেমন: GCK-0001 বা GCK-R-0001">
 <button class="btn" onclick="manualScan()">খুঁজুন</button>
 </div></div>
+<div class="modal" id="fbShareModal" onclick="if(event.target===this)closeM('fbShareModal')"><div class="sheet" id="fbShareSheet"></div></div>
 <div class="toast" id="toast"></div>
 <!-- MORE SHEET: rosid/cash/bank/cash/settings sudhu Admin; public-er jonno Admin login button -->
 <div class="modal" id="moreModal" onclick="if(event.target===this)closeM('moreModal')"><div class="sheet">
@@ -1234,6 +1279,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button onclick="closeM('moreModal');go('banner')"><i>🖼️</i>ব্যানার</button>
 <button onclick="closeM('moreModal');go('bank')"><i>🏦</i>ব্যাংক হিসাব</button>
 <button onclick="closeM('moreModal');go('cash')"><i>💵</i>হাতে নগদ</button>
+<button id="moreFbPage" style="display:none" onclick="closeM('moreModal');openFbPage()"><i><span class="fb-f">f</span></i>আমাদের<br>Facebook Page</button>
 <button class="adminonly" onclick="closeM('moreModal');go('settings')"><i>⚙️</i>সেটিংস</button>
 <button class="loginonly" onclick="closeM('moreModal');openAdminLogin()"><i>🔐</i>Admin লগইন</button>
 <button class="logoutonly" onclick="closeM('moreModal');appLogout()"><i>🚪</i>লগআউট</button>
@@ -1252,7 +1298,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const DBKEY='gawsia_committee_db_v1',SETKEY='gawsia_committee_settings_v1';
-const APP_VERSION='20261220e';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
+const APP_VERSION='20261220h';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
 const IN_APP_BROWSER=/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent||'');
 function openInChrome(){const u=location.origin+location.pathname+'?v='+APP_VERSION+'-'+Date.now()+(PUBLIC_FORM?'&form=member':'');
  if(/Android/i.test(navigator.userAgent)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
@@ -1267,6 +1313,180 @@ async function shareMemberForm(){if(location.protocol==='file:'){toast('ফর�
  if(navigator.share){try{await navigator.share({title:JOIN_HEADING,text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Heading-সহ ফরমের লিংক কপি হয়েছে — WhatsApp/Messenger-এ পেস্ট করে পাঠান')}
  catch(e){prompt('নিচের heading ও লিংক কপি করে শেয়ার করুন:',text+'\n'+url)}}
+
+/* ===== FACEBOOK POST: auto na — nil button chaple chobi+caption shoho
+   phone share menu khulbe, sekhan theke Facebook/Page beche post.
+   Facebook app chobir sathe lekha na nile caption agei copy hoye thake,
+   post-e paste korlei hobe. ===== */
+const DEFAULT_FB_PAGE_LINK='https://www.facebook.com/share/1DbcPgZnRh';
+const FB_ORG='গাউছিয়া কমিটি বাংলাদেশ — কাটাখালীকুল শাখা';
+const FB_SLOGAN='সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।';
+function siteUrl(){return /^https?:$/.test(location.protocol)?location.origin+location.pathname:''}
+function normalizeFbPageLink(url){url=String(url||'').trim();if(!url)return'';
+ if(!/^https?:\/\//i.test(url))url='https://'+url;
+ try{const u=new URL(url);const h=u.hostname.toLowerCase();
+  if(/(^|\.)facebook\.com$/.test(h)||/(^|\.)fb\.com$/.test(h)||h==='fb.watch')return u.href}catch(e){}
+ return''}
+function fbPageLink(){const v=(typeof DB!=='undefined'&&DB)?DB.facebookPageLink:'';if(v==='none')return'';return normalizeFbPageLink(v)||DEFAULT_FB_PAGE_LINK}
+function openFbPage(){const u=fbPageLink();if(u)window.open(u,'_blank','noopener')}
+function renderFbPageButtons(){const u=fbPageLink();
+ const html=u?`<button class="fb-page-btn" onclick="openFbPage()"><span class="fb-f">f</span>আমাদের Facebook Page<small>Page-এ যেতে এখানে চাপ দিন</small></button>`:'';
+ ['homeFbPage','aboutFbPage'].forEach(id=>{const el=document.getElementById(id);
+  if(el){el.innerHTML=html;el.style.display=u?'':'none'}});
+ const more=document.getElementById('moreFbPage');if(more)more.style.display=u?'':'none'}
+function saveFbPageLink(){if(!requireAdmin())return;
+ const i=document.getElementById('fbPageLinkInput');const raw=String(i&&i.value||'').trim();
+ const url=normalizeFbPageLink(raw);
+ if(raw&&!url){toast('সঠিক Facebook Page লিংক দিন — যেমন: https://www.facebook.com/...');if(i)i.focus();return}
+ DB.facebookPageLink=url||'none';DB.fbPageLinkMigrated=true;save();renderAll();
+ toast(url?'✅ Facebook Page লিংক সেভ হয়েছে — Home-এ বাটন দেখাবে, সব ডিভাইসে যাবে':'Facebook Page লিংক খালি করা হয়েছে')}
+function fbCaption(body,tags){const site=siteUrl(),page=fbPageLink();
+ return String(body||'').trim()+'\n\n'+FB_ORG+'\n'+FB_SLOGAN+'\n'+
+  (site?'🌐 ওয়েবসাইট: '+site+'\n':'')+(page?'📘 Facebook Page: '+page+'\n':'')+
+  '#গাউছিয়া_কমিটি_বাংলাদেশ #কাটাখালীকুল #মানবসেবা'+(tags?' '+tags:'')}
+function copyText(text){try{if(navigator.clipboard&&navigator.clipboard.writeText)
+   return navigator.clipboard.writeText(text).then(()=>true).catch(()=>copyTextFallback(text))}catch(e){}
+ return Promise.resolve(copyTextFallback(text))}
+function copyTextFallback(text){try{const ta=document.createElement('textarea');ta.value=text;
+  ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);
+  ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}}
+function stripTags(s){return String(s||'').replace(/<[^>]+>/g,'')}
+async function blobFromSrc(src){const r=await fetch(src);if(!r.ok)throw new Error('img');
+ const b=await r.blob();if(!b||!b.size)throw new Error('img');return b}
+
+async function facebookShare(o){const caption=o.caption||'';
+ if(!o.copied)copyText(caption);/* caption auto copy — Facebook-e paste korar jonno */
+ let blob=o.blob||null;
+ if(!blob&&o.imageUrl){try{blob=await blobFromSrc(o.imageUrl)}catch(e){blob=null}}
+ if(blob){const ext=(blob.type||'').includes('png')?'png':'jpg';
+  const file=new File([blob],o.filename||('gausia-committee.'+ext),{type:blob.type||'image/jpeg'});
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+   try{await navigator.share({files:[file],title:o.title||FB_ORG,text:caption});
+    toast('📋 Caption কপি করা আছে — Facebook পোস্টে পেস্ট করুন');return}
+   catch(e){if(e&&e.name==='AbortError'){toast('📋 Caption কপি করা আছে');return}}}}
+ else if(!o.imageUrl&&navigator.share){
+  try{await navigator.share({title:o.title||FB_ORG,text:caption,url:siteUrl()||undefined});
+   toast('📋 Caption কপি করা আছে — Facebook পোস্টে পেস্ট করুন');return}
+  catch(e){if(e&&e.name==='AbortError'){toast('📋 Caption কপি করা আছে');return}}}
+ showFbShareFallback(o,blob)}
+function showFbShareFallback(o,blob){const caption=o.caption||'',page=fbPageLink();
+ let imgUrl=o.imageUrl||'';
+ if(blob){if(window._fbBlobUrl)URL.revokeObjectURL(window._fbBlobUrl);
+  window._fbBlobUrl=URL.createObjectURL(blob);imgUrl=window._fbBlobUrl}
+ const fbHref=page||('https://www.facebook.com/sharer/sharer.php?u='+
+  encodeURIComponent(siteUrl()||'https://www.facebook.com/')+'&quote='+encodeURIComponent(caption));
+ const sheet=document.getElementById('fbShareSheet');if(!sheet)return;
+ sheet.innerHTML=`<button class="x" onclick="closeM('fbShareModal')">✕</button>
+<h3><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</h3>
+${imgUrl?`<img src="${esc(imgUrl)}" alt="পোস্টের ছবি" style="width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)">`:''}
+<label>Caption (অটো কপি হয়েছে — Facebook পোস্টে পেস্ট করুন)</label>
+<textarea class="fb-caption" id="fbCaptionText" readonly>${esc(caption)}</textarea>
+<button class="btn alt" onclick="copyFbCaption()">📋 Caption আবার কপি করুন</button>
+${imgUrl?`<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="${esc(imgUrl)}" download="${esc(o.filename||'gausia-committee.jpg')}">⬇️ ছবি ডাউনলোড করুন</a>`:''}
+<a class="btn fb-share" style="display:block;text-align:center;text-decoration:none" href="${esc(fbHref)}" target="_blank" rel="noopener"><span class="fb-f">f</span>${page?'আমাদের Facebook Page খুলুন':'Facebook খুলুন'}</a>
+<p class="note">${imgUrl?'Facebook-এ গিয়ে ছবিটি attach করে caption পেস্ট করে পোস্ট করুন।':'Facebook-এ গিয়ে caption পেস্ট করে পোস্ট করুন।'} Admin হলে Page থেকে পোস্ট করতে পারবেন।</p>`;
+ openM('fbShareModal')}
+function copyFbCaption(){const ta=document.getElementById('fbCaptionText');if(!ta)return;
+ copyText(ta.value).then(()=>toast('📋 Caption কপি হয়েছে — Facebook পোস্টে পেস্ট করুন'))}
+async function facebookHadith(){const h=todayHadith();
+ const caption=fbCaption('📖 আজকের '+h[0]+'\n“'+h[1]+'”\n— '+h[2],'#আজকের_হাদিস #হাদিস #দোয়া');
+ await facebookShare({title:'আজকের '+h[0],caption})}
+function bannerCaption(b){if(!b)return fbCaption('🖼️ ব্যানার','#ব্যানার');
+ if(b.kind==='shok')return fbCaption('🖤 শোক সংবাদ\n'+(b.title||'শোক ব্যানার')+
+  '\nআমরা গভীরভাবে শোকাহত। আল্লাহ তায়ালা তাঁকে ক্ষমা করুন, জান্নাতুল ফেরদাউস নসিব করুন এবং শোকাহত পরিবারকে সবরে জামিল দান করুন। আমিন।','#শোক_সংবাদ #দোয়া');
+ if(b.kind==='birthday')return fbCaption('🎂 শুভ জন্মদিন'+(b.name?' — '+b.name:'')+
+  '\n🤲 আল্লাহ তায়ালা আপনার হায়াতে বরকত দান করুন, সুস্থ ও সুন্দর জীবন দান করুন এবং দ্বীন ও মানবসেবায় কবুল করুন। আমিন।','#শুভ_জন্মদিন');
+ if(b.kind==='festival')return fbCaption((b.heading||b.title||'শুভেচ্ছা')+
+  (b.sub?'\n'+b.sub:'')+(b.msg?'\n'+b.msg:''),'#শুভেচ্ছা');
+ return fbCaption('🖼️ '+(b.title||'ব্যানার'),'#ব্যানার')}
+async function facebookBanner(id){const b=(DB.banners||[]).find(x=>x.id===id);
+ if(!b||!imgSrc(b.img))return;
+ await facebookShare({title:b.title||'ব্যানার',caption:bannerCaption(b),
+  imageUrl:imgSrc(b.img),filename:'gausia-banner.jpg'})}
+
+async function facebookShok(){const t=requireShok();if(!t)return;
+ const caption=fbCaption('🖤 শোক সংবাদ\n'+t.podobiLine+' '+t.nameLine+
+  '\nআমরা গভীরভাবে শোকাহত। আল্লাহ তায়ালা তাঁকে ক্ষমা করুন, জান্নাতুল ফেরদাউস নসিব করুন এবং শোকাহত পরিবারকে সবরে জামিল দান করুন। আমিন।','#শোক_সংবাদ #দোয়া');
+ copyText(caption);toast('📋 Caption কপি হয়েছে — JPG তৈরি হচ্ছে…');
+ try{const blob=await makeShokJpgBlob();
+  await facebookShare({title:t.title,caption,blob,filename:'shok-banner.jpg',copied:true})}
+ catch(e){toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+async function facebookFest(){const f=festData();
+ const caption=fbCaption(f.icon+' '+f.heading+'\n'+f.sub+'\n'+f.msg,'#শুভেচ্ছা');
+ copyText(caption);toast('📋 Caption কপি হয়েছে — JPG তৈরি হচ্ছে…');
+ try{const blob=await makeFestJpgBlob();
+  await facebookShare({title:f.heading+' — '+f.label,caption,blob,filename:'festival-banner.jpg',copied:true})}
+ catch(e){toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+async function facebookBirthday(id){const m=birthdayMember(id);if(!m)return;
+ const caption=fbCaption('🎂 শুভ জন্মদিন — '+m.name+'\n'+memberTypeLabel(m)+
+  (m.code?' • '+bn(m.code):'')+
+  '\n🤲 আল্লাহ তায়ালা আপনার হায়াতে বরকত দান করুন, সুস্থ ও সুন্দর জীবন দান করুন এবং দ্বীন ও মানবসেবায় কবুল করুন। আমিন।','#শুভ_জন্মদিন');
+ copyText(caption);toast('📋 Caption কপি হয়েছে — JPG তৈরি হচ্ছে…');
+ try{const blob=await makeBirthdayJpgBlob(m);
+  await facebookShare({title:'🎂 শুভ জন্মদিন — '+m.name,caption,blob,filename:'shuvo-jonmodin-banner.jpg',copied:true})}
+ catch(e){toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+async function facebookNotice(id){const n=(DB.notices||[]).find(x=>x.id===id)||
+  (typeof CURNT!=='undefined'&&CURNT&&CURNT.id===id?CURNT:null);if(!n)return;
+ const caption=fbCaption('📢 '+(n.title||'নোটিশ')+'\n📅 '+stripTags(fmtDate(n.date))+
+  '\nস্মারক নং: '+bn(n.memo||noticeMemo(n.no,n.date))+'\n\n'+(n.body||'')+
+  ((n.signName||n.signRole)?'\n\n✍️ '+(n.signName||'')+(n.signName&&n.signRole?', ':'')+(n.signRole||''):''),'#নোটিশ #বিজ্ঞপ্তি');
+ copyText(caption);toast('📋 Caption কপি হয়েছে — JPG তৈরি হচ্ছে…');
+ try{const blob=await makeNoticeJpg(n);
+  await facebookShare({title:n.title||'নোটিশ',caption,blob,filename:'notice-'+(n.no||n.id)+'.jpg',copied:true})}
+ catch(e){toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+
+async function facebookProgram(id){const p=(DB.programs||[]).find(x=>x.id===id);if(!p)return;
+ const caption=fbCaption('📅 '+p.title+'\n🗓️ '+stripTags(fmtDate(p.date))+
+  (p.time?' • 🕐 '+fmtProgTime(p):'')+(p.place?'\n📍 '+p.place:'')+
+  (p.desc?'\n\n'+p.desc:'')+'\n\nসবাইকে আন্তরিকভাবে দাওয়াত রইল।','#প্রোগ্রাম #মাহফিল #দাওয়াত');
+ await facebookShare({title:p.title,caption,
+  imageUrl:imgSrc(p.photo)||'',filename:'program.jpg'})}
+async function facebookGallery(id){const g=(DB.gallery||[]).find(x=>x.id===id);
+ if(!g||!imgSrc(g.img))return;
+ const caption=fbCaption('📸 '+(g.caption||g.album||'ছবির গ্যালারি')+
+  '\n📂 অ্যালবাম: '+(g.album||'সাধারণ')+(g.date?'\n📅 '+stripTags(fmtDate(g.date)):''),'#ছবির_গ্যালারি');
+ await facebookShare({title:g.caption||g.album||'গ্যালারির ছবি',caption,
+  imageUrl:imgSrc(g.img),filename:'gallery-photo.jpg'})}
+async function facebookCommittee(id){const x=(DB.committeeLists||[]).find(y=>y.id===id);
+ if(!x||!imgSrc(x.img))return;
+ const caption=fbCaption('👥 '+(x.heading||'অনুমোদিত কমিটি তালিকা')+
+  (x.date?'\n📅 '+stripTags(fmtDate(x.date)):''),'#কমিটি_তালিকা');
+ await facebookShare({title:x.heading||'অনুমোদিত কমিটি তালিকা',caption,
+  imageUrl:imgSrc(x.img),filename:'committee-list.jpg'})}
+async function facebookReceipt(id){const r=(DB.receipts||[]).find(x=>x.id===id)||
+  (typeof CURRC!=='undefined'&&CURRC&&CURRC.id===id?CURRC:null);if(!r)return;
+ const out=r.type==='out';
+ const caption=fbCaption('🧾 অফিসিয়াল রশিদ — '+bn(rcCode(r))+
+  '\nনাম: '+r.name+(r.addr?'\nঠিকানা: '+r.addr:'')+
+  '\nখাত: '+(r.khaat||'—')+'\nধরন: '+(out?'প্রদান / খরচ (Dr)':'গ্রহণ / জমা (Cr)')+
+  '\nটাকার পরিমাণ: '+money(r.amt)+'\nমাধ্যম: '+(r.med==='bank'?'ব্যাংক':'হাতে নগদ')+
+  '\nতারিখ: '+stripTags(fmtDate(r.date))+'\n🤲 জাযাকাল্লাহু খাইরান','#রশিদ');
+ copyText(caption);toast('📋 Caption কপি হয়েছে — JPG তৈরি হচ্ছে…');
+ try{if(!document.getElementById('rcBox')){showReceiptData(r);
+   await new Promise(res=>setTimeout(res,400))}
+  const key=rcJpgKey(r);let blob=(RCJPG.key===key)?RCJPG.blob:null;
+  if(!blob&&RCJPG.key===key&&RCJPG.promise)blob=await RCJPG.promise;
+  if(!blob)blob=await makeReceiptJpg(r);
+  await facebookShare({title:'রশিদ '+bn(rcCode(r)),caption,blob,
+   filename:'roshid-'+rcCode(r)+'.jpg',copied:true})}
+ catch(e){toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+async function facebookIDCard(){const m=(typeof CURID!=='undefined')?CURID:null;
+ if(!m)return;/* mohila lock showIDData-tei — nijer card khullei post kora jabe */
+ const caption=fbCaption('🪪 স্মার্ট ID কার্ড\n'+m.name+'\n'+memberTypeLabel(m)+
+  (m.code?' • কার্ড নং: '+bn(m.code):'')+
+  '\nগাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখার স্মার্ট ID কার্ড।','#SmartID #সদস্য');
+ copyText(caption);toast('📋 Caption কপি হয়েছে — ID কার্ডের ছবি তৈরি হচ্ছে…');
+ try{const front=document.getElementById('idCardFront');
+  if(!front||typeof html2canvas==='undefined')throw new Error('no card');
+  await Promise.all([...front.querySelectorAll('img')].map(im=>
+   im.complete&&im.naturalWidth?Promise.resolve():
+   new Promise(res=>{im.onload=im.onerror=res;setTimeout(res,3500)})));
+  const c=await html2canvas(front,{scale:3,useCORS:true,backgroundColor:'#ffffff'});
+  const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));
+  if(!blob)throw new Error('jpg failed');
+  await facebookShare({title:'স্মার্ট ID কার্ড — '+m.name,caption,blob,
+   filename:'smart-id-'+(m.code||'card')+'.jpg',copied:true})}
+ catch(e){toast('ID কার্ডের ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
 function exitPublicForm(){PUBLIC_FORM=false;QR_HASH=false;document.body.classList.remove('public');history.replaceState(null,'',location.pathname);go('home')}
 /* ===== PUBLIC + ADMIN LOGIN =====
    Public: kono login nai — home, banner, sodosso/probasi talika, upodesta, committee talika, sodosso form sob dekhbe.
@@ -1336,8 +1556,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 let DB=loadDB(),SET=loadSET(),cashFilter='all',editReceipt=null,editPerson=null,editCommitteeList=null,editNotice=null,CURNT=null,pendingPhoto='',scanStream=null,CURRC=null;
-function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advisors:[],members:[],banners:[],notices:[],feedbacks:[],programs:[],gallery:[],activeBanner:null,birthdayAuto:true,bloodLink:'https://blood-lagbe-com.vercel.app',khaats:['দান','সদস্য চাঁদা','যাকাত','ফিতরা','অনুষ্ঠান','অন্যান্য'],khaatsOut:['অনুষ্ঠান খরচ','অফিস খরচ','যাতায়াত খরচ','ছাপা ও স্টেশনারি','সাহায্য প্রদান','মেরামত খরচ','অন্যান্য খরচ'],seq:{receipt:0,member:0,notice:0}}}
-function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});['receipts','cash','committee','committeeLists','advisors','members','banners','notices','feedbacks','programs','gallery','khaats','khaatsOut'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=defDB()[k]});if(!d.seq||typeof d.seq!=='object')d.seq={receipt:0,member:0,notice:0};if(typeof d.birthdayAuto!=='boolean')d.birthdayAuto=true;if(typeof d.bloodLink!=='string')d.bloodLink='https://blood-lagbe-com.vercel.app';if(!(Number(d.seq.notice)>0))d.seq.notice=Math.max(0,...(d.notices||[]).map(n=>Number(n&&n.no)||0));(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
+function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advisors:[],members:[],banners:[],notices:[],feedbacks:[],programs:[],gallery:[],activeBanner:null,birthdayAuto:true,bloodLink:'https://blood-lagbe-com.vercel.app',facebookPageLink:DEFAULT_FB_PAGE_LINK,khaats:['দান','সদস্য চাঁদা','যাকাত','ফিতরা','অনুষ্ঠান','অন্যান্য'],khaatsOut:['অনুষ্ঠান খরচ','অফিস খরচ','যাতায়াত খরচ','ছাপা ও স্টেশনারি','সাহায্য প্রদান','মেরামত খরচ','অন্যান্য খরচ'],seq:{receipt:0,member:0,notice:0}}}
+function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});['receipts','cash','committee','committeeLists','advisors','members','banners','notices','feedbacks','programs','gallery','khaats','khaatsOut'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=defDB()[k]});if(!d.seq||typeof d.seq!=='object')d.seq={receipt:0,member:0,notice:0};if(typeof d.birthdayAuto!=='boolean')d.birthdayAuto=true;if(typeof d.bloodLink!=='string')d.bloodLink='https://blood-lagbe-com.vercel.app';if(typeof d.facebookPageLink!=='string'||(!d.facebookPageLink&&!d.fbPageLinkMigrated))d.facebookPageLink=DEFAULT_FB_PAGE_LINK;d.fbPageLinkMigrated=true;if(!(Number(d.seq.notice)>0))d.seq.notice=Math.max(0,...(d.notices||[]).map(n=>Number(n&&n.no)||0));(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
 function defSET(){return{fb:{apiKey:'AIzaSyC2yEBIdxQmXC6LnB-zP4qGh-RVMxz6LSY',authDomain:'gawsia-committee-06.firebaseapp.com',dbUrl:'https://gawsia-committee-06-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'gawsia-committee-06',bucket:'gawsia-committee-06.firebasestorage.app',sender:'213688407021',appId:'1:213688407021:web:f813a131eab07d793dcde4',measure:'G-B1J896WV3Q'},fbStatus:''}}
 function loadSET(){try{const s=Object.assign(defSET(),JSON.parse(localStorage.getItem(SETKEY))||{});s.fb=defSET().fb;/* purono cache-er vul Firebase config thakleo sothik tai cholbe */delete s.driveFolder;delete s.driveScript;return s}catch(e){return defSET()}}
 const DIRTYKEY='gawsia_sync_dirty_v1';
@@ -1375,8 +1595,8 @@ function renderKhaats(hlName,hlType){const mk=(list,type)=>list.map((k,i)=>`<spa
 function delKhaat(i,type){if(!requireAdmin())return;khaatListFor(type||'in').splice(i,1);save();khaatOptions();renderKhaats()}
 function fmtDate(d){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return d?esc(bn(d)):'';const dt=new Date(d+'T00:00:00');if(isNaN(dt))return esc(bn(d));return dt.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})}
 function renderHome(){const b=balances();balBank.textContent=money(b.bank);balCash.textContent=money(b.cash);balTotal.textContent=money(b.total);bankBal2.textContent=money(b.bank);cashBal2.textContent=money(b.cash);
-const bnAct=[...DB.banners].reverse().find(x=>x.id===DB.activeBanner&&imgSrc(x.img))||[...DB.banners].reverse().find(x=>imgSrc(x.img));homeBanner.style.display=bnAct?'':'none';homeBanner.innerHTML=bnAct?`<img src="${esc(imgSrc(bnAct.img))}" alt="ব্যানার">`:'';
-if(typeof renderPrayer==='function')renderPrayer();if(typeof renderHadith==='function')renderHadith();
+const bnAct=[...DB.banners].reverse().find(x=>x.id===DB.activeBanner&&imgSrc(x.img))||[...DB.banners].reverse().find(x=>imgSrc(x.img));homeBanner.style.display=bnAct?'':'none';homeBanner.innerHTML=bnAct?`<img src="${esc(imgSrc(bnAct.img))}" alt="ব্যানার"><button class="btn fb-share home-banner-fb" onclick="facebookBanner('${bnAct.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button>`:'';
+if(typeof renderDateTime==='function')renderDateTime();if(typeof renderPrayer==='function')renderPrayer();if(typeof renderHadith==='function')renderHadith();
 if(typeof renderHomeBirthday==='function')renderHomeBirthday();if(typeof renderHomeProgram==='function')renderHomeProgram();if(typeof renderHomeGallery==='function')renderHomeGallery();
 const rec=sortedCash(DB.cash).slice(-5).reverse();
 homeRecent.innerHTML=rec.length?rec.map(cashItem).join(''):`<div class="empty">কোনো লেনদেন নেই</div>`}
@@ -1434,7 +1654,7 @@ function showReceiptData(r){CURRC=r;const out=r.type==='out';rcSheet.innerHTML=`
 <div class="rc2-bottom"><div class="rc2-qr"><img crossorigin="anonymous" src="${receiptQrURL(r)}" alt="রশিদ QR কোড"><div class="cap">📷 স্ক্যান করলেই<br>এই রশিদ দেখা যাবে</div></div><div class="rc2-mid"><div class="th">🤲 ধন্যবাদ<br>জাযাকাল্লাহু খাইরান</div><div class="vf">QR স্ক্যান করে সত্যতা যাচাই করুন<br>যাচাই নং: <b>${bn(rcCode(r))}</b></div><div class="rc2-sign">টাকা দাতার স্বাক্ষর</div></div><div class="rc2-sealwrap"><div class="rc2-seal"><span class="glogo lg-seal"></span><span>গাউছিয়া কমিটি</span><span>কাটাখালীকুল শাখা</span><span>✓ অফিসিয়াল সিল</span></div><div class="rc2-sign">গ্রহণকারীর স্বাক্ষর ও সিল</div></div></div>
 <div class="rc2-foot"><div class="fslo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div>
 </div></div>
-<div class="rc-actions noprint"><button class="btn" onclick="window.print()">🖨️ প্রিন্ট / PDF (এক পেজ)</button><button class="btn share" onclick="shareReceipt('${r.id}')">📤 শেয়ার (JPG ছবি)</button></div>`;openM('rcModal');prepareReceiptJpg(r)}
+<div class="rc-actions noprint"><button class="btn fb-share" onclick="facebookReceipt('${r.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button><button class="btn" onclick="window.print()">🖨️ প্রিন্ট / PDF (এক পেজ)</button><button class="btn share" onclick="shareReceipt('${r.id}')">📤 শেয়ার (JPG ছবি)</button></div>`;openM('rcModal');prepareReceiptJpg(r)}
 function checkQrHash(){const h=String(location.hash||'');
 const rm=h.match(/rc=([A-Za-z0-9\-_]+)/);if(rm){try{showReceiptData(Object.assign({id:'qr'},decodeReceiptQr(rm[1])))}catch(e){}return}
 const im=h.match(/idc=([A-Za-z0-9\-_]+)/);if(im){try{const p=decodeReceiptQr(im[1]);const local=p.code?DB.members.find(x=>x.code===p.code):null;showIDData(local||p,p.tok||'')}catch(e){}return}
@@ -1569,7 +1789,7 @@ function editCommitteeListFn(id){if(!requireAdmin())return;const x=(DB.committee
 function delCommitteeList(id){if(!requireAdmin())return;if(!confirm('এই কমিটি লিস্টটি মুছে যাবে। নিশ্চিত?'))return;DB.committeeLists=(DB.committeeLists||[]).filter(x=>x.id!==id);if(editCommitteeList===id){editCommitteeList=null;clSaveBtn.textContent='আপলোড করুন'}save();renderAll()}
 function dlCommitteeList(id){const x=(DB.committeeLists||[]).find(y=>y.id===id);if(!x||!imgSrc(x.img))return;const a=document.createElement('a');a.href=imgSrc(x.img);a.download=(x.heading||'committee-list')+'.jpg';a.target='_blank';a.click()}
 function renderCommitteeLists(){const el=document.getElementById('committeeListUploads');if(!el)return;const list=Array.isArray(DB.committeeLists)?DB.committeeLists:[];
-el.innerHTML=list.length?[...list].reverse().map(x=>`<div class="cl-item"><h3>${esc(x.heading||'অনুমোদিত কমিটি তালিকা')}</h3><div class="cl-date">📅 আপলোড: ${fmtDate(x.date)}</div>${x.img?`<img class="cl-pic" src="${esc(imgSrc(x.img))}" alt="${esc(x.heading||'অনুমোদিত কমিটি তালিকা')}" title="বড় করে দেখতে চাপ দিন" onclick="window.open(this.src,'_blank')">`:`<div class="empty">ছবি পাওয়া যাচ্ছে না</div>`}<div class="cl-actions"><button class="icobtn" onclick="dlCommitteeList('${x.id}')">⬇️ ডাউনলোড</button><button class="icobtn adminonly" onclick="editCommitteeListFn('${x.id}')">✏️ এডিট</button><button class="icobtn adminonly" onclick="delCommitteeList('${x.id}')">🗑️ মুছুন</button></div></div>`).join(''):`<div class="empty">কোনো কমিটি লিস্ট নেই</div>`}
+el.innerHTML=list.length?[...list].reverse().map(x=>`<div class="cl-item"><h3>${esc(x.heading||'অনুমোদিত কমিটি তালিকা')}</h3><div class="cl-date">📅 আপলোড: ${fmtDate(x.date)}</div>${x.img?`<img class="cl-pic" src="${esc(imgSrc(x.img))}" alt="${esc(x.heading||'অনুমোদিত কমিটি তালিকা')}" title="বড় করে দেখতে চাপ দিন" onclick="window.open(this.src,'_blank')">`:`<div class="empty">ছবি পাওয়া যাচ্ছে না</div>`}<div class="cl-actions"><button class="icobtn fb-share" onclick="facebookCommittee('${x.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button><button class="icobtn" onclick="dlCommitteeList('${x.id}')">⬇️ ডাউনলোড</button><button class="icobtn adminonly" onclick="editCommitteeListFn('${x.id}')">✏️ এডিট</button><button class="icobtn adminonly" onclick="delCommitteeList('${x.id}')">🗑️ মুছুন</button></div></div>`).join(''):`<div class="empty">কোনো কমিটি লিস্ট নেই</div>`}
 </script>
 <script>
 function askDeclaration(){/* form puron public + admin, share link-eo hobe */if(!mName.value.trim()||!mMobile.value.trim()){toast('নাম ও মোবাইল দিন');return}
@@ -1733,7 +1953,7 @@ let CURID=null;
 function showIDData(m,qrTok){if(m&&!m.qrToken&&typeof qrTok==='string'&&/^[a-f0-9]{32,64}$/i.test(qrTok))m.qrToken=qrTok;const _tokOk=typeof qrTok==='string'&&/^[a-f0-9]{32,64}$/i.test(qrTok)&&(!m.qrToken||m.qrToken===qrTok);if(memberType(m)==='mohila'&&!isAdmin()&&!_tokOk){/* sudhu private token-soho QR scan-e oi card khulbe; talika/search/manual GCK code-e mohila lock thakbe */let _mine=false;try{_mine=JSON.parse(localStorage.getItem('gawsia_my_submitted')||'[]').includes(m.id)}catch(e){}if(!_mine){toast('🔐 মহিলা সদস্যের তথ্য শুধু Admin দেখতে পারবে');return}}CURID=m;const ph=imgSrc(m.photo);
 idWrap.innerHTML=`<div id="idCardBox">
 <div class="atm-label">🪪 SMART ID CARD — সামনের দিক (FRONT)</div>
-<div class="atm">
+<div class="atm" id="idCardFront">
 <div class="atm-top"><span class="glogo lg-ring lg-atm"></span><div style="flex:1;min-width:0"><div class="atm-org">গাউছিয়া কমিটি বাংলাদেশ</div><div class="atm-branch">কাটাখালীকুল শাখা</div><div class="atm-slo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div><span class="atm-tag">SMART ID</span></div>
 <div class="atm-mid"><div class="atm-chip"></div><div class="atm-wave">)))</div>
 <div class="atm-photo">${ph?`<img src="${esc(ph)}" alt="">`:esc((m.name||'?').trim().charAt(0))}</div>
@@ -1768,8 +1988,8 @@ const b={id:uid(),img,kind:'upload',title:bTitle.value.trim()||'আপলোড 
 function renderBanners(){fitShok();if(typeof renderBirthdaySection==='function')renderBirthdaySection();
 const _yr=today().slice(0,4);
 const _virtual=(typeof todayBirthdays==='function'&&DB.birthdayAuto!==false)?todayBirthdays(true).filter(m=>!DB.banners.some(b=>b.kind==='birthday'&&b.memberId===m.id&&String(b.date||'').slice(0,4)===_yr)):[];/* ajker auto banner Admin device-e save na holeo save list-e dekhabe */
-const _vhtml=_virtual.map(m=>`<div class="item"><div style="width:76px;height:48px;border-radius:8px;background:linear-gradient(135deg,#045c31,#0aa653);display:flex;align-items:center;justify-content:center;flex:none;font-size:24px">🎂</div><div class="inf"><b>🎂 শুভ জন্মদিন — ${esc(m.name)}</b><small>${fmtDate(today())} • <span class=chip>অটো পোস্ট — আজ Home-এ শো হচ্ছে</span></small></div><button class="icobtn adminonly" onclick="postBirthday('${m.id}')">🎂 পোস্ট করুন</button><button class="icobtn" onclick="shareBirthday('${m.id}')">📤 শেয়ার</button><button class="icobtn" onclick="downloadBirthday('${m.id}')" aria-label="ডাউনলোড">⬇️</button></div>`).join('');
-bannerList.innerHTML=(_vhtml||DB.banners.length)?_vhtml+[...DB.banners].reverse().map(b=>`<div class="item">${imgSrc(b.img)?`<img src="${esc(imgSrc(b.img))}" style="width:76px;height:48px;object-fit:cover;border-radius:8px;flex:none">`:'<div style="width:76px;height:48px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center;flex:none">🖼️</div>'}<div class="inf"><b>${esc(b.title||'ব্যানার')}</b><small>${fmtDate(b.date)} ${DB.activeBanner===b.id?'• <span class=chip>এখন Home-এ শো হচ্ছে</span>':''}${b.kind==='birthday'&&b.auto?' • <span class=chip>🎂 অটো জন্মদিন</span>':''}</small></div>${(b.kind==='shok')?`<button class="icobtn adminonly" onclick="editShokBanner('${b.id}')">✏️ এডিট করে আবার পোস্ট</button>`:''}${(b.kind==='festival')?`<button class="icobtn adminonly" onclick="editFestBanner('${b.id}')">✏️ এডিট করে আবার পোস্ট</button>`:''}<button class="icobtn adminonly" onclick="setActiveBanner('${b.id}')">🏠 Home-এ সেট</button><button class="icobtn" onclick="shareBanner('${b.id}')">📤 শেয়ার</button><button class="icobtn" onclick="dlBanner('${b.id}')" aria-label="ডাউনলোড">⬇️</button><button class="icobtn adminonly" onclick="delBanner('${b.id}')" aria-label="মুছুন">🗑️</button></div>`).join(''):`<div class="empty">কোনো ব্যানার সেভ নেই</div>`;
+const _vhtml=_virtual.map(m=>`<div class="item fb-wrap"><div style="width:76px;height:48px;border-radius:8px;background:linear-gradient(135deg,#045c31,#0aa653);display:flex;align-items:center;justify-content:center;flex:none;font-size:24px">🎂</div><div class="inf"><b>🎂 শুভ জন্মদিন — ${esc(m.name)}</b><small>${fmtDate(today())} • <span class=chip>অটো পোস্ট — আজ Home-এ শো হচ্ছে</span></small></div><button class="icobtn adminonly" onclick="postBirthday('${m.id}')">🎂 পোস্ট করুন</button><button class="icobtn" onclick="shareBirthday('${m.id}')">📤 শেয়ার</button><button class="icobtn" onclick="downloadBirthday('${m.id}')" aria-label="ডাউনলোড">⬇️</button><button class="icobtn fb-share fb-full-sm" onclick="facebookBirthday('${m.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button></div>`).join('');
+bannerList.innerHTML=(_vhtml||DB.banners.length)?_vhtml+[...DB.banners].reverse().map(b=>`<div class="item fb-wrap">${imgSrc(b.img)?`<img src="${esc(imgSrc(b.img))}" style="width:76px;height:48px;object-fit:cover;border-radius:8px;flex:none">`:'<div style="width:76px;height:48px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center;flex:none">🖼️</div>'}<div class="inf"><b>${esc(b.title||'ব্যানার')}</b><small>${fmtDate(b.date)} ${DB.activeBanner===b.id?'• <span class=chip>এখন Home-এ শো হচ্ছে</span>':''}${b.kind==='birthday'&&b.auto?' • <span class=chip>🎂 অটো জন্মদিন</span>':''}</small></div>${(b.kind==='shok')?`<button class="icobtn adminonly" onclick="editShokBanner('${b.id}')">✏️ এডিট করে আবার পোস্ট</button>`:''}${(b.kind==='festival')?`<button class="icobtn adminonly" onclick="editFestBanner('${b.id}')">✏️ এডিট করে আবার পোস্ট</button>`:''}<button class="icobtn adminonly" onclick="setActiveBanner('${b.id}')">🏠 Home-এ সেট</button><button class="icobtn" onclick="shareBanner('${b.id}')">📤 শেয়ার</button><button class="icobtn" onclick="dlBanner('${b.id}')" aria-label="ডাউনলোড">⬇️</button><button class="icobtn adminonly" onclick="delBanner('${b.id}')" aria-label="মুছুন">🗑️</button><button class="icobtn fb-share fb-full-sm" onclick="facebookBanner('${b.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button></div>`).join(''):`<div class="empty">কোনো ব্যানার সেভ নেই</div>`;
 if(typeof fitBirthday==='function')fitBirthday()}
 
 /* ===== NOTICE: public board, Admin publish/edit/delete, official pad ===== */
@@ -1823,7 +2043,7 @@ function noticeCard(n){return `<div class="notice-card">
 <div class="nt-body">${esc(n.body||'')}</div>
 ${(n.signName||n.signRole)?`<div class="nt-sign">✍️ ${esc(n.signName||'')}${n.signName&&n.signRole?', ':''}${esc(n.signRole||'')}</div>`:''}
 <div class="nt-actions"><button class="nt-pad-btn" onclick="showNotice('${n.id}')">📄 প্যাডে দেখুন ও প্রিন্ট করুন</button>
-<button class="nt-share-btn" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG)</button></div>
+<button class="nt-share-btn" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG)</button><button class="btn fb-share" style="margin-top:0" onclick="facebookNotice('${n.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button></div>
 <div class="nt-admin adminonly"><button class="icobtn" onclick="editNoticeFn('${n.id}')">✏️ এডিট</button>
 <button class="icobtn nt-del" onclick="delNotice('${n.id}')">🗑️ ডিলিট</button></div></div>`}
 function renderNotices(){const list=sortedNotices();
@@ -1834,7 +2054,7 @@ if(home)home.innerHTML=list.length?list.slice(0,3).map(n=>`<div class="notice-ca
 <span class="nt-memo">স্মারক নং: ${esc(bn(n.memo||noticeMemo(n.no,n.date)))}</span>
 <div class="nt-title">${esc(n.title||'')}</div><div class="nt-date">📅 ${fmtDate(n.date)}</div>
 <div class="nt-actions"><button class="nt-pad-btn" onclick="showNotice('${n.id}')">📄 প্যাডে দেখুন ও প্রিন্ট করুন</button>
-<button class="nt-share-btn" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG)</button></div></div>`).join('')
+<button class="nt-share-btn" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG)</button><button class="btn fb-share" style="margin-top:0" onclick="facebookNotice('${n.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button></div></div>`).join('')
 :`<div class="empty" style="padding:14px 10px">কোনো নোটিশ নেই</div>`}
 function showNotice(id){const n=(DB.notices||[]).find(x=>x.id===id);if(!n)return;CURNT=n;
 noticeSheet.innerHTML=`<div class="np-topbar noprint"><b>কমিটির অফিসিয়াল প্যাড ভিউ</b>
@@ -1858,7 +2078,7 @@ noticeSheet.innerHTML=`<div class="np-topbar noprint"><b>কমিটির অ�
 <div class="np-foot">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।<br>গাউছিয়া কমিটি বাংলাদেশ • কাটাখালীকুল শাখা</div>
 </div>
 <div class="rc-actions noprint"><button class="btn" onclick="printNotice()">🖨️ প্রিন্ট / PDF (এক পেজ)</button>
-<button class="btn share" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG ছবি)</button></div>`;
+<button class="btn share" onclick="shareNotice('${n.id}')">📤 শেয়ার (JPG ছবি)</button><button class="btn fb-share" onclick="facebookNotice('${n.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button></div>`;
 openM('noticeModal')}
 function printNotice(){const pad=document.getElementById('noticePad');
 if(pad&&pad.scrollHeight>0){const est=pad.scrollHeight*Math.min(1,(pad.clientWidth||340)/688);
@@ -2036,7 +2256,7 @@ function renderHomeBirthday(){const el=document.getElementById('homeBirthday');i
  if(!list.length){el.style.display='none';el.innerHTML='';return}
  el.style.display='';
  el.innerHTML=`<div class="bday-home-label">🎂 আজ শুভ জন্মদিন${list.length>1?' — '+bn(list.length)+' জনের':''}</div>`+
-  list.map(m=>birthdayBannerHTML(m)+`<div class="bday-home-actions"><button class="btn share" onclick="shareBirthday('${m.id}')">📤 শেয়ার (JPG)</button><button class="btn alt" onclick="downloadBirthday('${m.id}')">⬇️ ডাউনলোড (JPG)</button></div>`).join('');
+  list.map(m=>birthdayBannerHTML(m)+`<div class="bday-home-actions"><button class="btn fb-share" onclick="facebookBirthday('${m.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button><button class="btn share" onclick="shareBirthday('${m.id}')">📤 শেয়ার (JPG)</button><button class="btn alt" onclick="downloadBirthday('${m.id}')">⬇️ ডাউনলোড (JPG)</button></div>`).join('');
  fitBirthday()}
 function birthdayMember(id){const m=(DB.members||[]).find(x=>x.id===id);if(!m)return null;
  if(memberType(m)==='mohila'&&!isAdmin())return null;/* mohila lock */
@@ -2062,6 +2282,7 @@ function renderBirthdaySection(){const todayEl=document.getElementById('bdayToda
  if(pm){BDAY_PREVIEW_ID=pm.id;if(sel&&isAdmin())sel.value=pm.id;
   pv.innerHTML=birthdayBannerHTML(pm)+(validDob(pm.dob)?'':`<p class="note">⚠️ এই সদস্যের জন্ম তারিখ দেওয়া নেই — Admin এডিট করে জন্ম তারিখ বসালে ওই দিন অটো ব্যানার হবে। এখন চাইলে নিজে পোস্ট করা যাবে।</p>`);
   ac.innerHTML=`<button class="btn bday-post adminonly" onclick="postBirthday('${pm.id}')">🎂 এই ব্যানার পোস্ট করুন (Home + সেভ)</button>
+<button class="btn fb-share" onclick="facebookBirthday('${pm.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button>
 <button class="btn share" onclick="shareBirthday('${pm.id}')">📤 Share JPG</button>
 <button class="btn alt" onclick="downloadBirthday('${pm.id}')">⬇️ Download JPG</button>`}
  else{pv.innerHTML='';ac.innerHTML=''}
@@ -2152,7 +2373,7 @@ function renderHomeProgram(){const el=document.getElementById('homeProgram');if(
  el.style.display='';
  el.innerHTML=`<div class="prog-home" onclick="go('program')"><div class="ph-top"><span class="ph-tag">📅 আসন্ন প্রোগ্রাম</span><span class="ph-tag">${esc(progDayLabel(p))}</span></div>
 <h3>${esc(p.title)}</h3><div class="ph-meta">🗓️ ${fmtDate(p.date)}${p.time?' • 🕐 '+esc(fmtProgTime(p)):''}${p.place?'<br>📍 '+esc(p.place):''}</div>
-<div class="prog-count" id="progCount"></div></div>`;
+<div class="prog-count" id="progCount"></div><button class="btn fb-share" onclick="event.stopPropagation();facebookProgram('${p.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button></div>`;
  tickProgramCount()}
 function tickProgramCount(){const box=document.getElementById('progCount');if(!box)return;const p=nextProgram();if(!p)return;
  let diff=progWhen(p)-new Date();if(diff<0)diff=0;
@@ -2211,7 +2432,7 @@ function progCard(p,past){const dt=new Date(p.date+'T00:00:00');
 <div class="pg-meta">🗓️ ${fmtDate(p.date)}${p.time?' • 🕐 '+esc(fmtProgTime(p)):''}${past?'':' • <span class="chip">'+esc(progDayLabel(p))+'</span>'}${p.place?'<br>📍 '+esc(p.place):''}</div></div></div>
 ${p.desc?`<div class="pg-desc">${esc(p.desc)}</div>`:''}
 ${imgSrc(p.photo)?`<img class="pg-pic" src="${esc(imgSrc(p.photo))}" alt="${esc(p.title)}">`:''}
-<div class="pg-actions"><button class="icobtn" onclick="shareProgram('${p.id}')">📤 শেয়ার করুন</button>
+<div class="pg-actions"><button class="icobtn fb-share" onclick="facebookProgram('${p.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button><button class="icobtn" onclick="shareProgram('${p.id}')">📤 শেয়ার করুন</button>
 <button class="icobtn adminonly" onclick="editProgram('${p.id}')">✏️ এডিট</button>
 <button class="icobtn adminonly" onclick="delProgram('${p.id}')">🗑️ মুছুন</button></div></div>`}
 function renderPrograms(){const el=document.getElementById('programList');if(!el)return;
@@ -2382,6 +2603,7 @@ function showGalleryPhoto(id){const g=(DB.gallery||[]).find(x=>x.id===id);if(!g|
 <div class="gal-nav"><button class="icobtn" onclick="stepGalleryPhoto(-1)">← আগের ছবি</button>
 <button class="icobtn" onclick="shareGalleryPhoto('${g.id}')">📤 শেয়ার</button>
 <button class="icobtn" onclick="stepGalleryPhoto(1)">পরের ছবি →</button></div>
+<button class="btn fb-share" onclick="facebookGallery('${g.id}')"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button>
 <button class="btn alt" onclick="downloadGalleryPhoto('${g.id}')">⬇️ ছবি ডাউনলোড করুন</button>
 <div class="adminonly" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
 <button class="btn alt" style="margin-top:0" onclick="editGalleryPhoto('${g.id}')">✏️ শিরোনাম / অ্যালবাম এডিট</button>
@@ -2517,7 +2739,7 @@ async function processFeedbackInbox(){if(!isAdmin()||!isFbAdmin()||!PRIVATE_LOAD
  if(merged.length&&await waitFeedbackOpsPushed())merged.forEach(k=>FBDB.ref('gawsia_public/feedbacks/'+k).remove().catch(()=>{}))}
 
 /* SETTINGS */
-function fillSettings(){renderSettingsDeletes();const bi=document.getElementById('bloodLinkInput');if(bi&&document.activeElement!==bi)bi.value=DB.bloodLink||''}
+function fillSettings(){renderSettingsDeletes();const bi=document.getElementById('bloodLinkInput');if(bi&&document.activeElement!==bi)bi.value=DB.bloodLink||'';const fi=document.getElementById('fbPageLinkInput');if(fi&&document.activeElement!==fi)fi.value=(DB.facebookPageLink&&DB.facebookPageLink!=='none')?DB.facebookPageLink:(DB.facebookPageLink==='none'?'':DEFAULT_FB_PAGE_LINK)}
 function renderSettingsDeletes(){
 const delBtn=fn=>`<button class="icobtn delb" style="white-space:nowrap" onclick="${fn}">🗑️ ডিলিট</button>`;
 const editBtn=fn=>`<button class="icobtn editb" style="white-space:nowrap" onclick="${fn}">✏️ এডিট</button>`;
@@ -2584,8 +2806,8 @@ function queueOpsFromDiff(){if(!isAdmin()){LAST_LOCAL=cloneO(DB);return}
  COLLS.forEach(coll=>{const cur={},prev={};(DB[coll]||[]).forEach(r=>{if(r&&validId(r.id))cur[r.id]=r});(LAST_LOCAL[coll]||[]).forEach(r=>{if(r&&validId(r.id))prev[r.id]=r});
   Object.keys(cur).forEach(id=>{if(!prev[id]||stripTsJson(cur[id])!==stripTsJson(prev[id])){cur[id]._ts=now;enqueueOp(coll,id,false,cur[id],now)}});
   Object.keys(prev).forEach(id=>{if(!cur[id])enqueueOp(coll,id,true,null,now)})});
- const metaCur={activeBanner:DB.activeBanner||null,birthdayAuto:DB.birthdayAuto!==false,bloodLink:DB.bloodLink||'',khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]};
- const metaPrev={activeBanner:LAST_LOCAL.activeBanner||null,birthdayAuto:LAST_LOCAL.birthdayAuto!==false,bloodLink:LAST_LOCAL.bloodLink||'',khaats:LAST_LOCAL.khaats||[],khaatsOut:LAST_LOCAL.khaatsOut||[]};
+ const metaCur={activeBanner:DB.activeBanner||null,birthdayAuto:DB.birthdayAuto!==false,bloodLink:DB.bloodLink||'',facebookPageLink:DB.facebookPageLink||'',khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]};
+ const metaPrev={activeBanner:LAST_LOCAL.activeBanner||null,birthdayAuto:LAST_LOCAL.birthdayAuto!==false,bloodLink:LAST_LOCAL.bloodLink||'',facebookPageLink:LAST_LOCAL.facebookPageLink||'',khaats:LAST_LOCAL.khaats||[],khaatsOut:LAST_LOCAL.khaatsOut||[]};
  if(JSON.stringify(metaCur)!==JSON.stringify(metaPrev))enqueueOp('_meta','meta',false,metaCur,now);
  LAST_LOCAL=cloneO(DB);updateSyncDot()}
 function setSyncStatus(msg){SET.fbStatus=msg;saveSET();updateSyncDot()}
@@ -2670,6 +2892,7 @@ function applyPublicRemote(v){FBAPPLYING=true;
  if(v&&v.meta&&v.meta.activeBanner)DB.activeBanner=v.meta.activeBanner;
  if(v&&v.meta&&typeof v.meta.birthdayAuto==='boolean')DB.birthdayAuto=v.meta.birthdayAuto;
  if(v&&v.meta&&typeof v.meta.bloodLink==='string')DB.bloodLink=v.meta.bloodLink;
+  if(v&&v.meta&&typeof v.meta.facebookPageLink==='string')DB.facebookPageLink=v.meta.facebookPageLink;
  if(DB.banners.length&&!DB.banners.some(x=>x.id===DB.activeBanner))DB.activeBanner=DB.banners[DB.banners.length-1].id;
  DB.seq.member=Math.max(DB.seq.member||0,...DB.members.map(m=>Number(m.no)||0),0);
  DB.seq.receipt=Math.max(DB.seq.receipt||0,...DB.receipts.map(r=>Number(r.no)||0),0);
@@ -2730,8 +2953,8 @@ async function flushOps(){if(FLUSHING||!OPS.length){updateSyncDot();return}
    else throw new Error('counter unavailable')}}
   while(OPS.length){const batch=OPS.slice(0,20);const up={};
    batch.forEach(op=>{
-    if(op.coll==='_meta'){up['gawsia/meta/activeBanner']=op.data.activeBanner||null;up['gawsia/meta/birthdayAuto']=op.data.birthdayAuto!==false;up['gawsia/meta/bloodLink']=op.data.bloodLink||'';up['gawsia/meta/khaatsJson']=JSON.stringify(op.data.khaats||[]);up['gawsia/meta/khaatsOutJson']=JSON.stringify(op.data.khaatsOut||[]);up['gawsia/khaats']=(op.data.khaats&&op.data.khaats.length)?op.data.khaats:null;up['gawsia/khaatsOut']=(op.data.khaatsOut&&op.data.khaatsOut.length)?op.data.khaatsOut:null;
-     up['gawsia_public_data/meta']={activeBanner:op.data.activeBanner||null,birthdayAuto:op.data.birthdayAuto!==false,bloodLink:op.data.bloodLink||'',financialPublic:true,mobilePublic:true,updatedAt:Date.now()};return}
+    if(op.coll==='_meta'){up['gawsia/meta/activeBanner']=op.data.activeBanner||null;up['gawsia/meta/birthdayAuto']=op.data.birthdayAuto!==false;up['gawsia/meta/bloodLink']=op.data.bloodLink||'';up['gawsia/meta/facebookPageLink']=op.data.facebookPageLink||'';up['gawsia/meta/khaatsJson']=JSON.stringify(op.data.khaats||[]);up['gawsia/meta/khaatsOutJson']=JSON.stringify(op.data.khaatsOut||[]);up['gawsia/khaats']=(op.data.khaats&&op.data.khaats.length)?op.data.khaats:null;up['gawsia/khaatsOut']=(op.data.khaatsOut&&op.data.khaatsOut.length)?op.data.khaatsOut:null;
+     up['gawsia_public_data/meta']={activeBanner:op.data.activeBanner||null,birthdayAuto:op.data.birthdayAuto!==false,bloodLink:op.data.bloodLink||'',facebookPageLink:op.data.facebookPageLink||'',financialPublic:true,mobilePublic:true,updatedAt:Date.now()};return}
     if(!op.pubOnly){up['gawsia/'+op.coll+'/'+op.id]=op.del?null:sanitizeSync(op.data);
     up['gawsia/tombstones/'+op.coll+'/'+op.id]=op.del?op.ts:null}
     if(PUBCOLLS.includes(op.coll)){const _proj=op.del?null:projRec(op.coll,op.data);up['gawsia_public_data/'+op.coll+'/'+op.id]=_proj?sanitizeSync(_proj):null;
@@ -2755,8 +2978,8 @@ function repairPublic(){/* public node khali/bhul hole private data theke per-re
    if(!rawProj){if(pub){enqueueOp(coll,r.id,true,null,Date.now(),true);queued=true}return}/* mohila: public node-e thakle muche jabe, private thakbe */
    const proj=sanitizeSync(rawProj);
    if(!pub||canonJson(sanitizeSync(pub))!==canonJson(proj)){enqueueOp(coll,r.id,false,r,r._ts||Date.now(),true);queued=true}})});
- if(!pendingOp('_meta','meta')&&(!PUB_SNAP.meta||(PUB_SNAP.meta.activeBanner||null)!==(DB.activeBanner||null)||(PUB_SNAP.meta.birthdayAuto!==false)!==(DB.birthdayAuto!==false)||(typeof PUB_SNAP.meta.bloodLink==='string'&&(PUB_SNAP.meta.bloodLink||'')!==(DB.bloodLink||'')))){
-  enqueueOp('_meta','meta',false,{activeBanner:DB.activeBanner||null,birthdayAuto:DB.birthdayAuto!==false,bloodLink:DB.bloodLink||'',khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]},Date.now());queued=true}
+ if(!pendingOp('_meta','meta')&&(!PUB_SNAP.meta||(PUB_SNAP.meta.activeBanner||null)!==(DB.activeBanner||null)||(PUB_SNAP.meta.birthdayAuto!==false)!==(DB.birthdayAuto!==false)||(typeof PUB_SNAP.meta.bloodLink==='string'&&(PUB_SNAP.meta.bloodLink||'')!==(DB.bloodLink||''))||(typeof PUB_SNAP.meta.facebookPageLink==='string'&&(PUB_SNAP.meta.facebookPageLink||'')!==(DB.facebookPageLink||'')))){
+  enqueueOp('_meta','meta',false,{activeBanner:DB.activeBanner||null,birthdayAuto:DB.birthdayAuto!==false,bloodLink:DB.bloodLink||'',facebookPageLink:DB.facebookPageLink||'',khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]},Date.now());queued=true}
  if(queued)schedulePush()}
 /* ===== Private snapshot: server main source, local-only merge-upload ===== */
 let PRIV_CHAIN=Promise.resolve();
@@ -2793,7 +3016,8 @@ async function handlePrivateSnapshot(v){if(!isAdmin())return;FBAPPLYING=true;PRI
   if(Array.isArray(koj))DB.khaatsOut=koj.filter(x=>typeof x==='string');else if(rko&&rko.length)DB.khaatsOut=rko;
   DB.activeBanner=(snap.meta&&snap.meta.activeBanner)||DB.activeBanner;
   if(snap.meta&&typeof snap.meta.birthdayAuto==='boolean')DB.birthdayAuto=snap.meta.birthdayAuto;
-  if(snap.meta&&typeof snap.meta.bloodLink==='string')DB.bloodLink=snap.meta.bloodLink}
+  if(snap.meta&&typeof snap.meta.bloodLink==='string')DB.bloodLink=snap.meta.bloodLink;
+   if(snap.meta&&typeof snap.meta.facebookPageLink==='string')DB.facebookPageLink=snap.meta.facebookPageLink}
  if(DB.banners.length&&!DB.banners.some(x=>x.id===DB.activeBanner))DB.activeBanner=DB.banners[DB.banners.length-1].id;
  DB.members.forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});
  migrateLegacyCash();
@@ -2883,6 +3107,66 @@ function saveBloodLink(){if(!requireAdmin())return;const i=document.getElementBy
  let url=String(i&&i.value||'').trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
  DB.bloodLink=url;save();renderAll();toast(url?'✅ রক্ত লাগবে লিংক সেভ হয়েছে — সব ডিভাইসে এই লিংকই খুলবে':'লিংক খালি করা হয়েছে')}
 
+
+/* ===== DATE-TIME BOX: English + Bangla + Hijri + live somoy =====
+   Sob Bangladesh somoy (Asia/Dhaka) onujayi auto — phone onno deshe
+   thakleo thik dekhabe, rat 12tay tarikh nijei bodle jabe.
+   Bangla: Bangladesh-er 2019 revised calendar (1 Boishakh = 14 April,
+   prothom 6 mash 31 din, Kartik-Magh 30, Falgun 29/leap-e 30, Chaitra 30;
+   tai 16 December = 1 Poush, 21 February = 8 Falgun). */
+function bdNowParts(){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const g=t=>parseInt((p.find(x=>x.type===t)||{}).value,10);
+ const o={y:g('year'),m:g('month'),d:g('day'),H:g('hour')%24,M:g('minute'),S:g('second')};
+ if(o.y&&o.m&&o.d&&!isNaN(o.H))return o}catch(e){}
+ const t=new Date(Date.now()+6*3600000);/* fallback: UTC+6 */
+ return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),H:t.getUTCHours(),M:t.getUTCMinutes(),S:t.getUTCSeconds()}}
+function banglaDateParts(y,m,d){
+ const starts=[[4,14,'বৈশাখ'],[5,15,'জ্যৈষ্ঠ'],[6,15,'আষাঢ়'],[7,16,'শ্রাবণ'],[8,16,'ভাদ্র'],[9,16,'আশ্বিন'],[10,17,'কার্তিক'],[11,16,'অগ্রহায়ণ'],[12,16,'পৌষ'],[1,15,'মাঘ'],[2,14,'ফাল্গুন'],[3,15,'চৈত্র']];
+ const startYear=(m>4||(m===4&&d>=14))?y:y-1;/* Bangla bochor shuru 14 April */
+ const cur=Date.UTC(y,m-1,d);let cur0=null;
+ for(const st of starts){const sy=st[0]>=4?startYear:startYear+1;const t=Date.UTC(sy,st[0]-1,st[1]);
+  if(t<=cur)cur0={t:t,name:st[2]}}
+ return{day:Math.round((cur-cur0.t)/86400000)+1,month:cur0.name,year:startYear-593}}
+function hijriDateParts(y,m,d){
+ const names=['মহররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+ /* Kichu phone-e hijri mash-er naam thake na, mash 7-ke 'July' dekhay —
+    tai naam na niye mash-er number (1-12) niye naam bosano hocche */
+ for(const cal of['islamic-umalqura','islamic']){try{
+  const parts=new Intl.DateTimeFormat('en-u-ca-'+cal,{timeZone:'UTC',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(Date.UTC(y,m-1,d,12)));
+  const get=t=>(parts.find(x=>x.type===t)||{}).value||'';
+  let mo=parseInt(get('month'),10);
+  if(!(mo>=1&&mo<=12)){const byName={Muharram:1,Safar:2,'Rabiʻ I':3,'Rabiʻ II':4,'Jumada I':5,'Jumada II':6,Rajab:7,'Shaʻban':8,Ramadan:9,Shawwal:10,'Dhuʻl-Qiʻdah':11,'Dhuʻl-Hijjah':12,January:1,February:2,March:3,April:4,May:5,June:6,July:7,August:8,September:9,October:10,November:11,December:12};mo=byName[get('month')]||0}
+  const day=parseInt(get('day'),10),yr=parseInt(get('year'),10);
+  if(mo&&day&&yr)return{day:day,month:names[mo-1],year:yr}}catch(e){}}
+ return null}
+function bdClockText(bd){
+ const per=bd.H<4?'রাত':bd.H<6?'ভোর':bd.H<12?'সকাল':bd.H<15?'দুপুর':bd.H<17?'বিকাল':bd.H<19?'সন্ধ্যা':'রাত';
+ let h=bd.H%12;if(!h)h=12;
+ return per+' '+bn(h)+':'+bn(String(bd.M).padStart(2,'0'))+':'+bn(String(bd.S).padStart(2,'0'))}
+let DT_KEY='';
+function renderDateTime(){const el=document.getElementById('homeDateTime');if(!el)return;
+ const bd=bdNowParts(),key=bd.y+'-'+bd.m+'-'+bd.d,clock=bdClockText(bd);
+ const clockEl=document.getElementById('dtClock');
+ if(key===DT_KEY&&clockEl){clockEl.textContent=clock;return}/* proti second-e shudhu ghori */
+ const changed=!!DT_KEY&&DT_KEY!==key;DT_KEY=key;
+ const wd=new Date(Date.UTC(bd.y,bd.m-1,bd.d)).getUTCDay();
+ const enM=['January','February','March','April','May','June','July','August','September','October','November','December'][bd.m-1];
+ const enW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][wd];
+ const bnW=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][wd];
+ const bdt=banglaDateParts(bd.y,bd.m,bd.d),hj=hijriDateParts(bd.y,bd.m,bd.d);
+ el.innerHTML=`<div class="dt-card"><div class="dt-title"><span>📅 আজকের তারিখ</span><small><span class="dt-live"></span>লাইভ</small></div>
+ <div class="dt-grid">
+ <div class="dt-box"><span>🌍 ইংরেজি</span><b>${bd.d} ${enM}</b><small>${bd.y} • ${enW}</small></div>
+ <div class="dt-box bn"><span>🇧🇩 বাংলা</span><b>${bn(bdt.day)} ${bdt.month}</b><small>${bn(bdt.year)} বঙ্গাব্দ</small></div>
+ <div class="dt-box hj"><span>🌙 হিজরি</span><b>${hj?bn(hj.day)+' '+hj.month:'—'}</b><small>${hj?bn(hj.year)+' হিজরি':''}</small></div>
+ </div>
+ <div class="dt-clock"><span>🕐 বাংলাদেশ সময় • ${bnW}</span><b id="dtClock">${clock}</b></div></div>`;
+ if(changed){/* rat 12ta par hole namaz/hadis-o notun diner hisabe */
+  if(typeof renderPrayer==='function')renderPrayer();
+  if(typeof renderHadith==='function')renderHadith()}}
+setInterval(renderDateTime,1000);/* ghori proti second-e cholbe */
+renderDateTime();
+
 /* ===== NAMAZER SOMOY + HIJRI TARIKH (Chattogram/Hathazari) =====
    Surjo hisab diye auto: Fajr 18°, Isha 17°, Asr Hanafi.
    Mosjider somoy-i chudanto — niche note deowa ache. */
@@ -2909,19 +3193,16 @@ function prayerTimes(date){const lat=22.51,lng=91.81,tz=6;
 function fmtPrayerTime(h){let hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24}
  const ap=hh<11?'সকাল':hh<15?'দুপুর':hh<17?'বিকাল':hh<19?'সন্ধ্যা':'রাত';let h12=hh%12;if(!h12)h12=12;
  return bn(h12)+':'+bn(String(mm).padStart(2,'0'))+' '+ap}
-function hijriToday(){try{const parts=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
- const get=t=>(parts.find(x=>x.type===t)||{}).value||'';
- const months={Muharram:'মহররম',Safar:'সফর','Rabiʻ I':'রবিউল আউয়াল','Rabiʻ II':'রবিউস সানি','Jumada I':'জমাদিউল আউয়াল','Jumada II':'জমাদিউস সানি',Rajab:'রজব','Shaʻban':'শাবান',Ramadan:'রমজান',Shawwal:'শাওয়াল','Dhuʻl-Qiʻdah':'জিলকদ','Dhuʻl-Hijjah':'জিলহজ'};
- return bn(get('day'))+' '+(months[get('month')]||get('month'))+' '+bn(get('year'))+' হিজরি'}catch(e){return''}}
+function hijriToday(){const bd=bdNowParts(),hj=hijriDateParts(bd.y,bd.m,bd.d);return hj?bn(hj.day)+' '+hj.month+' '+bn(hj.year)+' হিজরি':''}
 function renderPrayer(){const el=document.getElementById('homePrayer');if(!el)return;
- const now=new Date(),t=prayerTimes(now),nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+ const bd=bdNowParts(),t=prayerTimes(new Date(bd.y,bd.m-1,bd.d)),nowH=bd.H+bd.M/60+bd.S/3600;
  const rows=[['ফজর',t.fajr],['সূর্যোদয়',t.sunrise],['যোহর',t.dhuhr],['আসর',t.asr],['মাগরিব',t.maghrib],['ইশা',t.isha]];
  const five=[['ফজর',t.fajr],['যোহর',t.dhuhr],['আসর',t.asr],['মাগরিব',t.maghrib],['ইশা',t.isha]];
  let next=five.find(x=>x[1]>nowH),nextDay=false;
- if(!next){next=['ফজর',prayerTimes(new Date(now.getTime()+86400000)).fajr];nextDay=true}
+ if(!next){next=['ফজর',prayerTimes(new Date(bd.y,bd.m-1,bd.d+1)).fajr];nextDay=true}
  let diff=(next[1]+(nextDay?24:0))-nowH;const dh=Math.floor(diff),dm=Math.floor((diff-dh)*60);
  const cur=[...five].reverse().find(x=>x[1]<=nowH);
- el.innerHTML=`<div class="prayer-card"><div class="prayer-head"><div><h3>🕌 নামাজের সময়</h3><small>🌙 ${esc(hijriToday())}<br>📍 চট্টগ্রাম / হাটহাজারী</small></div>
+ el.innerHTML=`<div class="prayer-card"><div class="prayer-head"><div><h3>🕌 নামাজের সময়</h3><small>📍 চট্টগ্রাম / হাটহাজারী</small></div>
  <div class="prayer-next"><span>পরের নামাজ: ${next[0]}</span><b>${fmtPrayerTime(next[1])}</b><span>বাকি ${dh?bn(dh)+' ঘণ্টা ':''}${bn(dm)} মিনিট</span></div></div>
  <div class="prayer-grid">${rows.map(r=>`<div class="${cur&&cur[0]===r[0]?'now':''}"><span>${r[0]}</span><b>${fmtPrayerTime(r[1])}</b></div>`).join('')}</div>
  <div class="prayer-note">হিসাব অনুযায়ী আনুমানিক সময় — মসজিদের জামাতের সময়ই চূড়ান্ত। হিজরি তারিখ চাঁদ দেখা অনুযায়ী একদিন এদিক-ওদিক হতে পারে।</div></div>`}
@@ -2967,7 +3248,7 @@ function renderHadith(){const el=document.getElementById('homeHadith');if(!el)re
  const h=todayHadith();
  el.innerHTML=`<div class="hadith-card"><h3>📖 আজকের ${h[0]}</h3><p class="hadith-txt">“${esc(h[1])}”</p>
  <div class="hadith-src">— ${esc(h[2])}</div>
- <button class="btn alt" onclick="shareHadith()">📤 শেয়ার করুন</button></div>`}
+ <button class="btn fb-share" onclick="facebookHadith()"><span class="fb-f">f</span>Facebook-এ পোস্ট করুন</button><button class="btn alt" onclick="shareHadith()">📤 শেয়ার করুন</button></div>`}
 async function shareHadith(){const h=todayHadith();
  const text='📖 আজকের '+h[0]+'\n“'+h[1]+'”\n— '+h[2]+'\n\nগাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখা';
  if(navigator.share){try{await navigator.share({title:'আজকের '+h[0],text});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -2997,7 +3278,7 @@ function calcZakat(){const el=document.getElementById('zakatResult');if(!el)retu
  :`<p class="note">আপনার নিট সম্পদ নিসাবের কম — এই হিসাবে যাকাত ফরজ হয়নি। তবে দান-সদকা করলে অনেক সওয়াব পাবেন।</p>`}
  </div>`}
 
-function renderAll(){updateReceiptTypeUI();renderKhaats();renderHome();
+function renderAll(){if(typeof renderFbPageButtons==='function')renderFbPageButtons();updateReceiptTypeUI();renderKhaats();renderHome();
 if(typeof ensureBirthdayAutoSave==='function')setTimeout(ensureBirthdayAutoSave,900);renderReceipts();renderCash();renderPeople();renderCommitteeLists();renderMembers();renderBanners();renderNotices();renderFeedbacks();if(typeof renderPrograms==='function')renderPrograms();if(typeof renderGallery==='function')renderGallery();if(typeof renderBlood==='function')renderBlood();if(typeof calcZakat==='function')calcZakat();fillSettings();
 if(window.PENDING_QR_CODE){const m=DB.members.find(x=>x.code===window.PENDING_QR_CODE);if(m){window.PENDING_QR_CODE=null;showIDData(m)}}}
 document.querySelectorAll('input[type=date]:not(.dob-input)').forEach(i=>{if(!i.value)i.value=today()});

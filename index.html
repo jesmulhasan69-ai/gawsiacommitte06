@@ -72,8 +72,8 @@ footer button.on{color:var(--gd);font-weight:700}
 .sheet{background:#fff;border-radius:18px;max-width:520px;margin:0 auto;padding:18px}
 .sheet h3{font-size:18px;margin-bottom:8px}
 .x{float:right;border:none;background:var(--gl);width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer}
-.bannerbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#dff2e6;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;margin-bottom:12px;position:relative}
-.bannerbox img{width:100%;height:100%;object-fit:cover;display:block}
+.bannerbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#111;margin-bottom:12px;position:relative}
+.bannerbox img{width:100%;height:auto;display:block}
 .bannerbox .ph{color:var(--gd);text-align:center;padding:16px;font-size:14.5px}
 .idcard{width:340px;max-width:100%;margin:0 auto;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(130deg,#062e1d 0%,#078647 55%,#0a5c8c 130%);padding:16px;position:relative}
 .idcard .org{font-size:16.5px;font-weight:800;line-height:1.3}
@@ -454,6 +454,72 @@ table.cb tfoot td{position:sticky;bottom:0;z-index:2}
 @media(max-width:420px){.np-org{font-size:23px}.np-title{font-size:19px}.notice-pad{padding:22px 16px 16px}.np-seal{width:78px;height:78px}}
 @media print{.np-org{font-size:24px}.np-seal{width:80px;height:80px}}
 </style>
+<style>
+
+/* SHOK POST/EDIT easy form */
+.shok-openbtn{width:100%;padding:18px 14px;border:0;border-radius:18px;background:#111;color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25);margin:4px 0 14px}
+.shok-openbtn small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:4px}
+#shokFormCard{display:none}
+#shokFormCard.open{display:block}
+.shok-box{border:2px solid #d8e6dc;border-radius:16px;padding:12px 12px 4px;margin:12px 0;background:#fbfdfb}
+.shok-box label{font-size:17px;font-weight:900;color:#0b3d22;margin:0 0 6px}
+.shok-box input{font-size:18px;padding:14px 12px}
+.shok-attach{display:flex;align-items:center;gap:12px;border:2.5px dashed #0b6b3a;border-radius:16px;padding:16px 14px;background:#eef7f0;cursor:pointer;margin-bottom:12px}
+.shok-attach img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #111;display:none;flex:none}
+.shok-attach .sa-ic{font-size:34px;flex:none}
+.shok-attach b{font-size:17px;color:#0b3d22;display:block}
+.shok-attach small{color:#5a6b5f;font-size:13px}
+#shokPhoto{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.shok-postbtn{width:100%;padding:17px;border:0;border-radius:16px;background:#111;color:#fff;font-size:19px;font-weight:900;cursor:pointer;margin-top:14px}
+.shok-postbtn:disabled{opacity:.6}
+.shok-editnote{display:none;background:#fff8e1;border:1.5px solid #e6c65c;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;margin:10px 0}
+/* ===== SHOK BANNER: screenshot design (sada/kalo wave); changeable: podobi, naam, ke mara gechen, chobi ===== */
+.shok-wrap{margin-top:12px}
+.shok-banner{position:relative;width:100%;aspect-ratio:16/9;background:#fff;border:.16em solid #0b0b0b;border-radius:.55em;overflow:hidden;color:#111;text-align:center;font-size:16px}
+.shok-tri{position:absolute;top:0;left:0;width:0;height:0;border-top:6.2em solid #0b0b0b;border-right:9.5em solid transparent;z-index:1}
+.shok-wave{position:absolute;left:-12%;right:-12%;bottom:-47%;height:73%;background:#0b0b0b;border-radius:50%;transform:rotate(3.5deg);z-index:1}
+.shok-body{position:relative;z-index:3;padding:1em 5em 0 10.5em}
+.shok-bis{font-size:1.22em;font-weight:600;line-height:1.4}
+.shok-orgline{font-size:1.7em;font-weight:800;line-height:1.35;white-space:nowrap}
+.shok-podobi{font-size:1.92em;font-weight:800;line-height:1.35;white-space:nowrap}
+.shok-nameline{font-size:2.08em;font-weight:800;line-height:1.35;white-space:nowrap}
+.shok-bar{width:22.5em;margin:.32em auto 0;background:#0b0b0b;color:#fff;transform:skewX(-14deg);padding:.24em 1em}
+.shok-bar span{display:block;transform:skewX(14deg);font-size:1.78em;font-weight:800;line-height:1.35;white-space:nowrap}
+.shok-big{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-size:4.9em;font-weight:900;line-height:1.22;margin:.02em 0 0 1.1em;text-shadow:.035em .035em 0 #c9c9c9;white-space:nowrap}
+.shok-photo{position:absolute;left:2em;top:7.4em;width:11.8em;height:11.8em;border-radius:50%;border:.34em solid #0b0b0b;background:#e9e9e9;overflow:hidden;z-index:4;display:flex;align-items:center;justify-content:center}
+.shok-photo .glogo{width:7.4em;height:7.4em}
+.shok-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.shok-dot{position:absolute;left:2.7em;top:6.1em;width:1.55em;height:1.55em;border-radius:50%;background:#0b0b0b;z-index:4}
+.shok-fita{position:absolute;left:13.5em;top:9.8em;width:3.1em;z-index:5;transform:rotate(14deg)}
+.shok-flag{position:absolute;right:1.7em;top:5em;width:6.6em;z-index:2}
+.shok-foot{position:absolute;left:0;right:0;bottom:.85em;z-index:3;color:#fff;padding-left:3em}
+.shok-foot .fo{font-size:1.8em;font-weight:800;line-height:1.35;white-space:nowrap}
+.shok-foot .fb{font-size:1.62em;font-weight:700;line-height:1.35;white-space:nowrap}
+.fb-item{align-items:flex-start}
+.fb-item.unread{border:1.5px solid var(--gold);background:#fffdf4}
+.fb-body{white-space:pre-wrap;line-height:1.7;font-size:14.5px;margin-top:4px}
+.fb-chip-obijug{background:#fdecea;color:#b3261e}
+.fb-chip-poramorso{background:#e8f0fe;color:#1a56db}
+.fb-chip-motamot{background:#e6f4ea;color:#137333}
+.fb-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fb-filter .icobtn.on{background:var(--g);color:#fff;border-color:var(--g)}
+.shok-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.shok-actions .btn{margin-top:0}
+.shok-homebtn{grid-column:1/-1}
+</style>
+<style>
+/* ===== ABOUT: Gausia Committee ki ebong keno (public) ===== */
+.about-hero{background:linear-gradient(135deg,#033d22,#078647);color:#fff;border-radius:18px;padding:22px 16px;text-align:center;margin-bottom:12px}
+.about-hero .glogo{width:84px;height:84px}
+.about-hero h2{font-size:23px;line-height:1.4;margin-top:8px}
+.about-hero .br{font-size:15px;font-weight:700;opacity:.94}
+.about-slogan{background:linear-gradient(135deg,#1565c0,#0d47a1);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:9px 12px;margin-top:13px;font-size:14px;font-weight:700;line-height:1.65}
+.about-card h3{font-size:17.5px;color:var(--gd);margin-bottom:7px}
+.about-card p{font-size:15px;line-height:1.85;color:#26332a}
+.about-work{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.about-work div{background:var(--gl);border:1px solid #cde9d8;border-radius:13px;padding:11px 10px;font-size:14.5px;font-weight:700;color:var(--gd);line-height:1.55}
+.about-work i{font-style:normal;font-size:21px;display:block;margin-bottom:3px}
+</style>
 </head>
 <body>
 <script>/* public site: login charai khulbe; sudhu Admin session thakle admin class */
@@ -498,6 +564,8 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 </div>
 <h2 class="t">প্রধান সার্ভিসগুলো</h2>
 <div class="grid">
+<button onclick="go('about')"><i>🕌</i>গাউছিয়া কমিটি<br>কী এবং কেন?</button>
+<button onclick="go('feedback')"><i>💬</i>অভিযোগ, পরামর্শ<br>ও মতামত</button>
 <button onclick="go('receipt')"><i>🧾</i>রশিদ</button>
 <button onclick="go('cashbook')"><i>📒</i>ক্যাশ বই</button>
 <button onclick="go('committee')"><i>👥</i>অনুমোদিত কমিটি তালিকা</button>
@@ -514,6 +582,31 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div class="joinhead"><span class="glogo lg-ring lg-join"></span><div class="jh-org">📝 সদস্য ফরম শেয়ার করুন</div><h3>গাউছিয়া কমিটি বাংলাদেশের সাথে যুক্ত হয়ে নিজেকে মানবসেবা ও ক্যাদেরিয়া তরিকায় অন্তর্ভুক্ত করুন।</h3><button class="btn" style="background:#fff;color:var(--gd);margin-top:8px" onclick="shareMemberForm()">📤 ফরমের লিংক শেয়ার করুন</button></div>
 <h2 class="t">সাম্প্রতিক লেনদেন</h2>
 <div id="homeRecent"></div>
+</section>
+<!-- ABOUT: GAUSIA COMMITTEE KI EBONG KENO (public) -->
+<section class="view" id="v-about">
+<div class="about-hero"><span class="glogo lg-ring" role="img" aria-label="গাউছিয়া কমিটি বাংলাদেশ লোগো"></span>
+<h2>গাউছিয়া কমিটি কী এবং কেন?</h2>
+<div class="br">গাউছিয়া কমিটি বাংলাদেশ — কাটাখালীকুল শাখা</div>
+<div class="about-slogan">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div>
+<div class="card about-card"><h3>🕌 গাউছিয়া কমিটি কী?</h3>
+<p>গাউছিয়া কমিটি বাংলাদেশ একটি দ্বীনি ও মানবসেবামূলক সংগঠন। কাটাখালীকুল শাখা এই সংগঠনেরই একটি শাখা, যেখানে এলাকার ধর্মপ্রাণ মুসলমান ভাই-বোনেরা একত্রিত হয়ে দ্বীনের খেদমত ও মানুষের সেবায় কাজ করেন।</p></div>
+<div class="card about-card"><h3>🌙 কেন এই কমিটি গঠন করা হয়েছে?</h3>
+<p>একা একা দ্বীনের কাজ ও মানবসেবা করা কঠিন, কিন্তু সবাই মিলে সংগঠিতভাবে কাজ করলে তা সহজ ও সুন্দর হয়। তাই সুন্নি মতাদর্শের ভিত্তিতে ইসলামী সমাজ গড়া, মানুষের সেবা করা এবং নিজেদের আত্মশুদ্ধির উদ্দেশ্যে এই কমিটি গঠন করা হয়েছে।</p></div>
+<div class="card about-card"><h3>🎯 আমাদের মূল লক্ষ্য</h3>
+<p>সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি — এটাই আমাদের মূল লক্ষ্য। আমরা চাই প্রতিটি মানুষ দ্বীনের সঠিক শিক্ষা পাক, অসহায় মানুষ সাহায্য পাক এবং সমাজে শান্তি ও ঐক্য বজায় থাকুক।</p></div>
+<div class="card about-card"><h3>🤲 আমাদের কাজ</h3>
+<div class="about-work">
+<div><i>🕌</i>মিলাদ মাহফিল ও দ্বীনি অনুষ্ঠান</div>
+<div><i>📖</i>ধর্মীয় শিক্ষা প্রচার</div>
+<div><i>❤️</i>মানবসেবা</div>
+<div><i>🤝</i>গরিব-দুঃখীর সাহায্য</div>
+<div><i>🌱</i>সামাজিক কল্যাণমূলক কাজ</div>
+<div><i>👥</i>সদস্যদের মধ্যে ঐক্য ও ভ্রাতৃত্ব</div>
+</div></div>
+<div class="card about-card"><h3>✍️ আমাদের সাথে যুক্ত হোন</h3>
+<p>আপনিও গাউছিয়া কমিটি বাংলাদেশের সাথে যুক্ত হয়ে নিজেকে মানবসেবা ও ক্যাদেরিয়া তরিকায় অন্তর্ভুক্ত করুন। সদস্য হতে নিচের বোতামে চাপ দিয়ে সদস্য ফরমটি পূরণ করুন।</p>
+<button class="btn" onclick="go('memberform')">📝 সদস্য ফরম পূরণ করুন</button></div>
 </section>
 <!-- RECEIPT -->
 <section class="view" id="v-receipt">
@@ -644,13 +737,82 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 </section>
 <!-- BANNER -->
 <section class="view" id="v-banner">
-<h2 class="t">🖼️ ব্যানার (৪" × ৩")</h2>
+<h2 class="t">🖼️ ব্যানার</h2>
+<button class="shok-openbtn adminonly" id="shokOpenBtn" onclick="openShokForm()">🖤 শোক ব্যানার পোস্ট করুন<small>নাম • পদবি • কে মারা গেছেন • ছবি — শুধু এই ৪টা বদলাবে, বাকি ডিজাইন ঠিক থাকবে</small></button>
+<div class="card adminonly" id="shokFormCard">
+<h3 style="margin-bottom:2px" id="shokFormTitle">🖤 শোক ব্যানার পোস্ট করুন</h3>
+<p class="note" style="margin-top:2px">নিচের ৪টা বক্সে লিখলেই প্রিভিউতে সাথে সাথে বদলে যাবে। বাকি সব লেখা ও ডিজাইন ঠিক থাকবে।</p>
+<div class="shok-editnote" id="shokEditNote">✏️ সেভ করা ব্যানার থেকে এডিট করছেন — নাম/পদবি/কে মারা গেছেন/ছবি বদলে <b>পোস্ট করুন</b> চাপলেই নতুন ব্যানার পোস্ট ও সেভ হবে। আগের ব্যানারটাও সেভ লিস্টে থাকবে।</div>
+<div class="shok-box"><label>১) নাম *</label><input id="shokName" placeholder="যেমন: নেজাম উদ্দিন" oninput="updateShok()"></div>
+<div class="shok-box"><label>২) পদবি *</label><input id="shokPodobi" list="shokPodobiList" value="প্রবাসী সদস্য" placeholder="বেছে নিন অথবা নিজে লিখুন" oninput="updateShok()">
+<datalist id="shokPodobiList"><option value="প্রবাসী সদস্য"></option><option value="সদস্য"></option><option value="সভাপতি"></option><option value="সহ-সভাপতি"></option><option value="সাধারণ সম্পাদক"></option><option value="উপদেষ্টা"></option><option value="মহিলা সদস্য"></option></datalist></div>
+<div class="shok-box"><label>৩) কে মারা গেছেন *</label><input id="shokRelation" list="shokRelationList" value="পিতার" placeholder="বেছে নিন অথবা নিজে লিখুন — যেমন: পিতার" oninput="updateShok()">
+<datalist id="shokRelationList"><option value="পিতার"></option><option value="মাতার"></option><option value="ভাইয়ের"></option><option value="বোনের"></option><option value="স্ত্রীর"></option><option value="স্বামীর"></option><option value="পুত্রের"></option><option value="কন্যার"></option><option value="দাদার"></option><option value="দাদির"></option><option value="নানার"></option><option value="নানির"></option></datalist></div>
+<div class="shok-box"><label>৪) ছবি attach</label>
+<label class="shok-attach" for="shokPhoto"><span class="sa-ic" id="shokAttachIc">📷</span><img id="shokAttachThumb" alt="attach করা ছবি"><span><b id="shokAttachTitle">ছবি attach করুন</b><small id="shokAttachSub">এখানে চাপ দিয়ে ছবি বেছে নিন — গোল ফ্রেমে বসবে। ছবি না দিলে লোগো থাকবে।</small></span></label>
+<input id="shokPhoto" type="file" accept="image/*" onchange="onShokPhoto(this)">
+<button class="btn alt" id="shokPhotoClear" style="display:none;margin-bottom:12px" onclick="clearShokPhoto()">ছবি বাদ দিন (লোগো থাকবে)</button></div>
+<div class="shok-wrap"><div class="shok-banner" id="shokBanner">
+<div class="shok-tri"></div><div class="shok-wave"></div>
+<svg class="shok-flag" viewBox="0 0 100 92" aria-hidden="true"><path d="M22 8 L92 22 L76 50 L92 82 L30 62 L14 30 Z" fill="#bdbdbd" transform="translate(7 6)"/><path d="M22 8 L92 22 L76 50 L92 82 L30 62 L14 30 Z" fill="#0b0b0b"/></svg>
+<div class="shok-body">
+<div class="shok-bis">বিসমিল্লাহির রাহমানির রাহীম</div>
+<div class="shok-orgline">গাউছিয়া কমিটি বাংলাদেশ কাটাখালীকুল শাখার</div>
+<div class="shok-podobi" id="shokPodobiOut">সম্মানিত প্রবাসী সদস্য</div>
+<div class="shok-nameline" id="shokNameOut">নেজাম উদ্দিনের পিতার মৃত্যুতে</div>
+<div class="shok-bar"><span>আমরা গভীরভাবে</span></div>
+<div class="shok-big">শোকাহত</div>
+</div>
+<div class="shok-dot"></div>
+<div class="shok-photo"><span class="glogo" role="img" aria-label="গাউছিয়া কমিটি বাংলাদেশ লোগো"></span><img id="shokPhotoImg" alt="শোক ব্যানারের ছবি"></div>
+<svg class="shok-fita" viewBox="0 0 60 96" aria-hidden="true"><path d="M30 6 C12 6 8 24 18 36 L6 88 L24 76 L30 44 L36 76 L54 88 L42 36 C52 24 48 6 30 6 Z" fill="#0b0b0b"/></svg>
+<div class="shok-foot"><div class="fo">সৌজন্যে: গাউছিয়া কমিটি বাংলাদেশ</div><div class="fb">কাটাখালীকুল শাখা</div></div>
+</div></div>
+<button class="shok-postbtn" id="shokHomeBtn" onclick="setShokHome()">🖤 পোস্ট করুন</button>
+<p class="note" style="text-align:center;margin:8px 0 0">পোস্ট করলেই Home ব্যানার হবে + সেভ লিস্টে সেভ থাকবে</p>
+<div class="shok-actions">
+<button class="btn share" onclick="shareShok()">📤 Share JPG</button>
+<button class="btn alt" onclick="downloadShok()">⬇️ Download JPG</button>
+<button class="btn alt" onclick="closeShokForm()">বাতিল</button>
+</div>
+</div>
 <div class="card adminonly">
+<h3 style="margin-bottom:2px">🖼️ সাধারণ ব্যানার আপলোড</h3>
 <label>ব্যানারের ছবি attach (সাথে সাথে দেখা যাবে)</label><input id="bFile" type="file" accept="image/*">
 <label>শিরোনাম (ঐচ্ছিক)</label><input id="bTitle" placeholder="শিরোনাম">
 <button class="btn" onclick="postBanner()">ব্যানার পোস্ট করুন</button>
 </div>
+<h3 style="margin:16px 0 4px">📚 সেভ করা ব্যানার</h3>
+<p class="note" style="margin:0 0 10px">পোস্ট করা প্রতিটি ব্যানার এখানে সেভ থাকবে — হারিয়ে যাবে না। শোক ব্যানারে ✏️ এডিট করে আবার পোস্ট চাপলে আগের নাম/পদবি/কে মারা গেছেন/ছবি বক্সে বসে যাবে, শুধু বদলে আবার পোস্ট করলেই হবে।</p>
 <div id="bannerList"></div>
+</section>
+<!-- FEEDBACK: obijug/poramorso/motamot — public form, list sudhu Admin -->
+<section class="view" id="v-feedback">
+<h2 class="t">💬 অভিযোগ, পরামর্শ ও মতামত</h2>
+<div class="card" id="fbThanks" style="display:none;text-align:center">
+<div style="font-size:42px">🤲</div>
+<h3 style="margin:4px 0;color:var(--gd)">ধন্যবাদ!</h3>
+<p style="line-height:1.8;margin:0" id="fbThanksText">আপনার লেখাটি জমা হয়েছে। গাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখার পক্ষ থেকে আন্তরিক ধন্যবাদ।</p>
+<button class="btn alt" onclick="document.getElementById('fbThanks').style.display='none';document.getElementById('fbFormCard').style.display=''">আরেকটি লিখুন</button>
+</div>
+<div class="card" id="fbFormCard">
+<label>ধরন *</label><select id="fbType"><option value="obijug">অভিযোগ</option><option value="poramorso">পরামর্শ</option><option value="motamot">মতামত</option></select>
+<label>নাম *</label><input id="fbName" placeholder="আপনার নাম লিখুন" maxlength="100">
+<label>মোবাইল *</label><input id="fbMobile" type="tel" placeholder="01XXXXXXXXX" maxlength="20">
+<label>বিষয় *</label><input id="fbSubject" placeholder="বিষয় লিখুন" maxlength="150">
+<label>বিস্তারিত লেখা *</label><textarea id="fbBody" rows="5" placeholder="বিস্তারিত লিখুন" maxlength="2000"></textarea>
+<button class="btn" id="fbSubmitBtn" onclick="submitFeedback()">সাবমিট করুন</button>
+</div>
+<div class="adminonly">
+<h2 class="t">📥 জমা পড়া অভিযোগ, পরামর্শ ও মতামত <span class="chip" id="fbCount"></span></h2>
+<div class="fb-filter">
+<button class="icobtn on" data-fbfilter="all" onclick="setFbFilter('all')">সব</button>
+<button class="icobtn" data-fbfilter="obijug" onclick="setFbFilter('obijug')">অভিযোগ</button>
+<button class="icobtn" data-fbfilter="poramorso" onclick="setFbFilter('poramorso')">পরামর্শ</button>
+<button class="icobtn" data-fbfilter="motamot" onclick="setFbFilter('motamot')">মতামত</button>
+</div>
+<div id="feedbackList"></div>
+</div>
 </section>
 <!-- SETTINGS -->
 <section class="view" id="v-settings">
@@ -721,6 +883,8 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div class="modal" id="noticeModal"><div class="sheet" id="noticeSheet"></div></div>
 <!-- NOTICE JPG SHARE FALLBACK -->
 <div class="modal" id="noticeImgModal"><div class="sheet" id="noticeImgSheet"></div></div>
+<!-- SHOK JPG SHARE FALLBACK -->
+<div class="modal" id="shokImgModal"><div class="sheet" id="shokImgSheet"></div></div>
 <!-- SCAN MODAL -->
 <div class="modal" id="scanModal"><div class="sheet">
 <button class="x" onclick="stopScan()">✕</button>
@@ -736,6 +900,8 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button class="x" onclick="closeM('moreModal')">✕</button>
 <h3>☰ আরও অপশন</h3>
 <div class="grid">
+<button onclick="closeM('moreModal');go('about')"><i>🕌</i>গাউছিয়া কমিটি<br>কী এবং কেন?</button>
+<button onclick="closeM('moreModal');go('feedback')"><i>💬</i>অভিযোগ, পরামর্শ<br>ও মতামত</button>
 <button onclick="closeM('moreModal');go('receipt')"><i>🧾</i>রশিদ</button>
 <button onclick="closeM('moreModal');go('cashbook')"><i>📒</i>ক্যাশ বই</button>
 <button onclick="closeM('moreModal');go('committee')"><i>👥</i>অনুমোদিত কমিটি তালিকা</button>
@@ -765,7 +931,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const DBKEY='gawsia_committee_db_v1',SETKEY='gawsia_committee_settings_v1';
-const APP_VERSION='20261216j';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
+const APP_VERSION='20261220a';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
 const IN_APP_BROWSER=/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent||'');
 function openInChrome(){const u=location.origin+location.pathname+'?v='+APP_VERSION+'-'+Date.now()+(PUBLIC_FORM?'&form=member':'');
  if(/Android/i.test(navigator.userAgent)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
@@ -849,8 +1015,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 let DB=loadDB(),SET=loadSET(),cashFilter='all',editReceipt=null,editPerson=null,editCommitteeList=null,editNotice=null,CURNT=null,pendingPhoto='',scanStream=null,CURRC=null;
-function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advisors:[],members:[],banners:[],notices:[],activeBanner:null,khaats:['দান','সদস্য চাঁদা','যাকাত','ফিতরা','অনুষ্ঠান','অন্যান্য'],khaatsOut:['অনুষ্ঠান খরচ','অফিস খরচ','যাতায়াত খরচ','ছাপা ও স্টেশনারি','সাহায্য প্রদান','মেরামত খরচ','অন্যান্য খরচ'],seq:{receipt:0,member:0,notice:0}}}
-function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});['receipts','cash','committee','committeeLists','advisors','members','banners','notices','khaats','khaatsOut'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=defDB()[k]});if(!d.seq||typeof d.seq!=='object')d.seq={receipt:0,member:0,notice:0};if(!(Number(d.seq.notice)>0))d.seq.notice=Math.max(0,...(d.notices||[]).map(n=>Number(n&&n.no)||0));(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
+function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advisors:[],members:[],banners:[],notices:[],feedbacks:[],activeBanner:null,khaats:['দান','সদস্য চাঁদা','যাকাত','ফিতরা','অনুষ্ঠান','অন্যান্য'],khaatsOut:['অনুষ্ঠান খরচ','অফিস খরচ','যাতায়াত খরচ','ছাপা ও স্টেশনারি','সাহায্য প্রদান','মেরামত খরচ','অন্যান্য খরচ'],seq:{receipt:0,member:0,notice:0}}}
+function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});['receipts','cash','committee','committeeLists','advisors','members','banners','notices','feedbacks','khaats','khaatsOut'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=defDB()[k]});if(!d.seq||typeof d.seq!=='object')d.seq={receipt:0,member:0,notice:0};if(!(Number(d.seq.notice)>0))d.seq.notice=Math.max(0,...(d.notices||[]).map(n=>Number(n&&n.no)||0));(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
 function defSET(){return{fb:{apiKey:'AIzaSyC2yEBIdxQmXC6LnB-zP4qGh-RVMxz6LSY',authDomain:'gawsia-committee-06.firebaseapp.com',dbUrl:'https://gawsia-committee-06-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'gawsia-committee-06',bucket:'gawsia-committee-06.firebasestorage.app',sender:'213688407021',appId:'1:213688407021:web:f813a131eab07d793dcde4',measure:'G-B1J896WV3Q'},fbStatus:''}}
 function loadSET(){try{const s=Object.assign(defSET(),JSON.parse(localStorage.getItem(SETKEY))||{});s.fb=defSET().fb;/* purono cache-er vul Firebase config thakleo sothik tai cholbe */delete s.driveFolder;delete s.driveScript;return s}catch(e){return defSET()}}
 const DIRTYKEY='gawsia_sync_dirty_v1';
@@ -864,7 +1030,7 @@ function save(sync=true){safeLocalSave();if(sync&&isAdmin()){if(typeof queueOpsF
 function saveSET(){localStorage.setItem(SETKEY,JSON.stringify(SET))}
 const ADMIN_VIEWS=['settings','mohila'];/* rosid/cash book/bank/hate nogod public view-only; mohila sodosso + settings sudhu Admin */
 function go(v){if(ADMIN_VIEWS.includes(v)&&!isAdmin()){toast(v==='mohila'?'🔐 মহিলা সদস্য শুধু Admin-এর জন্য — Admin লগইন করুন':'🔐 সেটিংস শুধু Admin-এর জন্য');openAdminLogin(v);return}
-document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','advisor','notice','banner','bank','cash','settings','expat','mohila'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
+document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','advisor','notice','banner','bank','cash','settings','expat','mohila','feedback','about'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
 function closeM(id){document.getElementById(id).classList.remove('on');
  if(QR_HASH&&(id==='idModal'||id==='rcModal')){QR_HASH=false;history.replaceState(null,'',location.pathname)}}
 function openM(id){document.getElementById(id).classList.add('on')}
@@ -1270,8 +1436,8 @@ DOWNLOADING_ID=true;try{const _box=document.getElementById('idCardBox');await Pr
 let POSTING_BANNER=false;
 async function postBanner(){if(POSTING_BANNER||!requireAdmin())return;POSTING_BANNER=true;try{const f=bFile.files&&bFile.files[0];let img='';if(f){img=await fileToData(f,900)}
 if(!img){toast('ব্যানারের ছবি attach করুন');return}
-const b={id:uid(),img,title:bTitle.value.trim(),date:today()};DB.banners.push(b);DB.activeBanner=b.id;save();bFile.value=bTitle.value='';renderAll();toast('ব্যানার পোস্ট হয়েছে')}finally{POSTING_BANNER=false}}
-function renderBanners(){bannerList.innerHTML=DB.banners.length?[...DB.banners].reverse().map(b=>`<div class="item">${imgSrc(b.img)?`<img src="${esc(imgSrc(b.img))}" style="width:64px;height:48px;object-fit:cover;border-radius:8px">`:'<div style="width:64px;height:48px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center">🖼️</div>'}<div class="inf"><b>${esc(b.title||'ব্যানার')}</b><small>${fmtDate(b.date)} ${DB.activeBanner===b.id?'• <span class=chip>এখন শো হচ্ছে</span>':''}</small></div><button class="icobtn adminonly" onclick="setActiveBanner('${b.id}')">শো করুন</button><button class="icobtn" onclick="dlBanner('${b.id}')">⬇️</button><button class="icobtn adminonly" onclick="delBanner('${b.id}')">🗑️</button></div>`).join(''):`<div class="empty">কোনো ব্যানার নেই</div>`}
+const b={id:uid(),img,kind:'upload',title:bTitle.value.trim()||'আপলোড করা ব্যানার',date:today()};DB.banners.push(b);DB.activeBanner=b.id;save();bFile.value=bTitle.value='';renderAll();toast('ব্যানার পোস্ট ও সেভ হয়েছে — সব ডিভাইসে দেখা যাবে')}finally{POSTING_BANNER=false}}
+function renderBanners(){fitShok();bannerList.innerHTML=DB.banners.length?[...DB.banners].reverse().map(b=>`<div class="item">${imgSrc(b.img)?`<img src="${esc(imgSrc(b.img))}" style="width:76px;height:48px;object-fit:cover;border-radius:8px;flex:none">`:'<div style="width:76px;height:48px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center;flex:none">🖼️</div>'}<div class="inf"><b>${esc(b.title||'ব্যানার')}</b><small>${fmtDate(b.date)} ${DB.activeBanner===b.id?'• <span class=chip>এখন Home-এ শো হচ্ছে</span>':''}</small></div>${(b.kind==='shok'||b.name)?`<button class="icobtn adminonly" onclick="editShokBanner('${b.id}')">✏️ এডিট করে আবার পোস্ট</button>`:''}<button class="icobtn adminonly" onclick="setActiveBanner('${b.id}')">🏠 Home-এ সেট</button><button class="icobtn" onclick="shareBanner('${b.id}')">📤 শেয়ার</button><button class="icobtn" onclick="dlBanner('${b.id}')" aria-label="ডাউনলোড">⬇️</button><button class="icobtn adminonly" onclick="delBanner('${b.id}')" aria-label="মুছুন">🗑️</button></div>`).join(''):`<div class="empty">কোনো ব্যানার সেভ নেই</div>`}
 
 /* ===== NOTICE: public board, Admin publish/edit/delete, official pad ===== */
 let SAVING_NOTICE=false;
@@ -1390,9 +1556,103 @@ try{await navigator.share({files:[file],title:n.title||'নোটিশ'});close
 catch(e){if(e&&e.name==='AbortError')return}}
 showNoticeJpgFallback(n,blob)}
 catch(e){if(e&&e.name==='AbortError')return;toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+/* ===== SHOK BANNER: screenshot design; changeable podobi/naam/ke mara gechen/chobi; share/download/home-set+save ===== */
+function fitShok(){const b=document.getElementById('shokBanner');if(!b||!b.clientWidth)return;b.style.fontSize=(b.clientWidth/50)+'px'}
+window.addEventListener('resize',fitShok);
+function shokVal(id){const i=document.getElementById(id);return i?i.value.trim():''}
+function bnGen(name){if(!name)return name;
+return /[ািীুূৃেৈোৌংঃঁ]$/.test(name)?name+'র':name+'ের'}
+function shokText(){const podobi=shokVal('shokPodobi'),name=shokVal('shokName'),rel=shokVal('shokRelation');
+const podobiLine=podobi?(/^সম্মানিত/.test(podobi)?podobi:'সম্মানিত '+podobi):'সম্মানিত প্রবাসী সদস্য';
+const nameLine=(name||rel)?((name?bnGen(name):'নেজাম উদ্দিনের')+' '+(rel||'পিতার')+' মৃত্যুতে'):'নেজাম উদ্দিনের পিতার মৃত্যুতে';
+return{podobi,name,rel,podobiLine,nameLine,title:'শোক ব্যানার — '+podobiLine+' '+nameLine}}
+function fitLine(el,base){if(!el)return;const len=[...el.textContent].length;
+el.style.fontSize=(len<=24?base:len<=32?base*.86:len<=42?base*.72:base*.6)+'em'}
+function updateShok(){const t=shokText();const po=document.getElementById('shokPodobiOut'),no=document.getElementById('shokNameOut');
+if(po){po.textContent=t.podobiLine;fitLine(po,1.92)}if(no){no.textContent=t.nameLine;fitLine(no,2.08)}fitShok()}
+function setShokPhoto(data){const img=document.getElementById('shokPhotoImg'),th=document.getElementById('shokAttachThumb'),ic=document.getElementById('shokAttachIc'),ti=document.getElementById('shokAttachTitle'),su=document.getElementById('shokAttachSub'),cl=document.getElementById('shokPhotoClear');
+if(data){if(img){img.src=data;img.style.display='block'}if(th){th.src=data;th.style.display='block'}if(ic)ic.style.display='none';
+if(ti)ti.textContent='✅ ছবি attach হয়েছে';if(su)su.textContent='বদলাতে আবার এখানে চাপ দিয়ে অন্য ছবি বেছে নিন';if(cl)cl.style.display=''}
+else{if(img){img.removeAttribute('src');img.style.display='none'}if(th){th.removeAttribute('src');th.style.display='none'}if(ic)ic.style.display='';
+if(ti)ti.textContent='ছবি attach করুন';if(su)su.textContent='এখানে চাপ দিয়ে ছবি বেছে নিন — গোল ফ্রেমে বসবে। ছবি না দিলে লোগো থাকবে।';if(cl)cl.style.display='none'}}
+function shokPhotoData(){const img=document.getElementById('shokPhotoImg');return (img&&img.style.display!=='none'&&img.src&&img.src.indexOf('data:')===0)?img.src:''}
+async function onShokPhoto(input){const f=input.files&&input.files[0];if(!f)return;
+const data=await fileToData(f,500);
+if(data){setShokPhoto(data);toast('ছবি ব্যানারে বসেছে')}else toast('ছবিটা পড়া যায়নি — অন্য ছবি দিন')}
+function clearShokPhoto(){const i=document.getElementById('shokPhoto');if(i)i.value='';setShokPhoto('');toast('ছবি বাদ — লোগো থাকবে')}
+function openShokForm(){if(!requireAdmin())return;go('banner');const c=document.getElementById('shokFormCard');if(c)c.classList.add('open');
+updateShok();setTimeout(()=>{if(c)c.scrollIntoView({behavior:'smooth',block:'start'});fitShok();
+const n=document.getElementById('shokName');if(n)n.focus()},80)}
+function closeShokForm(){const c=document.getElementById('shokFormCard');if(c)c.classList.remove('open');
+const note=document.getElementById('shokEditNote');if(note)note.style.display='none';
+const ti=document.getElementById('shokFormTitle');if(ti)ti.textContent='🖤 শোক ব্যানার পোস্ট করুন'}
+function editShokBanner(id){if(!requireAdmin())return;const b=(DB.banners||[]).find(x=>x.id===id);if(!b)return;
+const set=(i,v)=>{const e=document.getElementById(i);if(e)e.value=v||''};
+set('shokName',b.name);set('shokPodobi',b.podobi||'প্রবাসী সদস্য');set('shokRelation',b.relation||'পিতার');
+const f=document.getElementById('shokPhoto');if(f)f.value='';setShokPhoto(b.photo||'');
+const note=document.getElementById('shokEditNote');if(note)note.style.display='block';
+const ti=document.getElementById('shokFormTitle');if(ti)ti.textContent='✏️ শোক ব্যানার এডিট করে আবার পোস্ট করুন';
+openShokForm();toast(b.photo?'আগের নাম, পদবি, কে মারা গেছেন ও ছবি বক্সে বসেছে — বদলে পোস্ট করুন':'আগের নাম, পদবি ও কে মারা গেছেন বক্সে বসেছে — ছবি চাইলে attach করে পোস্ট করুন')}
+function requireShok(){if(!requireAdmin())return null;const t=shokText();
+const miss=!t.name?['shokName','১ নম্বর বক্সে আগে নাম লিখুন']:!t.podobi?['shokPodobi','২ নম্বর বক্সে পদবি লিখুন']:!t.rel?['shokRelation','৩ নম্বর বক্সে কে মারা গেছেন লিখুন']:null;
+if(miss){toast(miss[1]);const i=document.getElementById(miss[0]);if(i)i.focus();return null}updateShok();return t}
+async function makeShokCanvas(targetW){if(typeof html2canvas==='undefined')throw new Error('lib');
+const box=document.getElementById('shokBanner');fitShok();
+const img=document.getElementById('shokPhotoImg');
+if(img&&img.style.display!=='none'&&img.src&&!img.complete)await new Promise(res=>{img.onload=img.onerror=res;setTimeout(res,3000)});
+const scale=Math.max(1,(targetW||1400)/Math.max(1,box.clientWidth));
+return await html2canvas(box,{scale,useCORS:true,backgroundColor:'#ffffff'})}
+async function makeShokJpgBlob(){const c=await makeShokCanvas(1400);
+const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));
+if(!blob)throw new Error('jpg failed');return blob}
+function showShokJpgFallback(name,blob){const url=URL.createObjectURL(blob);
+shokImgSheet.innerHTML=`<button class="x" onclick="closeM('shokImgModal')">✕</button>
+<h3>📤 শোক ব্যানারের JPG ছবি</h3>
+<img src="${url}" alt="শোক ব্যানার: ${esc(name)}" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)">
+<button class="btn" onclick="shareShok()">📤 আবার শেয়ার চেষ্টা করুন</button>
+<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="${url}" download="shok-banner.jpg">⬇️ ছবি সেভ করুন (JPG)</a>`;
+openM('shokImgModal')}
+async function shareShok(){const t=requireShok();if(!t)return;
+if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+try{toast('JPG ছবি তৈরি হচ্ছে…');const blob=await makeShokJpgBlob();
+const file=new File([blob],'shok-banner.jpg',{type:'image/jpeg'});
+if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+try{await navigator.share({files:[file],title:t.title});closeM('shokImgModal');return}
+catch(e){if(e&&e.name==='AbortError')return}}
+showShokJpgFallback(t.name,blob)}
+catch(e){if(e&&e.name==='AbortError')return;toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+async function downloadShok(){const t=requireShok();if(!t)return;
+if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+try{const blob=await makeShokJpgBlob();const url=URL.createObjectURL(blob);
+const a=document.createElement('a');a.href=url;a.download='shok-banner.jpg';a.click();
+setTimeout(()=>URL.revokeObjectURL(url),4000);toast('শোক ব্যানার ডাউনলোড হয়েছে')}
+catch(e){toast('ডাউনলোড হয়নি — আবার চেষ্টা করুন')}}
+let SETTING_SHOK=false;
+async function setShokHome(){if(SETTING_SHOK)return;const t=requireShok();if(!t)return;
+if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+SETTING_SHOK=true;const btn=document.getElementById('shokHomeBtn');
+try{if(btn){btn.disabled=true;btn.textContent='⏳ ব্যানার তৈরি হচ্ছে…'}
+const c=await makeShokCanvas(1200);let img=c.toDataURL('image/jpeg',.85);
+if(img.length>460000)img=c.toDataURL('image/jpeg',.68);
+if(img.length>460000){const c2=document.createElement('canvas');c2.width=1000;c2.height=563;
+c2.getContext('2d').drawImage(c,0,0,1000,563);img=c2.toDataURL('image/jpeg',.72)}
+const b={id:uid(),img,kind:'shok',podobi:t.podobi,name:t.name,relation:t.rel,photo:shokPhotoData(),title:t.title,date:today()};
+DB.banners.push(b);DB.activeBanner=b.id;save();renderAll();
+closeShokForm();toast('শোক ব্যানার পোস্ট ও সেভ হয়েছে — Home-এ সব ডিভাইসে দেখা যাবে');go('home')}
+catch(e){toast('ব্যানার পোস্ট হয়নি — আবার চেষ্টা করুন')}
+finally{SETTING_SHOK=false;if(btn){btn.disabled=false;btn.textContent='🖤 পোস্ট করুন'}}}
 function setActiveBanner(id){if(!requireAdmin())return;DB.activeBanner=id;save();renderAll()}
-function dlBanner(id){const b=DB.banners.find(x=>x.id===id);if(!b||!imgSrc(b.img))return;const a=document.createElement('a');a.href=imgSrc(b.img);a.download='banner.png';a.target='_blank';a.click()}
-function delBanner(id){if(!requireAdmin())return;DB.banners=DB.banners.filter(x=>x.id!==id);if(DB.activeBanner===id)DB.activeBanner=DB.banners.length?DB.banners[DB.banners.length-1].id:null;save();renderAll()}
+async function shareBanner(id){const b=DB.banners.find(x=>x.id===id);if(!b||!imgSrc(b.img))return;
+try{const blob=await (await fetch(imgSrc(b.img))).blob();
+const ext=(blob.type||'').includes('png')?'png':'jpg';
+const file=new File([blob],'banner.'+ext,{type:blob.type||'image/jpeg'});
+if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+try{await navigator.share({files:[file],title:b.title||'ব্যানার'});return}
+catch(e){if(e&&e.name==='AbortError')return}}
+dlBanner(id)}
+catch(e){dlBanner(id)}}
+function dlBanner(id){const b=DB.banners.find(x=>x.id===id);if(!b||!imgSrc(b.img))return;const src=imgSrc(b.img);const a=document.createElement('a');a.href=src;a.download=src.startsWith('data:image/png')?'banner.png':'banner.jpg';a.target='_blank';a.click()}
+function delBanner(id){if(!requireAdmin())return;if(!confirm('এই সেভ করা ব্যানারটি মুছে ফেলবেন?'))return;DB.banners=DB.banners.filter(x=>x.id!==id);if(DB.activeBanner===id)DB.activeBanner=DB.banners.length?DB.banners[DB.banners.length-1].id:null;save();renderAll()}
 </script>
 <script>
 /* QR SCAN */
@@ -1410,6 +1670,96 @@ if(rno){const r=DB.receipts.find(x=>Number(x.no)===rno);if(r){stopScan();showRec
 const gm2=raw.match(/GCK-(\d+)/i);const code=gm2?('GCK-'+String(Number(gm2[1])).padStart(4,'0')):raw.trim();const m=DB.members.find(x=>x.code===code||x.name===code||normMobile(x.mobile)===normMobile(code));
 if(m){stopScan();showID(m.id)}else toast('মিল পাওয়া যায়নি: '+code)}
 function manualScan(){findByCode(scanManual.value)}
+
+/* ===== OBIJUG / PORAMORSO / MOTAMOT =====
+   Public form (login chara) -> create-only admin inbox
+   gawsia_public/feedbacks -> Admin merge kore private
+   gawsia/feedbacks-e rakhe. Public data (gawsia_public_data)-te
+   kokhono jay na, public list-o nai — sudhu Admin dekhbe. */
+const FB_TYPES={obijug:'অভিযোগ',poramorso:'পরামর্শ',motamot:'মতামত'};
+const FBQKEY='gawsia_feedback_queue_v1';
+let fbFilter='all',SUBMITTING_FEEDBACK=false,FB_FLUSHING=false;
+function fbQueue(){try{const q=JSON.parse(localStorage.getItem(FBQKEY)||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}}
+function saveFbQueue(q){try{localStorage.setItem(FBQKEY,JSON.stringify(q));return true}catch(e){return false}}
+function fbPayload(x){return{id:x.id,type:FB_TYPES[x.type]?x.type:'motamot',name:String(x.name||'').slice(0,100),mobile:normMobile(x.mobile),subject:String(x.subject||'').slice(0,150),body:String(x.body||'').slice(0,2000),submittedAt:Number(x.submittedAt)||Date.now()}}
+async function submitFeedback(){if(SUBMITTING_FEEDBACK)return;
+ const type=fbType.value,name=fbName.value.trim(),mobile=normMobile(fbMobile.value),subject=fbSubject.value.trim(),body=fbBody.value.trim();
+ if(!FB_TYPES[type]){toast('ধরন বেছে নিন');return}
+ if(!name){toast('নাম লিখুন');fbName.focus();return}
+ if(!mobile||mobile.length<11){toast('সঠিক মোবাইল নম্বর লিখুন');fbMobile.focus();return}
+ if(!subject){toast('বিষয় লিখুন');fbSubject.focus();return}
+ if(!body){toast('বিস্তারিত লিখুন');fbBody.focus();return}
+ SUBMITTING_FEEDBACK=true;const btn=document.getElementById('fbSubmitBtn');if(btn)btn.disabled=true;
+ try{const rec=fbPayload({id:uid(),type,name,mobile,subject,body,submittedAt:Date.now()});
+  let queued=false;
+  if(isAdmin()){/* admin nijer lekha sorasori private list-e, sync hobe */
+   if(!Array.isArray(DB.feedbacks))DB.feedbacks=[];
+   DB.feedbacks.push(Object.assign({},rec,{read:false}));save();renderFeedbacks()}
+  else{const q=fbQueue();q.push(rec);saveFbQueue(q);queued=true;
+   await flushFeedbackQueue();
+   queued=fbQueue().some(x=>x.id===rec.id)}
+  fbName.value=fbMobile.value=fbSubject.value=fbBody.value='';fbType.value='obijug';
+  document.getElementById('fbFormCard').style.display='none';
+  const th=document.getElementById('fbThanks');th.style.display='';
+  document.getElementById('fbThanksText').textContent='আপনার '+FB_TYPES[type]+' জমা হয়েছে। গাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখার পক্ষ থেকে আন্তরিক ধন্যবাদ।'+(queued?' ইন্টারনেট সংযোগ পেলেই এটি স্বয়ংক্রিয়ভাবে পাঠানো হবে।':'');
+  toast('🤲 ধন্যবাদ! আপনার '+FB_TYPES[type]+' জমা হয়েছে');
+  document.querySelector('main').scrollTop=0;
+ }finally{SUBMITTING_FEEDBACK=false;if(btn)btn.disabled=false}}
+async function flushFeedbackQueue(){if(FB_FLUSHING)return;const q0=fbQueue();if(!q0.length)return;
+ if(typeof firebase==='undefined'||!FBDB)return;
+ FB_FLUSHING=true;
+ try{for(const raw of q0){const rec=fbPayload(raw||{});
+   if(!validId(rec.id)||!rec.name||!rec.mobile||!rec.subject||!rec.body){saveFbQueue(fbQueue().filter(x=>x.id!==rec.id));continue}
+   try{await FBDB.ref('gawsia_public/feedbacks/'+rec.id).set(rec);
+    saveFbQueue(fbQueue().filter(x=>x.id!==rec.id))}
+   catch(e){/* rules/internet na thakle queue-tei thakbe, pore auto jabe */break}}}
+ finally{FB_FLUSHING=false;if(typeof updateSyncDot==='function')updateSyncDot()}}
+function setFbFilter(f){fbFilter=f;document.querySelectorAll('[data-fbfilter]').forEach(b=>b.classList.toggle('on',b.dataset.fbfilter===f));renderFeedbacks()}
+function fmtFbTime(ts){const d=new Date(Number(ts)||0);if(isNaN(d)||!ts)return'';
+ return d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})+' • '+d.toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})}
+function renderFeedbacks(){const el=document.getElementById('feedbackList');if(!el)return;
+ if(!isAdmin()){el.innerHTML='';const c=document.getElementById('fbCount');if(c)c.textContent='';return}/* public list nai */
+ const all=[...(DB.feedbacks||[])].sort((a,b)=>(Number(b.submittedAt)||0)-(Number(a.submittedAt)||0));
+ const unread=all.filter(x=>!x.read).length;
+ const c=document.getElementById('fbCount');if(c)c.textContent=bn(all.length)+'টি'+(unread?' • নতুন '+bn(unread)+'টি':'');
+ const list=fbFilter==='all'?all:all.filter(x=>x.type===fbFilter);
+ el.innerHTML=list.length?list.map(x=>`<div class="item fb-item${x.read?'':' unread'}"><div class="inf">
+ <b>${esc(x.subject||'—')}</b> <span class="chip fb-chip-${esc(x.type||'motamot')}">${esc(FB_TYPES[x.type]||'মতামত')}</span>${x.read?'':' <span class="chip" style="background:#fff3cd;color:#7a5200">নতুন</span>'}
+ <small>👤 ${esc(x.name||'—')}${x.mobile?' • 📱 '+esc(bn(x.mobile)):''}</small>
+ <small>📅 ${esc(fmtFbTime(x.submittedAt))}</small>
+ <div class="fb-body">${esc(x.body||'')}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+ ${x.read?`<button class="icobtn" onclick="markFeedbackRead('${x.id}',false)">↩️ অপঠিত করুন</button>`:`<button class="icobtn" onclick="markFeedbackRead('${x.id}',true)">✅ পড়া হয়েছে</button>`}
+ <button class="icobtn delb" onclick="delFeedback('${x.id}')">🗑️ ডিলিট</button>
+ </div></div></div>`).join(''):`<div class="empty">${all.length?'এই ধরনের কোনো লেখা জমা পড়েনি':'এখনো কোনো অভিযোগ, পরামর্শ বা মতামত জমা পড়েনি'}</div>`}
+function markFeedbackRead(id,read){if(!requireAdmin())return;const x=(DB.feedbacks||[]).find(y=>y.id===id);if(!x)return;
+ x.read=!!read;save();renderFeedbacks();toast(read?'✅ পড়া হয়েছে বলে মার্ক করা হয়েছে':'অপঠিত করা হয়েছে')}
+function delFeedback(id){if(!requireAdmin())return;const x=(DB.feedbacks||[]).find(y=>y.id===id);if(!x)return;
+ if(!confirm('এই '+(FB_TYPES[x.type]||'লেখা')+'টি ('+(x.subject||'')+') মুছে যাবে। নিশ্চিত?'))return;
+ DB.feedbacks=(DB.feedbacks||[]).filter(y=>y.id!==id);
+ try{if(typeof FBDB!=='undefined'&&FBDB&&typeof isFbAdmin==='function'&&isFbAdmin())FBDB.ref('gawsia_public/feedbacks/'+id).remove().catch(()=>{})}catch(e){}
+ save();renderFeedbacks();toast('ডিলিট হয়েছে')}
+/* Admin inbox: public joma private list-e merge, tarpor inbox clean */
+let FB_INBOX_SNAP={},FB_INBOX_LISTENING=false,FB_INBOX_CHAIN=Promise.resolve();
+function listenFeedbackInbox(){if(FB_INBOX_LISTENING||!FBDB||!isAdmin()||!isFbAdmin())return;FB_INBOX_LISTENING=true;
+ const ref=FBDB.ref('gawsia_public/feedbacks');FBREFS.push(ref);
+ ref.on('value',snap=>{FB_INBOX_SNAP=snap.val()||{};
+   FB_INBOX_CHAIN=FB_INBOX_CHAIN.then(processFeedbackInbox).catch(e=>console.warn('feedback inbox',e&&e.message))},
+  err=>{FB_INBOX_LISTENING=false;console.warn('feedback inbox',err.message);setTimeout(()=>{if(isAdmin()&&isFbAdmin())listenFeedbackInbox()},15000)})}
+async function waitFeedbackOpsPushed(){for(let i=0;i<40;i++){if(!OPS.some(o=>o.coll==='feedbacks'))return true;
+  if(!FLUSHING)flushOps();await new Promise(r=>setTimeout(r,500))}return !OPS.some(o=>o.coll==='feedbacks')}
+async function processFeedbackInbox(){if(!isAdmin()||!isFbAdmin()||!PRIVATE_LOADED)return;
+ const v=FB_INBOX_SNAP||{};let added=0;const merged=[];
+ for(const k of Object.keys(v)){const pl=v[k];
+  if(!pl||!validId(k)||!pl.name||!pl.mobile||!pl.subject||!pl.body)continue;
+  if((PRIV_SNAP&&isTomb(PRIV_SNAP,'feedbacks',k))){merged.push(k);continue}/* admin delete koreche — fire asbe na, inbox clean hobe */
+  if((DB.feedbacks||[]).some(x=>x.id===k)){merged.push(k);continue}
+  const rec=Object.assign(fbPayload(Object.assign({},pl,{id:k})),{read:false});
+  if(!Array.isArray(DB.feedbacks))DB.feedbacks=[];
+  DB.feedbacks.push(rec);added++;merged.push(k)}
+ if(added){save();renderFeedbacks();toast('💬 নতুন '+bn(added)+'টি অভিযোগ/পরামর্শ/মতামত জমা পড়েছে')}
+ if(merged.length&&await waitFeedbackOpsPushed())merged.forEach(k=>FBDB.ref('gawsia_public/feedbacks/'+k).remove().catch(()=>{}))}
+
 /* SETTINGS */
 function fillSettings(){renderSettingsDeletes()}
 function renderSettingsDeletes(){
@@ -1421,7 +1771,7 @@ set('delAdvisorList',DB.advisors.length?DB.advisors.map(p=>`<div class="item"><d
 set('delReceiptList',DB.receipts.length?[...DB.receipts].reverse().map(r=>`<div class="item"><div class="inf"><b>${bn(rcCode(r))} — ${esc(r.name)}</b><small>${fmtDate(r.date)} • খাত: ${esc(r.khaat||'—')} • ${r.type==='out'?'প্রদান/খরচ (Dr)':'গ্রহণ/জমা (Cr)'} • ${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</small></div><span class="amt ${r.type==='out'?'minus':'plus'}">${r.type==='out'?'−':'+'} ${money(r.amt)}</span>${editBtn(`editReceiptFn('${r.id}')`)}${delBtn(`delReceipt('${r.id}')`)}</div>`).join(''):`<div class="empty">কোনো রশিদ/ভাউচার নেই</div>`);
 const rcById={};(DB.receipts||[]).forEach(r=>rcById[r.id]=r);
 set('delCashList',DB.cash.length?[...DB.cash].reverse().map(e=>{const r=rcById[e.rcId];const nm=(r&&r.name)||String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';return `<div class="item"><div class="inf"><b>${esc(nm)}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.type==='out'?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'}${r?' • '+bn(rcCode(r)):''}</small></div><span class="amt ${e.type==='out'?'minus':'plus'}">${e.type==='out'?'−':'+'} ${money(e.amt)}</span>${editBtn(`editCashEntry('${e.id}')`)}${delBtn(`delCashPosting('${e.id}')`)}</div>`}).join(''):`<div class="empty">ক্যাশ বইয়ে কোনো পোস্টিং নেই</div>`)}
-function copyRules(){const rules={"rules": {"gawsia": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')"}, "gawsia_public_data": {".read": true, ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "pendingMembers": {"$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "submittedAt": {".validate": "newData.isNumber()"}, "pending": {".validate": "newData.isBoolean()"}, "$other": {".validate": false}}}}, "gawsia_public": {"members": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "no": {".validate": "newData.isNumber()"}, "code": {".validate": "newData.isString() && newData.val().length <= 20"}, "father": {".validate": "newData.isString() && newData.val().length <= 100"}, "email": {".validate": "newData.isString() && newData.val().length <= 100"}, "addr": {".validate": "newData.isString() && newData.val().length <= 300"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "submittedAt": {".validate": "newData.isNumber()"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "$other": {".validate": false}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
+function copyRules(){const rules={"rules": {"gawsia": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')"}, "gawsia_public_data": {".read": true, ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "pendingMembers": {"$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "submittedAt": {".validate": "newData.isNumber()"}, "pending": {".validate": "newData.isBoolean()"}, "$other": {".validate": false}}}}, "gawsia_public": {"members": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "no": {".validate": "newData.isNumber()"}, "code": {".validate": "newData.isString() && newData.val().length <= 20"}, "father": {".validate": "newData.isString() && newData.val().length <= 100"}, "email": {".validate": "newData.isString() && newData.val().length <= 100"}, "addr": {".validate": "newData.isString() && newData.val().length <= 300"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "submittedAt": {".validate": "newData.isNumber()"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "$other": {".validate": false}}}, "feedbacks": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['type', 'name', 'mobile', 'subject', 'body'])", ".validate": "newData.hasChildren(['type', 'name', 'mobile', 'subject', 'body']) && (newData.child('type').val() === 'obijug' || newData.child('type').val() === 'poramorso' || newData.child('type').val() === 'motamot') && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20 && newData.child('subject').isString() && newData.child('subject').val().length <= 150 && newData.child('body').isString() && newData.child('body').val().length <= 2000", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "type": {".validate": "newData.isString() && newData.val().length <= 20"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "subject": {".validate": "newData.isString() && newData.val().length <= 150"}, "body": {".validate": "newData.isString() && newData.val().length <= 2000"}, "submittedAt": {".validate": "newData.isNumber()"}, "$other": {".validate": false}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
 /* FIREBASE BACKEND — Realtime Database (no secret in the file).
    SERVER-I MAIN SOURCE, localStorage sudhu cache + pending ops queue.
    - Puro node kokhono overwrite hoy na: prottek record alada path-e
@@ -1442,7 +1792,7 @@ let FBAPP=null,FBAUTH=null,FBDB=null,FBUSER=null,FBREADY=false,FBAPPLYING=false,
 const DEVICEID=(()=>{try{let d=localStorage.getItem('gawsia_device_id');if(!d){d=uid()+Date.now().toString(36);localStorage.setItem('gawsia_device_id',d)}return d}catch(e){return uid()}})();
 function fbConfig(){return{apiKey:SET.fb.apiKey,authDomain:SET.fb.authDomain,databaseURL:SET.fb.dbUrl,projectId:SET.fb.projectId,storageBucket:SET.fb.bucket,messagingSenderId:SET.fb.sender,appId:SET.fb.appId,measurementId:SET.fb.measure}}
 function isFbAdmin(){return !!FBUSER&&(FBUSER.email===ADMIN_FB_EMAIL||FBUSER.email===ADMIN_SYNC_EMAIL)}
-const COLLS=['receipts','cash','committee','committeeLists','advisors','members','banners','notices'];
+const COLLS=['receipts','cash','committee','committeeLists','advisors','members','banners','notices','feedbacks'];/* feedbacks sudhu private (admin) node-e, PUBCOLLS-e nai — public data-te jabe na */
 const PUBCOLLS=['members','advisors','committeeLists','banners','receipts','cash','notices'];
 const cloneO=o=>JSON.parse(JSON.stringify(o==null?null:o));
 function sanitizeSync(o){const clean=x=>{if(Array.isArray(x))return x.map(clean);if(x&&typeof x==='object'){const r={};Object.keys(x).forEach(k=>{if(/[.#$\[\]\/]/.test(k)||x[k]===undefined)return;r[k]=clean(x[k])});return r}return x};
@@ -1489,7 +1839,7 @@ function unmergedForms(){let n=0;const seen={};
  if(PUB_SNAP&&PUB_SNAP.pendingMembers)Object.values(PUB_SNAP.pendingMembers).forEach(p=>chk(p.id,p));
  return n}
 function updateSyncDot(){const d=document.getElementById('syncDot');if(!d)return;
- let state='off';const qLen=(typeof pubQueue==='function')?pubQueue().length:0;
+ let state='off';const qLen=((typeof pubQueue==='function')?pubQueue().length:0)+((typeof fbQueue==='function')?fbQueue().length:0);
  if(isAdmin()){if(FB_LOGIN_FAILED&&!FBUSER)state='off';
   else if(OPS.length||FLUSHING||PENDING_FB||qLen||unmergedForms()>0)state=(FB_CONNECTED||PENDING_FB)?'busy':'off';
   else if(PRIVATE_LOADED&&PRIV_VERIFIED&&isFbAdmin()&&SERVER_HAS_DATA&&FB_CONNECTED&&PUB_VERIFIED&&INBOX_GOT)state='ok';
@@ -1692,11 +2042,11 @@ async function handlePrivateSnapshot(v){if(!isAdmin())return;FBAPPLYING=true;PRI
  renderAll();
  await ensureCounter('member',DB.seq.member);await ensureCounter('receipt',DB.seq.receipt);await ensureCounter('notice',DB.seq.notice);
  await dedupeNumbers(serverIds);
- repairPublic();processPendingForAdmin();queueInboxProcessing();
+ repairPublic();processPendingForAdmin();queueInboxProcessing();FB_INBOX_CHAIN=FB_INBOX_CHAIN.then(processFeedbackInbox).catch(()=>{});
  if(OPS.length)schedulePush();updateSyncDot()}
 /* ===== Public form inbox + pending: admin merge, number counter theke ===== */
 let INBOX_CHAIN=Promise.resolve();
-function listenPublicInbox(){if(PUBLISTENING_INBOX||!FBDB||!isAdmin()||!isFbAdmin())return;PUBLISTENING_INBOX=true;
+function listenPublicInbox(){listenFeedbackInbox();if(PUBLISTENING_INBOX||!FBDB||!isAdmin()||!isFbAdmin())return;PUBLISTENING_INBOX=true;
  const pubRef=FBDB.ref('gawsia_public/members');FBREFS.push(pubRef);
  pubRef.on('value',snap=>{INBOX_SNAP=snap.val()||{};INBOX_GOT=true;INBOX_ERR=false;
    INBOX_CHAIN=INBOX_CHAIN.then(processInbox).catch(e=>console.warn('inbox',e&&e.message))},
@@ -1740,7 +2090,7 @@ function processPendingForAdmin(){if(!isAdmin()||!isFbAdmin()||!PRIVATE_LOADED||
    FBDB.ref('gawsia_public_data/pendingMembers/'+p.id).remove().catch(()=>{})}).catch(()=>{})})}
 function exportData(){if(!requireAdmin())return;const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(DB));a.download='gausia-committee-backup.json';a.click()}
 function importData(inp){if(!requireAdmin())return;const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=Object.assign(defDB(),JSON.parse(r.result));save();renderAll();toast('Import হয়েছে')}catch(e){toast('ফাইলটি পড়া যায়নি')}};r.readAsText(f)}
-function renderAll(){updateReceiptTypeUI();renderKhaats();renderHome();renderReceipts();renderCash();renderPeople();renderCommitteeLists();renderMembers();renderBanners();renderNotices();fillSettings();
+function renderAll(){updateReceiptTypeUI();renderKhaats();renderHome();renderReceipts();renderCash();renderPeople();renderCommitteeLists();renderMembers();renderBanners();renderNotices();renderFeedbacks();fillSettings();
 if(window.PENDING_QR_CODE){const m=DB.members.find(x=>x.code===window.PENDING_QR_CODE);if(m){window.PENDING_QR_CODE=null;showIDData(m)}}}
 document.querySelectorAll('input[type=date]').forEach(i=>{if(!i.value)i.value=today()});
 migrateLegacyCash();
@@ -1753,13 +2103,13 @@ setTimeout(()=>{RECOVERY_READY=true;recoverLocalSubmissions()},15000);
 if(IN_APP_BROWSER){const cb=document.getElementById('chromeBar');if(cb)cb.style.display='flex'}
 setTimeout(pollPublicData,1200);
 setInterval(()=>{pollPublicData()},15000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){pollPublicData();flushPublicQueue();recoverLocalSubmissions();if(isAdmin()){queueInboxProcessing();processPendingForAdmin();if(OPS.length)schedulePush()}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pollPublicData();flushPublicQueue();flushFeedbackQueue();recoverLocalSubmissions();if(isAdmin()){queueInboxProcessing();processPendingForAdmin();if(OPS.length)schedulePush()}}});
 if(PUBLIC_FORM){document.body.classList.add('public');go('memberform')}
-setTimeout(flushPublicQueue,2500);
-function onOnline(){flushPublicQueue();pollPublicData();if(typeof firebase==='undefined')loadFirebaseSdk();else{initFirebase();tryFbEmailLogin();if(OPS.length)schedulePush()}}
+setTimeout(flushPublicQueue,2500);setTimeout(flushFeedbackQueue,3000);
+function onOnline(){flushPublicQueue();flushFeedbackQueue();pollPublicData();if(typeof firebase==='undefined')loadFirebaseSdk();else{initFirebase();tryFbEmailLogin();if(OPS.length)schedulePush()}}
 window.addEventListener('online',onOnline);
 window.addEventListener('offline',()=>{FB_CONNECTED=false;LAST_PUB_OK=0;updateSyncDot()});
-setInterval(()=>{flushPublicQueue();recoverLocalSubmissions();if(isAdmin()&&isFbAdmin()){queueInboxProcessing();processPendingForAdmin();if(FBDB)FBDB.ref('gawsia/meta/updatedAt').once('value').then(()=>{PRIV_VERIFIED=true;LAST_PRIV_OK=Date.now();updateSyncDot()}).catch(()=>{PRIV_VERIFIED=false;updateSyncDot()})}if(PENDING_FB)tryFbEmailLogin();if(isAdmin()&&OPS.length&&!FLUSHING)schedulePush();if(typeof firebase==='undefined')loadFirebaseSdk();if(!PUBLISTENING)startPublicListening();if(isAdmin()&&isFbAdmin()){if(!FBLISTENING)startListening();if(!PUBLISTENING_INBOX)listenPublicInbox()}},20000);
+setInterval(()=>{flushPublicQueue();flushFeedbackQueue();recoverLocalSubmissions();if(isAdmin()&&isFbAdmin()){queueInboxProcessing();processPendingForAdmin();listenFeedbackInbox();FB_INBOX_CHAIN=FB_INBOX_CHAIN.then(processFeedbackInbox).catch(()=>{});if(FBDB)FBDB.ref('gawsia/meta/updatedAt').once('value').then(()=>{PRIV_VERIFIED=true;LAST_PRIV_OK=Date.now();updateSyncDot()}).catch(()=>{PRIV_VERIFIED=false;updateSyncDot()})}if(PENDING_FB)tryFbEmailLogin();if(isAdmin()&&OPS.length&&!FLUSHING)schedulePush();if(typeof firebase==='undefined')loadFirebaseSdk();if(!PUBLISTENING)startPublicListening();if(isAdmin()&&isFbAdmin()){if(!FBLISTENING)startListening();if(!PUBLISTENING_INBOX)listenPublicInbox()}},20000);
 updateSyncDot();
 </script>
 </body>

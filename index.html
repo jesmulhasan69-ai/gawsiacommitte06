@@ -55,6 +55,39 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
 #chromeBar button{font-family:inherit;font-size:13.5px;font-weight:700;border-radius:18px;padding:6px 14px;cursor:pointer}
 #chromeBar .cb-open{background:var(--g);color:#fff;border:none}
 #chromeBar .cb-x{background:none;border:none;color:var(--mut);padding:6px 4px}
+
+/* ===== ROKTODATA + NAMAZ + HADIS + ZAKAT ===== */
+.prayer-card{background:linear-gradient(150deg,#033d22,#045c31 55%,#078647);border-radius:18px;padding:15px 14px;margin-bottom:12px;color:#fff;box-shadow:0 8px 20px rgba(4,92,49,.25)}
+.prayer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.prayer-head h3{margin:0;font-size:17px;color:#fff}
+.prayer-head small{display:block;color:#ffe9a8;font-weight:700;font-size:12.5px;margin-top:2px;line-height:1.55}
+.prayer-next{flex:none;text-align:center;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,213,79,.85);border-radius:14px;padding:7px 11px}
+.prayer-next span{display:block;font-size:11.5px;font-weight:700;color:#ffe9a8}
+.prayer-next b{font-size:16px;color:#fff;white-space:nowrap}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.prayer-grid div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 2px;text-align:center}
+.prayer-grid div.now{background:#ffd54f;border-color:#ffd54f;color:#221a00}
+.prayer-grid span{display:block;font-size:12.5px;font-weight:700;opacity:.92}
+.prayer-grid b{font-size:15.5px;white-space:nowrap}
+.prayer-note{font-size:11.5px;color:#d8f3e3;margin-top:9px;line-height:1.55}
+.hadith-card{background:#fffdf4;border:1.5px solid #f0d48a;border-radius:18px;padding:15px 14px;margin-bottom:12px}
+.hadith-card h3{margin:0;color:var(--gd);font-size:16.5px}
+.hadith-txt{font-size:16px;line-height:1.85;color:#333;margin:8px 0 4px}
+.hadith-src{font-size:12.5px;font-weight:700;color:#8a6d00}
+.hadith-card .btn{margin-top:10px}
+.blood-filter{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.blood-filter button{font-family:inherit;font-weight:800;font-size:14px;padding:9px 13px;border-radius:20px;border:1.5px solid #f3c6c0;background:#fff;color:#b71c1c;cursor:pointer}
+.blood-filter button.on{background:#c62828;border-color:#c62828;color:#fff}
+.blood-badge{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(150deg,#e53935,#b71c1c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;box-shadow:0 4px 10px rgba(183,28,28,.3)}
+.blood-call{flex:none;background:#078647;color:#fff;border:none;border-radius:12px;padding:11px 13px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none}
+.blood-lagbe{display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#e53935,#b71c1c);color:#fff;border:none;border-radius:16px;padding:17px 14px;font-family:inherit;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(183,28,28,.32);line-height:1.5}
+.blood-lagbe small{display:block;font-size:13px;font-weight:700;opacity:.92}
+.zakat-result{background:var(--gl);border:1.5px solid #bfe6d2;border-radius:16px;padding:14px;margin-top:14px}
+.zakat-result .zr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:15px;border-bottom:1px dashed #bfe6d2}
+.zakat-result .zr:last-child{border-bottom:none}
+.zakat-big{text-align:center;background:#fff;border:2px solid var(--gold);border-radius:14px;padding:12px;margin-top:10px}
+.zakat-big span{display:block;font-size:13.5px;font-weight:700;color:var(--mut)}
+.zakat-big b{font-size:27px;color:var(--gd)}
 </style>
 <style>
 footer{position:relative;width:100%;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 2px calc(10px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -3px 14px rgba(0,0,0,.06)}
@@ -344,6 +377,65 @@ body:not(.admin) .logoutonly{display:none!important}
  .rc-sign{margin-top:13px}
 }
 </style>
+
+<style>
+/* ===== UNIQUE SMART ROSID v2 — mobile ek screen, scroll chara, compact premium card ===== */
+#rcModal{padding:10px 10px calc(14px + env(safe-area-inset-bottom))}
+#rcSheet{padding:10px;max-width:440px}
+#rcBox.rc2{max-width:420px;margin:0 auto;border:2.5px solid #045c31;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(4,92,49,.28),inset 0 0 0 4px #fff,inset 0 0 0 6px #f5a800;text-align:left;position:relative}
+.rc2-head{display:flex;align-items:center;gap:10px;padding:11px 13px 10px;color:#fff;background:radial-gradient(circle at 88% -20%,rgba(255,213,79,.55),rgba(255,213,79,0) 42%),linear-gradient(135deg,#033d22,#045c31 45%,#078647 80%,#0aa653)}
+.rc2-head .lg-rc{width:56px;height:56px;margin:0;border-width:2.5px;flex:none}
+.rc2-org{font-size:19.5px;font-weight:800;line-height:1.25;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.rc2-br{display:inline-block;font-size:12px;font-weight:800;background:rgba(255,255,255,.18);border:1px solid rgba(255,213,79,.8);color:#ffe9a8;border-radius:20px;padding:1px 10px;margin-top:3px}
+.rc2-slo{font-size:10px;font-weight:600;line-height:1.5;color:#eafff2;margin-top:5px}
+.rc2-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#ffd54f,#f5a800);color:#221a00;font-weight:800;font-size:12px;letter-spacing:.3px;padding:6px 13px}
+.rc2-strip .orig{background:#045c31;color:#fff;border-radius:20px;padding:2px 9px;font-size:10.5px;white-space:nowrap}
+.rc2-body{padding:10px 12px 0;position:relative}
+.rc2-wm{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);opacity:.07;pointer-events:none}
+.rc2-wm .lg-wm{width:180px;height:180px}
+.rc2-top{display:flex;gap:8px;position:relative}
+.rc2-date{flex:1.15;background:#f2faf5;border:1.5px solid #bfe6d2;border-left:5px solid #f5a800;border-radius:12px;padding:6px 10px;font-size:11px;font-weight:700;color:#5b6b60}
+.rc2-date b{display:block;font-size:15px;color:#045c31;line-height:1.35}
+.rc2-uid{flex:1;background:linear-gradient(135deg,#0b2e1d,#123324);border:1.5px solid #ffd54f;border-radius:12px;padding:6px 10px;font-size:11px;font-weight:700;color:#cfe8d8;text-align:right}
+.rc2-uid b{display:block;font-size:15px;color:#ffd54f;letter-spacing:.6px;line-height:1.35}
+.rc2-person{position:relative;margin-top:8px;background:#fff;border:1.5px solid #dcebe1;border-radius:13px;padding:8px 12px 9px}
+.rc2-person span{font-size:11px;font-weight:800;color:#078647;letter-spacing:.4px}
+.rc2-person b{display:block;font-size:19px;line-height:1.35;color:#12241a;word-break:break-word}
+.rc2-person small{display:block;font-size:13px;font-weight:600;color:#5b6b60;line-height:1.45;word-break:break-word}
+.rc2-chips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:8px;position:relative}
+.rc2-chip{background:#f7fbf8;border:1.5px solid #dcebe1;border-radius:12px;padding:7px 8px;text-align:center;min-width:0}
+.rc2-chip span{display:block;font-size:10.5px;font-weight:800;color:#5b6b60}
+.rc2-chip b{display:block;font-size:13.5px;line-height:1.4;color:#12241a;word-break:break-word;margin-top:1px}
+.rc2-chip .cr{color:#078647}.rc2-chip .dr{color:#c62828}
+</style>
+
+<style>
+.rc2-amt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:11px 14px;border-radius:15px;border:2px solid #f5a800;color:#fff;background:radial-gradient(circle at 92% 0%,rgba(255,213,79,.5),rgba(255,213,79,0) 45%),linear-gradient(135deg,#033d22,#078647);box-shadow:0 7px 18px rgba(4,92,49,.25)}
+.rc2.out .rc2-amt{background:radial-gradient(circle at 92% 0%,rgba(255,213,79,.45),rgba(255,213,79,0) 45%),linear-gradient(135deg,#5d1010,#b71c1c);border-color:#ffb300}
+.rc2-amt .lbl{font-size:10.5px;font-weight:800;letter-spacing:2px;color:#ffd54f}
+.rc2-amt .words{font-size:12.5px;font-weight:600;line-height:1.5;color:#eafff2;margin-top:2px}
+.rc2-amt .big{font-size:30px;font-weight:800;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.rc2-perf{position:relative;margin:12px -12px 0;border-top:2.5px dashed #f0c75e}
+.rc2-perf:before,.rc2-perf:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#e9f5ee;border:2.5px solid #045c31}
+.rc2-perf:before{left:-13px}.rc2-perf:after{right:-13px}
+.rc2-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 2px;position:relative}
+.rc2-qr{text-align:center;flex:none}
+.rc2-qr img{width:86px;height:86px;padding:4px;background:#fff;border:2.5px solid #f5a800;border-radius:12px;box-shadow:0 4px 12px rgba(4,92,49,.15)}
+.rc2-qr .cap{font-size:10px;font-weight:700;color:#5b6b60;line-height:1.45;margin-top:3px}
+.rc2-mid{flex:1;text-align:center;min-width:0}
+.rc2-mid .th{font-size:14px;font-weight:800;color:#045c31;line-height:1.5}
+.rc2-mid .vf{font-size:10.5px;font-weight:700;color:#5b6b60;line-height:1.55;margin-top:3px}
+.rc2-mid .vf b{color:#045c31}
+.rc2-sealwrap{flex:none;text-align:center}
+.rc2-seal{width:84px;height:84px;margin:0 auto;border:3px double #f5a800;border-radius:50%;background:#f2faf5;color:#045c31;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:800;line-height:1.35;padding:5px;transform:rotate(-6deg)}
+.rc2-seal .lg-seal{width:32px;height:32px}
+.rc2-sign{margin-top:7px;border-top:1.5px dashed #9db8a9;padding-top:4px;font-size:10.5px;font-weight:700;color:#5b6b60;white-space:nowrap}
+.rc2-foot{margin:9px -12px 0;padding:8px 13px 10px;text-align:center;background:linear-gradient(135deg,#045c31,#078647);color:#fff}
+.rc2-foot .fslo{font-size:10.5px;font-weight:700;line-height:1.55;color:#ffe9a8}
+#rcSheet .rc-actions{margin-top:10px;gap:8px}
+#rcSheet .rc-actions .btn{padding:13px 6px;font-size:15px}
+@media print{#rcBox.rc2{width:100%;max-width:172mm;box-shadow:none;page-break-inside:avoid;break-inside:avoid}.rc2-perf:before,.rc2-perf:after{background:#fff}}
+</style>
 <style>
 /* ===== NOTICE — official notice board + pad (Gausia green) ===== */
 .notice-board{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px 14px;margin-bottom:12px;box-shadow:0 3px 12px rgba(4,92,49,.07)}
@@ -519,6 +611,111 @@ table.cb tfoot td{position:sticky;bottom:0;z-index:2}
 .about-work{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
 .about-work div{background:var(--gl);border:1px solid #cde9d8;border-radius:13px;padding:11px 10px;font-size:14.5px;font-weight:700;color:var(--gd);line-height:1.55}
 .about-work i{font-style:normal;font-size:21px;display:block;margin-bottom:3px}
+
+/* ===== SHUVO JONMODIN BANNER (auto, ID naam+chobi+dhoron diye) ===== */
+#homeBirthday{margin-bottom:12px}
+.bday-home-label{font-weight:900;color:var(--gd);font-size:16px;margin:2px 0 8px}
+.bday-home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.bday-home-actions .btn{margin-top:0}
+.bday-card h3{color:var(--gd);margin-bottom:2px}
+.bday-switch{display:flex;gap:10px;align-items:flex-start;background:var(--gl);border:1.5px solid #cde9d8;border-radius:14px;padding:12px;margin:12px 0;cursor:pointer}
+.bday-switch input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--g)}
+.bday-switch span{font-weight:900;color:var(--gd);font-size:15.5px;display:block}
+.bday-switch small{color:var(--mut);font-size:12.5px;line-height:1.55;display:block}
+.bday-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bday-actions .btn{margin-top:0}
+.bday-actions .bday-post{grid-column:1/-1;background:linear-gradient(135deg,#f5a800,#ff8f00);color:#221a00;font-size:17px}
+.bday-today-item,.bday-up-item{display:flex;align-items:center;gap:10px;background:#fffdf4;border:1.5px solid #f0d48a;border-radius:13px;padding:9px 11px;margin:8px 0;cursor:pointer;width:100%;font-family:inherit;text-align:left}
+.bday-today-item b,.bday-up-item b{color:var(--gd);font-size:15px}
+.bday-today-item small,.bday-up-item small{display:block;color:var(--mut);font-size:12.5px}
+.bday-banner{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#033d22 0%,#045c31 38%,#078647 72%,#0aa653 100%);border:.18em solid #f5a800;border-radius:.7em;overflow:hidden;color:#fff;text-align:left;font-size:16px;box-shadow:0 .4em 1.2em rgba(4,92,49,.28)}
+.bday-confetti{position:absolute;inset:0;background-image:radial-gradient(circle,#ffd54f 0 .14em,transparent .16em),radial-gradient(circle,#ff8a80 0 .12em,transparent .14em),radial-gradient(circle,#81d4fa 0 .12em,transparent .14em),radial-gradient(circle,#fff 0 .1em,transparent .12em);background-size:7em 5em,9em 6em,11em 7em,6em 4.5em;background-position:0 0,2em 1em,4em .5em,1em 2.5em;opacity:.55}
+.bday-balloon{position:absolute;font-size:3.2em;z-index:1;filter:drop-shadow(0 .08em .08em rgba(0,0,0,.3))}
+.bday-balloon.b1{right:5.2em;top:.4em}.bday-balloon.b2{right:1.2em;top:2.6em;font-size:2.6em}
+.bday-top{position:relative;z-index:3;display:flex;align-items:center;gap:1em;padding:1.1em 2em 0}
+.bday-logo{width:4.6em;height:4.6em;border-radius:50%;background-color:#fff;border:.16em solid #ffd54f}
+.bday-org{font-size:1.95em;font-weight:900;line-height:1.3;text-shadow:0 .06em .12em rgba(0,0,0,.3);white-space:nowrap}
+.bday-branch{display:inline-block;font-size:1.3em;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,213,79,.8);color:#ffe9a8;border-radius:2em;padding:.08em .9em;margin-top:.18em}
+.bday-main{position:relative;z-index:3;display:flex;align-items:center;gap:2.2em;padding:.7em 2.6em 0}
+.bday-photo{width:12.6em;height:12.6em;flex:none;border-radius:50%;border:.42em solid #ffd54f;background:rgba(255,255,255,.16);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:4.6em;font-weight:900;color:#ffe9a8;box-shadow:0 .3em .9em rgba(0,0,0,.35)}
+.bday-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bday-text{min-width:0;flex:1}
+.bday-title{font-size:3.3em;font-weight:900;line-height:1.3;color:#ffd54f;text-shadow:0 .05em .1em rgba(0,0,0,.35);white-space:nowrap}
+.bday-name{font-weight:900;line-height:1.3;color:#fff;text-shadow:0 .05em .12em rgba(0,0,0,.35);white-space:nowrap}
+.bday-meta{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;font-size:1.18em;font-weight:800;background:rgba(0,0,0,.24);border:1px solid rgba(255,213,79,.75);color:#ffe9a8;border-radius:2em;padding:.16em 1em;margin-top:.35em;white-space:nowrap}
+.bday-dua{font-size:1.42em;font-weight:600;line-height:1.62;color:#eafff2;margin-top:.55em}
+.bday-foot{position:absolute;left:0;right:0;bottom:.75em;z-index:3;text-align:center;font-size:1.18em;font-weight:700;color:#ffe9a8;white-space:nowrap;padding:0 1em}
+</style>
+<style>
+/* PROGRAM CALENDAR + FESTIVAL BANNER + GALLERY */
+.prog-home{background:linear-gradient(135deg,#033d22,#078647 70%,#0a7a5c);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 8px 22px rgba(4,92,49,.28);cursor:pointer}
+.prog-home .ph-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog-home .ph-tag{background:linear-gradient(135deg,#ffd54f,#f5a800);color:#221a00;font-weight:800;font-size:12px;padding:4px 11px;border-radius:14px}
+.prog-home h3{font-size:20px;line-height:1.4;margin:8px 0 3px}
+.prog-home .ph-meta{font-size:13.5px;color:#eafff2;line-height:1.65}
+.prog-count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px}
+.prog-count .pc{background:rgba(0,0,0,.26);border:1px solid rgba(255,213,79,.75);border-radius:12px;text-align:center;padding:8px 2px}
+.prog-count .pc b{display:block;font-size:23px;color:#ffd54f;line-height:1.15}
+.prog-count .pc span{font-size:11.5px;font-weight:700;color:#eafff2}
+.prog-card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px;margin-bottom:11px;box-shadow:0 2px 8px rgba(4,92,49,.05)}
+.prog-card.today{border-color:var(--gold);background:linear-gradient(180deg,#fffdf2,#fff)}
+.prog-card .pg-head{display:flex;gap:11px;align-items:flex-start}
+.prog-date{flex:none;width:62px;text-align:center;background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;border-radius:13px;padding:8px 2px}
+.prog-date b{display:block;font-size:23px;line-height:1.1}
+.prog-date span{font-size:11.5px;font-weight:700;color:#ffe082}
+.prog-card h3{font-size:17px;line-height:1.45;color:var(--gd)}
+.prog-card .pg-meta{font-size:13px;color:var(--mut);line-height:1.7;margin-top:2px}
+.prog-card .pg-desc{font-size:14px;line-height:1.75;margin-top:8px;white-space:pre-wrap;word-break:break-word}
+.prog-card img.pg-pic{width:100%;display:block;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+.pg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.pg-actions .icobtn{padding:8px 12px;font-weight:700}
+#pgFormCard{display:none}#pgFormCard.open{display:block}
+.pg-openbtn{width:100%;border:none;border-radius:16px;padding:15px 14px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--gd),var(--g));box-shadow:0 6px 16px rgba(4,92,49,.28);margin-bottom:12px;line-height:1.45}
+.pg-openbtn small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:3px}
+</style>
+<style>
+.fest-openbtn{width:100%;border:none;border-radius:16px;padding:15px 14px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;color:#221a00;background:linear-gradient(135deg,#ffd54f,#f5a800);box-shadow:0 6px 16px rgba(245,168,0,.35);margin-bottom:12px;line-height:1.45}
+.fest-openbtn small{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:3px}
+#festFormCard{display:none}#festFormCard.open{display:block}
+.fest-banner{position:relative;width:100%;aspect-ratio:16/9;border:.18em solid #f5a800;border-radius:.7em;overflow:hidden;color:#fff;text-align:left;font-size:16px;box-shadow:0 .4em 1.2em rgba(4,92,49,.28);background:linear-gradient(135deg,#033d22,#045c31 45%,#078647 80%,#0aa653)}
+.fest-banner.ramadan{background:linear-gradient(135deg,#041e33,#073b57 45%,#045c31 105%)}
+.fest-banner.milad{background:linear-gradient(135deg,#022e1d,#045c31 55%,#0a7a5c)}
+.fest-stars{position:absolute;inset:0;background-image:radial-gradient(circle,#ffd54f 0 .13em,transparent .15em),radial-gradient(circle,#fff 0 .1em,transparent .12em);background-size:8em 5.5em,6em 4.5em;background-position:0 0,3em 2em;opacity:.5}
+.fest-moon{position:absolute;right:1.1em;top:.55em;font-size:4.6em;z-index:1;filter:drop-shadow(0 .06em .1em rgba(0,0,0,.35))}
+.fest-mosque{position:absolute;right:.4em;bottom:-.28em;font-size:7.5em;z-index:1;opacity:.95;filter:drop-shadow(0 .05em .08em rgba(0,0,0,.3))}
+.fest-top{position:relative;z-index:3;display:flex;align-items:center;gap:1em;padding:1.1em 2em 0}
+.fest-logo{width:4.6em;height:4.6em;border-radius:50%;background-color:#fff;border:.16em solid #ffd54f}
+.fest-org{font-size:1.95em;font-weight:900;line-height:1.3;text-shadow:0 .06em .12em rgba(0,0,0,.3);white-space:nowrap}
+.fest-branch{display:inline-block;font-size:1.3em;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,213,79,.8);color:#ffe9a8;border-radius:2em;padding:.08em .9em;margin-top:.18em}
+.fest-main{position:relative;z-index:3;display:flex;align-items:center;gap:2em;padding:.8em 2.6em 0}
+.fest-photo{width:11.5em;height:11.5em;flex:none;border-radius:50%;border:.42em solid #ffd54f;background:rgba(255,255,255,.14);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:5em;box-shadow:0 .3em .9em rgba(0,0,0,.35)}
+.fest-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fest-text{min-width:0;flex:1}
+.fest-sub{display:inline-block;font-size:1.35em;font-weight:800;background:rgba(0,0,0,.26);border:1px solid rgba(255,213,79,.8);color:#ffe9a8;border-radius:2em;padding:.14em 1em}
+.fest-heading{font-weight:900;line-height:1.32;color:#ffd54f;text-shadow:0 .05em .12em rgba(0,0,0,.4);margin-top:.12em}
+.fest-msg{font-size:1.45em;font-weight:600;line-height:1.65;color:#eafff2;margin-top:.4em}
+.fest-foot{position:absolute;left:0;right:0;bottom:.75em;z-index:3;text-align:center;font-size:1.18em;font-weight:700;color:#ffe9a8;white-space:nowrap;padding:0 1em}
+.fest-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fest-actions .btn{margin-top:0}
+</style>
+<style>
+.gal-albums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.gal-album{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit;padding:0;color:var(--ink)}
+.gal-album.on{border-color:var(--g);box-shadow:0 0 0 2px var(--gl)}
+.gal-album img{width:100%;height:104px;object-fit:cover;display:block;background:var(--gl)}
+.gal-album .ga-in{padding:9px 11px}
+.gal-album b{font-size:14.5px;line-height:1.4;display:block;word-break:break-word}
+.gal-album small{color:var(--mut);font-size:12px}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.gal-grid button{border:none;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--gl);aspect-ratio:1}
+.gal-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.gal-strip button{border:none;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--gl);aspect-ratio:4/3}
+.gal-strip img{width:100%;height:100%;object-fit:cover;display:block}
+#galModal img.gal-big{width:100%;border-radius:14px;display:block}
+.gal-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:11px}
+.gal-nav .icobtn{padding:10px 4px;font-weight:700}
+@media(max-width:380px){.gal-grid{gap:5px}.prog-count .pc b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -549,7 +746,11 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <main>
 <!-- HOME -->
 <section class="view on" id="v-home">
+<div id="homeBirthday" style="display:none"></div>
+<div id="homeProgram" style="display:none"></div>
 <div class="bannerbox" id="homeBanner" style="display:none"></div>
+<div id="homePrayer"></div>
+<div id="homeHadith"></div>
 <div class="balrow">
 <div class="bal" style="cursor:pointer" onclick="go('bank')"><span>🏦 ব্যাংক হিসাব</span><b id="balBank">৳ ০</b></div>
 <div class="bal" style="cursor:pointer" onclick="go('cash')"><span>💵 হাতে নগদ</span><b id="balCash">৳ ০</b></div>
@@ -562,6 +763,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div id="homeNoticeList" style="margin-top:12px"></div>
 <button class="btn alt nb-all" onclick="go('notice')">📢 সব নোটিশ দেখুন</button>
 </div>
+<div id="homeGallery" style="display:none"></div>
 <h2 class="t">প্রধান সার্ভিসগুলো</h2>
 <div class="grid">
 <button onclick="go('about')"><i>🕌</i>গাউছিয়া কমিটি<br>কী এবং কেন?</button>
@@ -574,6 +776,10 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button onclick="go('members')"><i>📋</i>সদস্য তালিকা</button>
 <button onclick="go('expat')"><i>✈️</i>প্রবাসী সদস্য</button>
 <button class="adminonly" onclick="go('mohila')"><i>🧕</i>মহিলা সদস্য</button>
+<button onclick="go('blood')"><i>🩸</i>রক্তদাতা<br>তালিকা</button>
+<button onclick="go('zakat')"><i>🧮</i>যাকাত<br>ক্যালকুলেটর</button>
+<button onclick="go('program')"><i>📅</i>প্রোগ্রাম<br>ক্যালেন্ডার</button>
+<button onclick="go('gallery')"><i>📸</i>ছবির<br>গ্যালারি</button>
 <button onclick="go('banner')"><i>🖼️</i>ব্যানার</button>
 <button onclick="go('bank')"><i>🏦</i>ব্যাংক হিসাব</button>
 <button onclick="go('cash')"><i>💵</i>হাতে নগদ</button>
@@ -681,6 +887,8 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <label>ইমেইল</label><input id="mEmail" placeholder="example@gmail.com">
 <label>ঠিকানা</label><textarea id="mAddr" rows="2" placeholder="ঠিকানা"></textarea>
 <label>যোগদানের তারিখ</label><input id="mJoin" type="date">
+<label>জন্ম তারিখ 🎂 <span style="color:var(--mut);font-weight:600">(জন্মদিনের দিন অটো শুভ জন্মদিন ব্যানার পোস্টের জন্য)</span></label><input id="mDob" class="dob-input" type="date">
+<label>রক্তের গ্রুপ 🩸 <span style="color:var(--mut);font-weight:600">(রক্তদাতা তালিকার জন্য)</span></label><select id="mBlood"><option value="">জানা নেই / দিতে চাই না</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
 <label>সদস্যের ধরন</label><select id="mType" onchange="document.getElementById('mCountryWrap').style.display=this.value==='probasi'?'block':'none'"><option value="bangladeshi">বাংলাদেশি</option><option value="probasi">প্রবাসী</option><option value="mohila">মহিলা সদস্য</option></select>
 <div id="mCountryWrap" style="display:none"><label>দেশের নাম লিখুন *</label><input id="mCountry" placeholder="যেমন: সৌদি আরব"></div>
 <label>ছবি attach করুন (কার্ডে দেখা যাবে)</label><input id="mPhoto" type="file" accept="image/*">
@@ -738,6 +946,42 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <!-- BANNER -->
 <section class="view" id="v-banner">
 <h2 class="t">🖼️ ব্যানার</h2>
+<button class="fest-openbtn adminonly" onclick="openFestForm()">🌙 ঈদ / রমজান / মিলাদ ব্যানার পোস্ট করুন<small>ধরন বাছলেই ডিজাইন তৈরি — শিরোনাম, বার্তা, ছবি বদলে এক চাপে পোস্ট</small></button>
+<div class="card adminonly" id="festFormCard">
+<h3 style="margin-bottom:2px" id="festFormTitle">🌙 ঈদ / রমজান / মিলাদ ব্যানার</h3>
+<p class="note" style="margin-top:2px">ধরন বাছলেই শিরোনাম ও বার্তা অটো বসবে, চাইলে বদলে নিন। লিখলেই প্রিভিউতে সাথে সাথে বদলাবে।</p>
+<label>১) ব্যানারের ধরন *</label>
+<select id="festType" onchange="onFestType()">
+<option value="eidfitr">🌙 ঈদুল ফিতর</option>
+<option value="eidadha">🐄 ঈদুল আযহা</option>
+<option value="ramadan">🕌 মাহে রমজান</option>
+<option value="milad">💚 ঈদে মিলাদুন্নবী (ﷺ)</option>
+</select>
+<label>২) শিরোনাম</label><input id="festHeading" maxlength="80" oninput="updateFest()">
+<label>৩) উপ-শিরোনাম / তারিখের লেখা</label><input id="festSub" maxlength="80" oninput="updateFest()">
+<label>৪) বার্তা</label><textarea id="festMsg" rows="3" maxlength="320" oninput="updateFest()"></textarea>
+<label>৫) ছবি attach (ঐচ্ছিক — না দিলে আইকন থাকবে)</label>
+<input id="festPhoto" type="file" accept="image/*" onchange="onFestPhoto(this)">
+<button class="btn alt" id="festPhotoClear" style="display:none" onclick="clearFestPhoto()">ছবি বাদ দিন</button>
+<div id="festPreview" style="margin-top:14px"></div>
+<button class="btn" id="festPostBtn" onclick="postFest()">🌙 পোস্ট করুন (Home + সেভ)</button>
+<div class="fest-actions">
+<button class="btn share" onclick="shareFest()">📤 Share JPG</button>
+<button class="btn alt" onclick="downloadFest()">⬇️ Download JPG</button>
+</div>
+<button class="btn alt" onclick="closeFestForm()">বাতিল</button>
+</div>
+<div class="card bday-card" id="bdayCard">
+<h3>🎂 শুভ জন্মদিন ব্যানার</h3>
+<p class="note" style="margin-top:2px">সদস্যের জন্ম তারিখ অনুযায়ী জন্মদিনের দিন ID-র নাম + ছবি + ধরন দিয়ে ব্যানার <b>অটো Home-এ পোস্ট</b> হবে এবং সেভ লিস্টে সেভ থাকবে। একাধিক জনের জন্মদিন হলে সবার ব্যানার পর পর দেখাবে।</p>
+<label class="bday-switch adminonly"><input type="checkbox" id="bdayAutoToggle" onchange="setBirthdayAuto(this.checked)"><span><span>🎂 অটো জন্মদিন ব্যানার চালু</span><small>চালু থাকলে জন্মদিনের দিন নিজে নিজে Home-এ পোস্ট + সেভ হবে। বন্ধ করলে অটো হবে না — Admin নিজে পোস্ট করতে পারবে। মহিলা সদস্যের ব্যানার public অটো পোস্ট হবে না, শুধু Admin দেখবে।</small></span></label>
+<div id="bdayToday"></div>
+<div class="adminonly"><label>সদস্য বেছে প্রিভিউ দেখুন / আগেই পোস্ট করুন</label><select id="bdayMemberSel" onchange="previewBirthday(this.value)"></select></div>
+<div id="bdayPreview" style="margin-top:12px"></div>
+<div class="bday-actions" id="bdayActions"></div>
+<h4 style="margin:16px 0 2px;color:var(--gd)">📅 আগামী জন্মদিন</h4>
+<div id="bdayUpcoming"></div>
+</div>
 <button class="shok-openbtn adminonly" id="shokOpenBtn" onclick="openShokForm()">🖤 শোক ব্যানার পোস্ট করুন<small>নাম • পদবি • কে মারা গেছেন • ছবি — শুধু এই ৪টা বদলাবে, বাকি ডিজাইন ঠিক থাকবে</small></button>
 <div class="card adminonly" id="shokFormCard">
 <h3 style="margin-bottom:2px" id="shokFormTitle">🖤 শোক ব্যানার পোস্ট করুন</h3>
@@ -786,6 +1030,39 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <p class="note" style="margin:0 0 10px">পোস্ট করা প্রতিটি ব্যানার এখানে সেভ থাকবে — হারিয়ে যাবে না। শোক ব্যানারে ✏️ এডিট করে আবার পোস্ট চাপলে আগের নাম/পদবি/কে মারা গেছেন/ছবি বক্সে বসে যাবে, শুধু বদলে আবার পোস্ট করলেই হবে।</p>
 <div id="bannerList"></div>
 </section>
+<!-- PROGRAM CALENDAR -->
+<section class="view" id="v-program">
+<h2 class="t">📅 প্রোগ্রাম ক্যালেন্ডার</h2>
+<button class="pg-openbtn adminonly" onclick="openProgramForm()">＋ নতুন প্রোগ্রাম যোগ করুন<small>মাহফিল / প্রোগ্রামের তারিখ দিলেই Home-এ কাউন্টডাউন ব্যানার অটো দেখাবে</small></button>
+<div class="card adminonly" id="pgFormCard">
+<h3 style="margin-bottom:2px" id="pgFormTitle">📅 নতুন প্রোগ্রাম</h3>
+<label>প্রোগ্রামের নাম *</label><input id="pgTitle" placeholder="যেমন: বার্ষিক ওয়াজ মাহফিল" maxlength="120">
+<div class="row"><div><label>তারিখ *</label><input id="pgDate" type="date"></div><div><label>সময়</label><input id="pgTime" type="time"></div></div>
+<label>স্থান</label><input id="pgPlace" placeholder="যেমন: কাটাখালীকুল জামে মসজিদ প্রাঙ্গণ" maxlength="160">
+<label>বিবরণ</label><textarea id="pgDesc" rows="3" placeholder="প্রধান অতিথি, বক্তা, সবার দাওয়াত…" maxlength="1000"></textarea>
+<label>ছবি / পোস্টার attach (ঐচ্ছিক)</label><input id="pgPhoto" type="file" accept="image/*">
+<img id="pgPreview" alt="প্রোগ্রামের ছবি" style="width:100%;display:none;border-radius:12px;border:1px solid var(--line);margin-top:10px">
+<button class="btn" id="pgSaveBtn" onclick="saveProgram()">📅 প্রোগ্রাম পোস্ট করুন</button>
+<button class="btn alt" onclick="closeProgramForm()">বাতিল</button>
+</div>
+<div id="programList"></div>
+</section>
+<!-- GALLERY -->
+<section class="view" id="v-gallery">
+<h2 class="t">📸 ছবির গ্যালারি</h2>
+<div class="card adminonly">
+<h3 style="margin-bottom:2px">📤 ছবি আপলোড করুন</h3>
+<p class="note" style="margin-top:2px">একসাথে অনেক ছবি বেছে নেওয়া যাবে। অ্যালবামের নাম দিলে ছবিগুলো ওই অ্যালবামে সাজানো থাকবে — সবাই দেখতে ও ডাউনলোড করতে পারবে।</p>
+<label>অ্যালবামের নাম *</label><input id="galAlbum" list="galAlbumList" placeholder="যেমন: বার্ষিক মাহফিল ২০২৬" maxlength="100">
+<datalist id="galAlbumList"></datalist>
+<label>ছবির শিরোনাম (ঐচ্ছিক — সব ছবিতে একই হবে)</label><input id="galCaption" placeholder="শিরোনাম" maxlength="160">
+<label>তারিখ</label><input id="galDate" type="date">
+<label>ছবি attach করুন (একাধিক) *</label><input id="galFiles" type="file" accept="image/*" multiple>
+<button class="btn" id="galUploadBtn" onclick="uploadGallery()">📸 গ্যালারিতে পোস্ট করুন</button>
+</div>
+<div id="galAlbums"></div>
+<div id="galleryGrid"></div>
+</section>
 <!-- FEEDBACK: obijug/poramorso/motamot — public form, list sudhu Admin -->
 <section class="view" id="v-feedback">
 <h2 class="t">💬 অভিযোগ, পরামর্শ ও মতামত</h2>
@@ -815,6 +1092,33 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 </div>
 </section>
 <!-- SETTINGS -->
+<!-- ROKTODATA TALIKA (public; mohila lock) -->
+<section class="view" id="v-blood">
+<h2 class="t">🩸 রক্তদাতা তালিকা <span class="chip" id="bloodCount"></span></h2>
+<p class="note">জরুরি প্রয়োজনে গ্রুপ বেছে রক্তদাতাকে সরাসরি কল করুন। সদস্য ফরমে রক্তের গ্রুপ দিলেই এখানে নাম আসবে।</p>
+<div class="blood-filter" id="bloodFilter"></div>
+<input id="bloodSearch" placeholder="🔍 নাম/নম্বর দিয়ে খুঁজুন" oninput="renderBlood()" style="margin-bottom:12px">
+<div id="bloodList"></div>
+<button class="blood-lagbe" onclick="openBloodLagbe()">🩸 রক্ত লাগবে?<small>এখানে চাপ দিলে আলাদা রক্তের ওয়েবসাইট খুলবে</small></button>
+</section>
+<!-- ZAKAT CALCULATOR (public) -->
+<section class="view" id="v-zakat">
+<h2 class="t">🧮 যাকাত ক্যালকুলেটর</h2>
+<div class="card">
+<p class="note" style="margin-top:0">নিচের বক্সগুলোতে নিজের সম্পদের পরিমাণ লিখলেই হিসাব সাথে সাথে দেখাবে। যাকাতের হার ২.৫%।</p>
+<label>💵 নগদ টাকা ও ব্যাংকে জমা (টাকা)</label><input id="zkCash" inputmode="decimal" placeholder="যেমন: ৫০০০০০" oninput="calcZakat()">
+<label>🥇 সোনা কত ভরি</label><input id="zkGoldBhori" inputmode="decimal" placeholder="যেমন: ১০" oninput="calcZakat()">
+<label>🥇 প্রতি ভরি সোনার বর্তমান দাম (টাকা)</label><input id="zkGoldPrice" inputmode="decimal" placeholder="বাজারের দাম লিখুন" oninput="calcZakat()">
+<label>🥈 রুপা কত ভরি</label><input id="zkSilverBhori" inputmode="decimal" placeholder="যেমন: ৬০" oninput="calcZakat()">
+<label>🥈 প্রতি ভরি রুপার বর্তমান দাম (টাকা)</label><input id="zkSilverPrice" inputmode="decimal" placeholder="বাজারের দাম লিখুন" oninput="calcZakat()">
+<label>📦 ব্যবসায়িক পণ্যের মূল্য (টাকা)</label><input id="zkGoods" inputmode="decimal" placeholder="যেমন: ২০০০০০" oninput="calcZakat()">
+<label>🤝 পাওনা টাকা — ফেরত পাওয়ার আশা আছে (টাকা)</label><input id="zkDue" inputmode="decimal" placeholder="যেমন: ৫০০০০" oninput="calcZakat()">
+<label>➖ দেনা / ঋণ বাদ যাবে (টাকা)</label><input id="zkDebt" inputmode="decimal" placeholder="যেমন: ২০০০০" oninput="calcZakat()">
+<label>📌 নিসাব টাকায় জানা থাকলে লিখুন (ঐচ্ছিক)</label><input id="zkNisab" inputmode="decimal" placeholder="না লিখলে রুপা/সোনার দাম থেকে হিসাব হবে" oninput="calcZakat()">
+<div id="zakatResult"></div>
+<p class="note">নিসাব: সোনা ৭.৫ ভরি অথবা রুপা ৫২.৫ ভরির মূল্য। নিসাব পরিমাণ সম্পদ এক বছর থাকলে যাকাত ফরজ হয়। সঠিক হিসাবের জন্য নির্ভরযোগ্য আলেমের পরামর্শ নিন।</p>
+</div>
+</section>
 <section class="view" id="v-settings">
 <h2 class="t">⚙️ সেটিংস</h2>
 <div class="card">
@@ -829,6 +1133,13 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button class="btn" id="saveKhaatOutBtn" type="button" style="margin-top:10px" onclick="addKhaatFromSettings('out')">💾 সেভ করুন — প্রদান/খরচের খাত যোগ করুন</button>
 <p class="note" style="margin-top:12px;font-weight:700;color:var(--gd)">সেভ করা প্রদান/খরচের খাতসমূহ:</p>
 <div id="khaatListOut" style="margin-top:6px"></div>
+</div>
+<div class="card">
+<h3 style="margin-bottom:6px">🩸 রক্ত লাগবে লিংক</h3>
+<label>রক্তদাতা তালিকার নিচের "🩸 রক্ত লাগবে?" বাটনে চাপ দিলে যে ওয়েবসাইট খুলবে</label>
+<input id="bloodLinkInput" placeholder="https://...">
+<button class="btn" type="button" onclick="saveBloodLink()">💾 লিংক সেভ করুন</button>
+<p class="note">লিংক বদলালে সব ডিভাইসে নতুন লিংকই খুলবে।</p>
 </div>
 <div class="card">
 <h3 style="margin-bottom:6px">✏️ এডিট / 🗑️ ডিলিট অপশন</h3>
@@ -871,6 +1182,8 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <label>ইমেইল</label><input id="meEmail" placeholder="example@gmail.com">
 <label>ঠিকানা</label><textarea id="meAddr" rows="2" placeholder="ঠিকানা"></textarea>
 <label>যোগদানের তারিখ</label><input id="meJoin" type="date">
+<label>জন্ম তারিখ 🎂 <span style="color:var(--mut);font-weight:600">(জন্মদিনে অটো ব্যানার হবে)</span></label><input id="meDob" class="dob-input" type="date">
+<label>রক্তের গ্রুপ 🩸</label><select id="meBlood"><option value="">জানা নেই / দিতে চাই না</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
 <label>সদস্যের ধরন</label><select id="meType" onchange="document.getElementById('meCountryWrap').style.display=this.value==='probasi'?'block':'none'"><option value="bangladeshi">বাংলাদেশি</option><option value="probasi">প্রবাসী</option><option value="mohila">মহিলা সদস্য</option></select>
 <div id="meCountryWrap" style="display:none"><label>দেশের নাম লিখুন *</label><input id="meCountry" placeholder="যেমন: সৌদি আরব"></div>
 <label>ছবি বদলাতে চাইলে নতুন ছবি attach করুন</label><input id="mePhoto" type="file" accept="image/*" onchange="previewMemberEditPic(this)">
@@ -883,7 +1196,11 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <div class="modal" id="noticeModal"><div class="sheet" id="noticeSheet"></div></div>
 <!-- NOTICE JPG SHARE FALLBACK -->
 <div class="modal" id="noticeImgModal"><div class="sheet" id="noticeImgSheet"></div></div>
+<!-- BIRTHDAY JPG SHARE FALLBACK -->
+<div class="modal" id="bdayImgModal"><div class="sheet" id="bdayImgSheet"></div></div>
 <!-- SHOK JPG SHARE FALLBACK -->
+<div class="modal" id="festImgModal" onclick="if(event.target===this)closeM('festImgModal')"><div class="sheet" id="festImgSheet"></div></div>
+<div class="modal" id="galModal" onclick="if(event.target===this)closeM('galModal')"><div class="sheet" id="galSheet"></div></div>
 <div class="modal" id="shokImgModal"><div class="sheet" id="shokImgSheet"></div></div>
 <!-- SCAN MODAL -->
 <div class="modal" id="scanModal"><div class="sheet">
@@ -910,6 +1227,10 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <button class="adminonly" onclick="closeM('moreModal');go('mohila')"><i>🧕</i>মহিলা সদস্য</button>
 <button onclick="closeM('moreModal');go('advisor')"><i>🎖️</i>উপদেষ্টা</button>
 <button onclick="closeM('moreModal');go('notice')"><i>📢</i>নোটিশ</button>
+<button onclick="closeM('moreModal');go('blood')"><i>🩸</i>রক্তদাতা<br>তালিকা</button>
+<button onclick="closeM('moreModal');go('zakat')"><i>🧮</i>যাকাত<br>ক্যালকুলেটর</button>
+<button onclick="closeM('moreModal');go('program')"><i>📅</i>প্রোগ্রাম<br>ক্যালেন্ডার</button>
+<button onclick="closeM('moreModal');go('gallery')"><i>📸</i>ছবির<br>গ্যালারি</button>
 <button onclick="closeM('moreModal');go('banner')"><i>🖼️</i>ব্যানার</button>
 <button onclick="closeM('moreModal');go('bank')"><i>🏦</i>ব্যাংক হিসাব</button>
 <button onclick="closeM('moreModal');go('cash')"><i>💵</i>হাতে নগদ</button>
@@ -931,7 +1252,7 @@ else if(_s)localStorage.removeItem('gawsia_session_v1')}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const DBKEY='gawsia_committee_db_v1',SETKEY='gawsia_committee_settings_v1';
-const APP_VERSION='20261220a';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
+const APP_VERSION='20261220e';/* share link-e v= thakle Messenger purono cache na diye notun file anbe */
 const IN_APP_BROWSER=/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent||'');
 function openInChrome(){const u=location.origin+location.pathname+'?v='+APP_VERSION+'-'+Date.now()+(PUBLIC_FORM?'&form=member':'');
  if(/Android/i.test(navigator.userAgent)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
@@ -1015,8 +1336,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 let DB=loadDB(),SET=loadSET(),cashFilter='all',editReceipt=null,editPerson=null,editCommitteeList=null,editNotice=null,CURNT=null,pendingPhoto='',scanStream=null,CURRC=null;
-function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advisors:[],members:[],banners:[],notices:[],feedbacks:[],activeBanner:null,khaats:['দান','সদস্য চাঁদা','যাকাত','ফিতরা','অনুষ্ঠান','অন্যান্য'],khaatsOut:['অনুষ্ঠান খরচ','অফিস খরচ','যাতায়াত খরচ','ছাপা ও স্টেশনারি','সাহায্য প্রদান','মেরামত খরচ','অন্যান্য খরচ'],seq:{receipt:0,member:0,notice:0}}}
-function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});['receipts','cash','committee','committeeLists','advisors','members','banners','notices','feedbacks','khaats','khaatsOut'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=defDB()[k]});if(!d.seq||typeof d.seq!=='object')d.seq={receipt:0,member:0,notice:0};if(!(Number(d.seq.notice)>0))d.seq.notice=Math.max(0,...(d.notices||[]).map(n=>Number(n&&n.no)||0));(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
+function defDB(){return{receipts:[],cash:[],committee:[],committeeLists:[],advisors:[],members:[],banners:[],notices:[],feedbacks:[],programs:[],gallery:[],activeBanner:null,birthdayAuto:true,bloodLink:'https://blood-lagbe-com.vercel.app',khaats:['দান','সদস্য চাঁদা','যাকাত','ফিতরা','অনুষ্ঠান','অন্যান্য'],khaatsOut:['অনুষ্ঠান খরচ','অফিস খরচ','যাতায়াত খরচ','ছাপা ও স্টেশনারি','সাহায্য প্রদান','মেরামত খরচ','অন্যান্য খরচ'],seq:{receipt:0,member:0,notice:0}}}
+function loadDB(){try{const d=Object.assign(defDB(),JSON.parse(localStorage.getItem(DBKEY))||{});['receipts','cash','committee','committeeLists','advisors','members','banners','notices','feedbacks','programs','gallery','khaats','khaatsOut'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=defDB()[k]});if(!d.seq||typeof d.seq!=='object')d.seq={receipt:0,member:0,notice:0};if(typeof d.birthdayAuto!=='boolean')d.birthdayAuto=true;if(typeof d.bloodLink!=='string')d.bloodLink='https://blood-lagbe-com.vercel.app';if(!(Number(d.seq.notice)>0))d.seq.notice=Math.max(0,...(d.notices||[]).map(n=>Number(n&&n.no)||0));(d.members||[]).forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});return d}catch(e){return defDB()}}
 function defSET(){return{fb:{apiKey:'AIzaSyC2yEBIdxQmXC6LnB-zP4qGh-RVMxz6LSY',authDomain:'gawsia-committee-06.firebaseapp.com',dbUrl:'https://gawsia-committee-06-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'gawsia-committee-06',bucket:'gawsia-committee-06.firebasestorage.app',sender:'213688407021',appId:'1:213688407021:web:f813a131eab07d793dcde4',measure:'G-B1J896WV3Q'},fbStatus:''}}
 function loadSET(){try{const s=Object.assign(defSET(),JSON.parse(localStorage.getItem(SETKEY))||{});s.fb=defSET().fb;/* purono cache-er vul Firebase config thakleo sothik tai cholbe */delete s.driveFolder;delete s.driveScript;return s}catch(e){return defSET()}}
 const DIRTYKEY='gawsia_sync_dirty_v1';
@@ -1030,7 +1351,7 @@ function save(sync=true){safeLocalSave();if(sync&&isAdmin()){if(typeof queueOpsF
 function saveSET(){localStorage.setItem(SETKEY,JSON.stringify(SET))}
 const ADMIN_VIEWS=['settings','mohila'];/* rosid/cash book/bank/hate nogod public view-only; mohila sodosso + settings sudhu Admin */
 function go(v){if(ADMIN_VIEWS.includes(v)&&!isAdmin()){toast(v==='mohila'?'🔐 মহিলা সদস্য শুধু Admin-এর জন্য — Admin লগইন করুন':'🔐 সেটিংস শুধু Admin-এর জন্য');openAdminLogin(v);return}
-document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','advisor','notice','banner','bank','cash','settings','expat','mohila','feedback','about'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
+document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');const _nav=['receipt','cashbook','committee','advisor','notice','banner','bank','cash','settings','expat','mohila','feedback','about','program','gallery','blood','zakat'].includes(v)?'more':v;document.querySelectorAll('footer [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===_nav));document.querySelector('main').scrollTop=0;renderAll()}
 function closeM(id){document.getElementById(id).classList.remove('on');
  if(QR_HASH&&(id==='idModal'||id==='rcModal')){QR_HASH=false;history.replaceState(null,'',location.pathname)}}
 function openM(id){document.getElementById(id).classList.add('on')}
@@ -1055,6 +1376,8 @@ function delKhaat(i,type){if(!requireAdmin())return;khaatListFor(type||'in').spl
 function fmtDate(d){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return d?esc(bn(d)):'';const dt=new Date(d+'T00:00:00');if(isNaN(dt))return esc(bn(d));return dt.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})}
 function renderHome(){const b=balances();balBank.textContent=money(b.bank);balCash.textContent=money(b.cash);balTotal.textContent=money(b.total);bankBal2.textContent=money(b.bank);cashBal2.textContent=money(b.cash);
 const bnAct=[...DB.banners].reverse().find(x=>x.id===DB.activeBanner&&imgSrc(x.img))||[...DB.banners].reverse().find(x=>imgSrc(x.img));homeBanner.style.display=bnAct?'':'none';homeBanner.innerHTML=bnAct?`<img src="${esc(imgSrc(bnAct.img))}" alt="ব্যানার">`:'';
+if(typeof renderPrayer==='function')renderPrayer();if(typeof renderHadith==='function')renderHadith();
+if(typeof renderHomeBirthday==='function')renderHomeBirthday();if(typeof renderHomeProgram==='function')renderHomeProgram();if(typeof renderHomeGallery==='function')renderHomeGallery();
 const rec=sortedCash(DB.cash).slice(-5).reverse();
 homeRecent.innerHTML=rec.length?rec.map(cashItem).join(''):`<div class="empty">কোনো লেনদেন নেই</div>`}
 function cashItem(e){const out=e.type==='out';return `<div class="item" style="cursor:pointer" title="এই টাকার রশিদ (ভাউচার) খুলুন" onclick="openCashReceipt('${e.id}')"><div class="inf"><b>${esc(e.desc||e.khaat||'')}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'} • ${out?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'}</small></div><span class="amt ${out?'minus':'plus'}">${out?'−':'+'} ${money(e.amt)}</span><span style="color:var(--g);font-weight:800;font-size:18px">›</span></div>`}
@@ -1098,24 +1421,18 @@ return 'ROSHID-'+r.no+' | '+r.name+' | '+money(r.amt)+' | '+(r.khaat||'')+' | '+
 function receiptQrURL(r){return 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(receiptQrData(r))}
 function decodeReceiptQr(b64){return JSON.parse(decodeURIComponent(escape(atob(String(b64).replace(/-/g,'+').replace(/_/g,'/')))))}
 function showReceipt(id){const r=DB.receipts.find(x=>x.id===id);if(r)showReceiptData(r)}
-function showReceiptData(r){CURRC=r;rcSheet.innerHTML=`<button class="x noprint" onclick="closeM('rcModal')">✕</button>
-<div id="rcBox">
-<div class="rc-head"><span class="glogo lg-ring lg-rc"></span><div class="rc-headtx"><div class="org">গাউছিয়া কমিটি বাংলাদেশ</div><div><span class="br">কাটাখালীকুল শাখা</span></div><div class="slo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div></div>
-<div class="rc-pillbar">🧾 অফিসিয়াল রশিদ • MONEY RECEIPT ✓ ORIGINAL</div>
-<div class="rc-body"><div class="rc-wm"><span class="glogo lg-wm"></span></div>
-<div class="rc-top"><div class="rc-date">📅 তারিখ<b>${fmtDate(r.date)}</b></div><div class="rc-uid">ইউনিক রশিদ নং<b>${bn(rcCode(r))}</b></div></div>
-<div class="rc-grid">
-<div class="rc-cell span2"><span>নাম</span><b>${esc(r.name)}</b></div>
-${r.addr?`<div class="rc-cell span2"><span>ঠিকানা</span><b>${esc(r.addr)}</b></div>`:''}
-<div class="rc-cell"><span>খাত</span><b>${esc(r.khaat)}</b></div>
-<div class="rc-cell"><span>${r.type==='out'?'প্রদানের মাধ্যম':'জমার মাধ্যম'}</span><b>${r.med==='bank'?'🏦 ব্যাংক':'💵 হাতে নগদ'}</b></div>
-<div class="rc-cell"><span>টাকার পরিমাণ</span><b>${money(r.amt)}</b></div>
-<div class="rc-cell"><span>ধরন</span><b>${r.type==='out'?'❌ খরচ (টাকা প্রদান)':'✅ জমা (টাকা গ্রহণ)'}</b></div>
-</div>
-<div class="rc-amt"><div><div class="lbl">✦ মোট টাকা ✦</div><div class="words">কথায়: ${esc(bnWords(r.amt))} টাকা মাত্র</div></div><div class="big">${money(r.amt)}</div></div>
-<div class="rc-qrseal"><div class="rc-qr"><img crossorigin="anonymous" src="${receiptQrURL(r)}" alt="রশিদ QR কোড"><div class="cap">📷 স্ক্যান করলেই এই রশিদটি দেখা যাবে<br>যাচাই নং: <b>${bn(rcCode(r))}</b></div></div><div class="rc-seal"><span class="glogo lg-seal"></span><span>গাউছিয়া কমিটি</span><span>কাটাখালীকুল শাখা</span><span>✓ অফিসিয়াল সিল</span></div></div>
-<div class="rc-sign"><span>টাকা দাতার স্বাক্ষর</span><span>গ্রহণকারীর স্বাক্ষর ও সিল</span></div>
-<div class="rc-foot"><div class="th">🤲 ধন্যবাদ — জাযাকাল্লাহু খাইরান</div><div class="fslo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div><div class="fv">এই রশিদটি ডিজিটালভাবে তৈরি — QR কোড স্ক্যান করে এর সত্যতা যাচাই করুন • যাচাই নং: ${bn(rcCode(r))}</div></div>
+function showReceiptData(r){CURRC=r;const out=r.type==='out';rcSheet.innerHTML=`<button class="x noprint" onclick="closeM('rcModal')">✕</button>
+<div id="rcBox" class="rc2${out?' out':''}">
+<div class="rc2-head"><span class="glogo lg-ring lg-rc"></span><div><div class="rc2-org">গাউছিয়া কমিটি বাংলাদেশ</div><span class="rc2-br">কাটাখালীকুল শাখা</span><div class="rc2-slo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div></div>
+<div class="rc2-strip"><span>🧾 অফিসিয়াল রশিদ • MONEY RECEIPT</span><span class="orig">✓ ORIGINAL</span></div>
+<div class="rc2-body"><div class="rc2-wm"><span class="glogo lg-wm"></span></div>
+<div class="rc2-top"><div class="rc2-date">📅 তারিখ<b>${fmtDate(r.date)}</b></div><div class="rc2-uid">ইউনিক রশিদ নং<b>${bn(rcCode(r))}</b></div></div>
+<div class="rc2-person"><span>নাম — ${out?'টাকা পেয়েছেন':'টাকা দিয়েছেন'}</span><b>${esc(r.name)}</b>${r.addr?`<small>📍 ঠিকানা: ${esc(r.addr)}</small>`:''}</div>
+<div class="rc2-chips"><div class="rc2-chip"><span>খাত</span><b>${esc(r.khaat)}</b></div><div class="rc2-chip"><span>${out?'প্রদানের মাধ্যম':'জমার মাধ্যম'}</span><b>${r.med==='bank'?'🏦 ব্যাংক':'💵 হাতে নগদ'}</b></div><div class="rc2-chip"><span>ধরন</span><b class="${out?'dr':'cr'}">${out?'❌ খরচ (Dr)':'✅ জমা (Cr)'}</b></div></div>
+<div class="rc2-amt"><div><div class="lbl">✦ মোট টাকা ✦</div><div class="words">কথায়: ${esc(bnWords(r.amt))} টাকা মাত্র</div></div><div class="big">${money(r.amt)}</div></div>
+<div class="rc2-perf"></div>
+<div class="rc2-bottom"><div class="rc2-qr"><img crossorigin="anonymous" src="${receiptQrURL(r)}" alt="রশিদ QR কোড"><div class="cap">📷 স্ক্যান করলেই<br>এই রশিদ দেখা যাবে</div></div><div class="rc2-mid"><div class="th">🤲 ধন্যবাদ<br>জাযাকাল্লাহু খাইরান</div><div class="vf">QR স্ক্যান করে সত্যতা যাচাই করুন<br>যাচাই নং: <b>${bn(rcCode(r))}</b></div><div class="rc2-sign">টাকা দাতার স্বাক্ষর</div></div><div class="rc2-sealwrap"><div class="rc2-seal"><span class="glogo lg-seal"></span><span>গাউছিয়া কমিটি</span><span>কাটাখালীকুল শাখা</span><span>✓ অফিসিয়াল সিল</span></div><div class="rc2-sign">গ্রহণকারীর স্বাক্ষর ও সিল</div></div></div>
+<div class="rc2-foot"><div class="fslo">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div>
 </div></div>
 <div class="rc-actions noprint"><button class="btn" onclick="window.print()">🖨️ প্রিন্ট / PDF (এক পেজ)</button><button class="btn share" onclick="shareReceipt('${r.id}')">📤 শেয়ার (JPG ছবি)</button></div>`;openM('rcModal');prepareReceiptJpg(r)}
 function checkQrHash(){const h=String(location.hash||'');
@@ -1257,14 +1574,15 @@ el.innerHTML=list.length?[...list].reverse().map(x=>`<div class="cl-item"><h3>${
 <script>
 function askDeclaration(){/* form puron public + admin, share link-eo hobe */if(!mName.value.trim()||!mMobile.value.trim()){toast('নাম ও মোবাইল দিন');return}
 if(mType.value==='probasi'&&!mCountry.value.trim()){toast('প্রবাসী হলে দেশের নাম লিখুন');return}
+if(mDob.value&&(!/^\d{4}-\d{2}-\d{2}$/.test(mDob.value)||mDob.value>today())){toast('জন্ম তারিখ সঠিকভাবে দিন');return}
 const dup=DB.members.find(x=>normMobile(x.mobile)===normMobile(mMobile.value)&&(x.name||'').trim().toLowerCase()===mName.value.trim().toLowerCase());
 if(dup){toast('এই নাম ও মোবাইলে আগেই সদস্য আছেন'+(dup.code?' — '+bn(dup.code):''));showID(dup.id);return}
 fileToData(mPhoto.files&&mPhoto.files[0],600).then(d=>{pendingPhoto=d||'';openM('declModal')})}
 let SUBMITTING_MEMBER=false;
 async function submitMember(){if(SUBMITTING_MEMBER)return;SUBMITTING_MEMBER=true;try{let no=0,code='';
 if(isAdmin()&&typeof nextNumber==='function'&&typeof isFbAdmin==='function'&&isFbAdmin()&&PRIVATE_LOADED){no=await nextNumber('member');if(no)code='GCK-'+String(no).padStart(4,'0')}
-const m={id:uid(),no,code,name:mName.value.trim().slice(0,100),father:mFather.value.trim().slice(0,100),mobile:normMobile(mMobile.value),email:mEmail.value.trim().slice(0,100),addr:mAddr.value.trim().slice(0,300),join:/^\d{4}-\d{2}-\d{2}$/.test(mJoin.value)?mJoin.value:today(),mtype:mType.value,expat:mType.value==='probasi',country:mType.value==='probasi'?mCountry.value.trim().slice(0,60):'',photo:pendingPhoto};
-DB.members.push(m);save();closeM('declModal');['mName','mFather','mMobile','mEmail','mAddr','mCountry'].forEach(i=>document.getElementById(i).value='');mType.value='bangladeshi';document.getElementById('mCountryWrap').style.display='none';mPhoto.value='';pendingPhoto='';renderAll();
+const m={id:uid(),no,code,name:mName.value.trim().slice(0,100),father:mFather.value.trim().slice(0,100),mobile:normMobile(mMobile.value),email:mEmail.value.trim().slice(0,100),addr:mAddr.value.trim().slice(0,300),join:/^\d{4}-\d{2}-\d{2}$/.test(mJoin.value)?mJoin.value:today(),dob:/^\d{4}-\d{2}-\d{2}$/.test(mDob.value)&&mDob.value<=today()?mDob.value:'',blood:validBlood(mBlood.value),mtype:mType.value,expat:mType.value==='probasi',country:mType.value==='probasi'?mCountry.value.trim().slice(0,60):'',photo:pendingPhoto};
+DB.members.push(m);save();closeM('declModal');['mName','mFather','mMobile','mEmail','mAddr','mCountry','mDob','mBlood'].forEach(i=>document.getElementById(i).value='');mType.value='bangladeshi';document.getElementById('mCountryWrap').style.display='none';mPhoto.value='';pendingPhoto='';renderAll();
 if(!isAdmin()){try{const q=JSON.parse(localStorage.getItem('gawsia_my_submitted')||'[]');q.push(m.id);localStorage.setItem('gawsia_my_submitted',JSON.stringify(q.slice(-20)))}catch(e){}sendPublicMember(m);toast('আপনার ফরম জমা হয়েছে — গাউছিয়া কমিটি বাংলাদেশে স্বাগতম!');showID(m.id)}
 else{toast('সদস্য তালিকায় জমা হয়েছে');go('members');showID(m.id)}}finally{SUBMITTING_MEMBER=false}}
 /* ===== Public form submission + recovery =====
@@ -1280,11 +1598,12 @@ function subState(){try{return JSON.parse(localStorage.getItem(SUBSTATEKEY)||'{}
 function saveSubState(x){try{localStorage.setItem(SUBSTATEKEY,JSON.stringify(x))}catch(e){}}
 function pubQueue(){try{const q=JSON.parse(localStorage.getItem(PUBQKEY)||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}}
 function savePubQueue(q){try{localStorage.setItem(PUBQKEY,JSON.stringify(q));return true}catch(e){return false}}
-function submissionEntry(m){const _t=memberType(m);const _c=_t==='probasi'?String(m.country||'').slice(0,60):(_t==='mohila'?MOHILA_MARK:'');const payload={id:m.id,no:0,code:'',name:String(m.name||'').slice(0,100),father:String(m.father||'').slice(0,100),mobile:normMobile(m.mobile),email:String(m.email||'').slice(0,100),addr:String(m.addr||'').slice(0,300),join:String(m.join||'').slice(0,20),expat:_t==='probasi',country:_c,submittedAt:m.submittedAt||Date.now()};
+function submissionEntry(m){const _t=memberType(m);const _c=_t==='probasi'?String(m.country||'').slice(0,60):(_t==='mohila'?MOHILA_MARK:'');const payload={id:m.id,no:0,code:'',name:String(m.name||'').slice(0,100),father:String(m.father||'').slice(0,100),mobile:normMobile(m.mobile),email:String(m.email||'').slice(0,100),addr:String(m.addr||'').slice(0,300),join:String(m.join||'').slice(0,20),dob:/^\d{4}-\d{2}-\d{2}$/.test(m.dob||'')?m.dob:'',blood:validBlood(m.blood),expat:_t==='probasi',country:_c,submittedAt:m.submittedAt||Date.now()};
  if(m.photo&&m.photo.length<=280000)payload.photo=m.photo;
- const pending={id:m.id,name:payload.name,mobile:payload.mobile,join:payload.join,expat:payload.expat,country:payload.country,submittedAt:payload.submittedAt,pending:true};/* mohila marker country-tei ache, pending list-eo dhoron dekhabe */
+ const pending={id:m.id,name:payload.name,mobile:payload.mobile,join:payload.join,dob:payload.dob,blood:payload.blood,expat:payload.expat,country:payload.country,submittedAt:payload.submittedAt,pending:true};/* mohila marker country-tei ache, pending list-eo dhoron dekhabe */
  if(payload.photo)pending.photo=payload.photo;
  return{payload,pending,mohila:_t==='mohila',attempts:0,queuedAt:Date.now()}}
+const stripDob=o=>{const c=Object.assign({},o);delete c.dob;delete c.blood;return c};/* purono Rules-e blood na thakle form atke thakbe na *//* purono Rules-e dob na thakle form atke thakbe na, dob chara joma hobe */
 function enqueueSubmission(entry){const q=pubQueue();const i=q.findIndex(x=>(x.payload||x).id===entry.payload.id);
  if(i>=0)q[i]=entry;else q.push(entry);
  if(!savePubQueue(q)){/* storage full: chobi bad diye holeo form-ta queue-te thakuk */
@@ -1300,10 +1619,10 @@ async function writePublicSubmission(entry){/* true = server confirm koreche (pe
  if(!entry.mohila&&!s.pending){try{const ex=(await FBDB.ref('gawsia_public_data/pendingMembers/'+id).once('value')).val();
    if(ex)s.pending=true;
    else{await FBDB.ref('gawsia_public_data/pendingMembers/'+id).set(entry.pending);s.pending=true}
-  }catch(e){try{await FBDB.ref('gawsia_public_data/pendingMembers/'+id).set(entry.pending);s.pending=true}
+  }catch(e){try{await FBDB.ref('gawsia_public_data/pendingMembers/'+id).set(stripDob(entry.pending));s.pending=true}
    catch(e2){s.pendingTries=(s.pendingTries||0)+1}}}
  if(!s.inbox){try{await FBDB.ref('gawsia_public/members/'+id).set(entry.payload);s.inbox=true}
-  catch(e){s.inboxTries=(s.inboxTries||0)+1}}
+  catch(e){try{await FBDB.ref('gawsia_public/members/'+id).set(stripDob(entry.payload));s.inbox=true}catch(e2){s.inboxTries=(s.inboxTries||0)+1}}}
  /* ek path server-e poucheche, onno path bar bar reject holeo form harabe na:
     pending hole admin pending theke, inbox hole full data theke merge korbe */
  if(entry.mohila){if(s.inbox)s.done=true}/* mohila form sudhu admin inbox confirm holei done, public pending-e jay na */
@@ -1345,6 +1664,9 @@ if(isAdmin()&&m.father)det.push('👤 পিতা: '+esc(m.father));
 if(isAdmin()&&m.addr)det.push('📍 '+esc(m.addr));
 if(isAdmin()&&m.email)det.push('✉️ '+esc(m.email));
 if(m.join)det.push('📅 যোগদান: '+esc(fmtDate(m.join)||bn(m.join)));
+if(isAdmin()&&m.dob)det.push('🎂 জন্ম তারিখ: '+esc(fmtDate(m.dob)||bn(m.dob)));
+if(validBlood(m.blood))det.push('🩸 রক্তের গ্রুপ: '+esc(m.blood));
+if(typeof isBirthdayOn==='function'&&isBirthdayOn(m)&&(isAdmin()||memberType(m)!=='mohila'))det.push('🎂 আজ শুভ জন্মদিন!');
 return `<div class="item mem-item">${avatar(m,m.name)}<div class="inf"><b>${esc(m.name)}</b>${!m.code?' <span class="chip pendchip">অপেক্ষমাণ</span>':''}<small>${esc(bn(m.code||'অপেক্ষমাণ'))}${m.mobile?' • 📱 '+esc(bn(m.mobile)):''}${' • '+esc(memberTypeLabel(m))}</small>${det.map(d=>`<small>${d}</small>`).join('')}</div><div class="mem-actions"><button class="icobtn" onclick="showID('${m.id}')">🪪 ID কার্ড</button><button class="icobtn editb adminonly" onclick="editMemberFn('${m.id}')">✏️ এডিট</button><button class="icobtn delb adminonly" onclick="delMember('${m.id}')">🗑️ ডিলিট</button></div></div>`}
 function sortedMembers(list){return [...list].sort((a,b)=>((Number(a.no)||999999)-(Number(b.no)||999999))||String(a.name||'').localeCompare(String(b.name||'')))}
 function renderMembers(){const q=normDigits(memSearch.value||'').trim().toLowerCase();const visible=isAdmin()?DB.members:DB.members.filter(m=>memberType(m)!=='mohila');/* public talika/search-e mohila sodosso dekhabe na */const list=sortedMembers(visible.filter(m=>!q||(m.name||'').toLowerCase().includes(q)||(m.code||'').toLowerCase().includes(q)||normDigits(m.mobile||'').includes(q)||memberTypeLabel(m).toLowerCase().includes(q)||String(m.country||'').toLowerCase().includes(q)));
@@ -1369,6 +1691,8 @@ document.getElementById('meCode').textContent='🪪 '+(m.code?bn(m.code):'অপ
 meName.value=m.name||'';meFather.value=m.father||'';meMobile.value=m.mobile||'';
 meEmail.value=m.email||'';meAddr.value=m.addr||'';
 meJoin.value=/^\d{4}-\d{2}-\d{2}$/.test(m.join||'')?m.join:today();
+meDob.value=/^\d{4}-\d{2}-\d{2}$/.test(m.dob||'')?m.dob:'';
+meBlood.value=validBlood(m.blood);
 meType.value=memberType(m);
 meCountry.value=memberType(m)==='probasi'?(m.country||''):'';
 document.getElementById('meCountryWrap').style.display=meType.value==='probasi'?'block':'none';
@@ -1382,6 +1706,7 @@ const m=DB.members.find(x=>x.id===EDIT_MEMBER);if(!m){closeM('memberEditModal');
 const name=meName.value.trim().slice(0,100),mobile=normMobile(meMobile.value);
 if(!name||!mobile){toast('নাম ও মোবাইল দিন');return}
 if(meType.value==='probasi'&&!meCountry.value.trim()){toast('প্রবাসী হলে দেশের নাম লিখুন');return}
+if(meDob.value&&meDob.value>today()){toast('জন্ম তারিখ সঠিকভাবে দিন');return}
 const dup=DB.members.find(x=>x.id!==m.id&&normMobile(x.mobile)===mobile&&(x.name||'').trim().toLowerCase()===name.toLowerCase());
 if(dup){toast('এই নাম ও মোবাইলে আগেই সদস্য আছেন'+(dup.code?' — '+bn(dup.code):''));return}
 SAVING_MEMBER_EDIT=true;try{
@@ -1390,6 +1715,7 @@ if(f){const d=await fileToData(f,600);if(d)photo=d}
 Object.assign(m,{name,father:meFather.value.trim().slice(0,100),mobile,
 email:meEmail.value.trim().slice(0,100),addr:meAddr.value.trim().slice(0,300),
 join:/^\d{4}-\d{2}-\d{2}$/.test(meJoin.value)?meJoin.value:(m.join||today()),
+dob:/^\d{4}-\d{2}-\d{2}$/.test(meDob.value)&&meDob.value<=today()?meDob.value:'',blood:validBlood(meBlood.value),
 mtype:meType.value,expat:meType.value==='probasi',
 country:meType.value==='probasi'?meCountry.value.trim().slice(0,60):'',
 photo,_editedAt:Date.now()});
@@ -1397,7 +1723,7 @@ delete m.pending;cleanupMemberInbox(m.id);EDIT_MEMBER=null;closeM('memberEditMod
 save();renderAll();toast('✅ সদস্যের তথ্য আপডেট হয়েছে');showID(m.id)
 }finally{SAVING_MEMBER_EDIT=false}}
 function ensureQrToken(m){if(m&&/^[a-f0-9]{32,64}$/i.test(String(m.qrToken||'')))return m.qrToken;let tok='';try{const a=new Uint8Array(16);crypto.getRandomValues(a);tok=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){tok='';for(let i=0;i<32;i++)tok+='0123456789abcdef'[Math.floor(Math.random()*16)]}if(m){m.qrToken=tok;if(DB.members&&DB.members.includes(m)){try{save()}catch(e){}}}return tok}
-function memberQrData(m){const payload={code:m.code,no:m.no,name:m.name,mobile:m.mobile||'',join:m.join||'',mtype:memberType(m),expat:memberType(m)==='probasi',country:memberType(m)==='probasi'?(m.country||''):'' ,tok:ensureQrToken(m)};
+function memberQrData(m){const payload={code:m.code,no:m.no,name:m.name,mobile:m.mobile||'',join:m.join||'',dob:m.dob||'',blood:validBlood(m.blood),mtype:memberType(m),expat:memberType(m)==='probasi',country:memberType(m)==='probasi'?(m.country||''):'' ,tok:ensureQrToken(m)};
 try{const b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 if(/^https?:$/.test(location.protocol))return location.origin+location.pathname+'?v='+APP_VERSION+'#idc='+b64}catch(e){}
 return m.code+' | '+m.name+' | '+(m.mobile||'')+' | '+(m.join||'')}
@@ -1426,6 +1752,8 @@ ${isAdmin()&&m.email?`<div class="r"><span>ইমেইল</span><b>${esc(m.emai
 ${isAdmin()&&m.addr?`<div class="r"><span>ঠিকানা</span><b>${esc(m.addr)}</b></div>`:''}
 <div class="r"><span>সদস্যের ধরন</span><b>${esc(memberTypeLabel(m))}</b></div>
 <div class="r"><span>যোগদান</span><b>${esc(fmtDate(m.join)||bn(m.join||'—'))}</b></div>
+${m.dob?`<div class="r"><span>জন্ম তারিখ</span><b>🎂 ${esc(fmtDate(m.dob)||bn(m.dob))}</b></div>`:''}
+${validBlood(m.blood)?`<div class="r"><span>রক্তের গ্রুপ</span><b>🩸 ${esc(m.blood)}</b></div>`:''}
 </div><div class="atm-qr"><img crossorigin="anonymous" src="${qrURL(m)}" alt="স্মার্ট ID QR কোড"></div></div>
 <div class="atm-backfoot"><span class="glogo lg-back"></span>📷 <b>QR কোড স্ক্যান করলেই এই সদস্যের স্মার্ট ID কার্ড খুলবে</b><br>সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।<br>এই কার্ডটি গাউছিয়া কমিটি বাংলাদেশ কাটাখালীকুল শাখার সম্পত্তি</div>
 </div></div>
@@ -1437,7 +1765,12 @@ let POSTING_BANNER=false;
 async function postBanner(){if(POSTING_BANNER||!requireAdmin())return;POSTING_BANNER=true;try{const f=bFile.files&&bFile.files[0];let img='';if(f){img=await fileToData(f,900)}
 if(!img){toast('ব্যানারের ছবি attach করুন');return}
 const b={id:uid(),img,kind:'upload',title:bTitle.value.trim()||'আপলোড করা ব্যানার',date:today()};DB.banners.push(b);DB.activeBanner=b.id;save();bFile.value=bTitle.value='';renderAll();toast('ব্যানার পোস্ট ও সেভ হয়েছে — সব ডিভাইসে দেখা যাবে')}finally{POSTING_BANNER=false}}
-function renderBanners(){fitShok();bannerList.innerHTML=DB.banners.length?[...DB.banners].reverse().map(b=>`<div class="item">${imgSrc(b.img)?`<img src="${esc(imgSrc(b.img))}" style="width:76px;height:48px;object-fit:cover;border-radius:8px;flex:none">`:'<div style="width:76px;height:48px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center;flex:none">🖼️</div>'}<div class="inf"><b>${esc(b.title||'ব্যানার')}</b><small>${fmtDate(b.date)} ${DB.activeBanner===b.id?'• <span class=chip>এখন Home-এ শো হচ্ছে</span>':''}</small></div>${(b.kind==='shok'||b.name)?`<button class="icobtn adminonly" onclick="editShokBanner('${b.id}')">✏️ এডিট করে আবার পোস্ট</button>`:''}<button class="icobtn adminonly" onclick="setActiveBanner('${b.id}')">🏠 Home-এ সেট</button><button class="icobtn" onclick="shareBanner('${b.id}')">📤 শেয়ার</button><button class="icobtn" onclick="dlBanner('${b.id}')" aria-label="ডাউনলোড">⬇️</button><button class="icobtn adminonly" onclick="delBanner('${b.id}')" aria-label="মুছুন">🗑️</button></div>`).join(''):`<div class="empty">কোনো ব্যানার সেভ নেই</div>`}
+function renderBanners(){fitShok();if(typeof renderBirthdaySection==='function')renderBirthdaySection();
+const _yr=today().slice(0,4);
+const _virtual=(typeof todayBirthdays==='function'&&DB.birthdayAuto!==false)?todayBirthdays(true).filter(m=>!DB.banners.some(b=>b.kind==='birthday'&&b.memberId===m.id&&String(b.date||'').slice(0,4)===_yr)):[];/* ajker auto banner Admin device-e save na holeo save list-e dekhabe */
+const _vhtml=_virtual.map(m=>`<div class="item"><div style="width:76px;height:48px;border-radius:8px;background:linear-gradient(135deg,#045c31,#0aa653);display:flex;align-items:center;justify-content:center;flex:none;font-size:24px">🎂</div><div class="inf"><b>🎂 শুভ জন্মদিন — ${esc(m.name)}</b><small>${fmtDate(today())} • <span class=chip>অটো পোস্ট — আজ Home-এ শো হচ্ছে</span></small></div><button class="icobtn adminonly" onclick="postBirthday('${m.id}')">🎂 পোস্ট করুন</button><button class="icobtn" onclick="shareBirthday('${m.id}')">📤 শেয়ার</button><button class="icobtn" onclick="downloadBirthday('${m.id}')" aria-label="ডাউনলোড">⬇️</button></div>`).join('');
+bannerList.innerHTML=(_vhtml||DB.banners.length)?_vhtml+[...DB.banners].reverse().map(b=>`<div class="item">${imgSrc(b.img)?`<img src="${esc(imgSrc(b.img))}" style="width:76px;height:48px;object-fit:cover;border-radius:8px;flex:none">`:'<div style="width:76px;height:48px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center;flex:none">🖼️</div>'}<div class="inf"><b>${esc(b.title||'ব্যানার')}</b><small>${fmtDate(b.date)} ${DB.activeBanner===b.id?'• <span class=chip>এখন Home-এ শো হচ্ছে</span>':''}${b.kind==='birthday'&&b.auto?' • <span class=chip>🎂 অটো জন্মদিন</span>':''}</small></div>${(b.kind==='shok')?`<button class="icobtn adminonly" onclick="editShokBanner('${b.id}')">✏️ এডিট করে আবার পোস্ট</button>`:''}${(b.kind==='festival')?`<button class="icobtn adminonly" onclick="editFestBanner('${b.id}')">✏️ এডিট করে আবার পোস্ট</button>`:''}<button class="icobtn adminonly" onclick="setActiveBanner('${b.id}')">🏠 Home-এ সেট</button><button class="icobtn" onclick="shareBanner('${b.id}')">📤 শেয়ার</button><button class="icobtn" onclick="dlBanner('${b.id}')" aria-label="ডাউনলোড">⬇️</button><button class="icobtn adminonly" onclick="delBanner('${b.id}')" aria-label="মুছুন">🗑️</button></div>`).join(''):`<div class="empty">কোনো ব্যানার সেভ নেই</div>`;
+if(typeof fitBirthday==='function')fitBirthday()}
 
 /* ===== NOTICE: public board, Admin publish/edit/delete, official pad ===== */
 let SAVING_NOTICE=false;
@@ -1653,6 +1986,429 @@ dlBanner(id)}
 catch(e){dlBanner(id)}}
 function dlBanner(id){const b=DB.banners.find(x=>x.id===id);if(!b||!imgSrc(b.img))return;const src=imgSrc(b.img);const a=document.createElement('a');a.href=src;a.download=src.startsWith('data:image/png')?'banner.png':'banner.jpg';a.target='_blank';a.click()}
 function delBanner(id){if(!requireAdmin())return;if(!confirm('এই সেভ করা ব্যানারটি মুছে ফেলবেন?'))return;DB.banners=DB.banners.filter(x=>x.id!==id);if(DB.activeBanner===id)DB.activeBanner=DB.banners.length?DB.banners[DB.banners.length-1].id:null;save();renderAll()}
+
+/* ===== SHUVO JONMODIN BANNER =====
+   Sodosso form/ID-te thaka jonmo tarikh (dob) onujayi, jonmodiner
+   din ID-r naam+chobi+dhoron diye banner auto Home-e post/show hobe,
+   save list-eo save thakbe, share/download kora jabe. Ekadhik jon
+   hole sobar banner por por dekhabe. Mohila sodosso public lock:
+   tader banner public auto post hobe na, sudhu Admin list-e dekhbe,
+   chaile nije post korte parbe. Admin auto bondho/chalu korte parbe,
+   age theke preview/post-o korte parbe. */
+let BDAY_PREVIEW_ID=null,BDAY_AUTO_SAVING=false;const BDAY_AUTO_TRIED={};
+function validDob(s){return /^\d{4}-\d{2}-\d{2}$/.test(String(s||''))&&!isNaN(new Date(s+'T00:00:00'))}
+function isBirthdayOn(m,dateStr){if(!m||!validDob(m.dob))return false;const t=dateStr||today();
+ if(m.dob.slice(5)===t.slice(5))return true;
+ /* 29 Feb jonmo hole leap year na thakle 28 Feb-e banner hobe */
+ const y=Number(t.slice(0,4)),leap=(y%4===0&&y%100!==0)||y%400===0;
+ return m.dob.slice(5)==='02-29'&&t.slice(5)==='02-28'&&!leap}
+function birthdayAge(m,dateStr){if(!validDob(m&&m.dob))return 0;return Number((dateStr||today()).slice(0,4))-Number(m.dob.slice(0,4))}
+function bnOrdinal(n){if(n===1)return '১ম';if(n===2)return '২য়';if(n===3)return '৩য়';if(n===4)return '৪র্থ';
+ if(n===6)return '৬ষ্ঠ';if(n<=10)return bn(n)+'ম';return bn(n)+'তম'}
+function fmtDobDay(dob){if(!validDob(dob))return '';const d=new Date(dob+'T00:00:00');
+ return d.toLocaleDateString('bn-BD',{day:'numeric',month:'long'})}
+function todayBirthdays(publicOnly){return sortedMembers((DB.members||[]).filter(m=>isBirthdayOn(m)&&(!publicOnly||isAdmin()||memberType(m)!=='mohila')))}
+function upcomingBirthdays(days){const now=new Date(today()+'T00:00:00');const out=[];
+ (DB.members||[]).forEach(m=>{if(!validDob(m.dob))return;if(!isAdmin()&&memberType(m)==='mohila')return;
+  let y=now.getFullYear();let d=new Date(y,Number(m.dob.slice(5,7))-1,Number(m.dob.slice(8,10)));
+  if(d<now){y++;d=new Date(y,Number(m.dob.slice(5,7))-1,Number(m.dob.slice(8,10)))}
+  const diff=Math.round((d-now)/86400000);if(diff<=(days||60))out.push({m,diff,date:y+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})});
+ return out.sort((a,b)=>a.diff-b.diff||String(a.m.name||'').localeCompare(String(b.m.name||'')))}
+function birthdayBannerHTML(m){const ph=imgSrc(m.photo);const age=birthdayAge(m);
+ const meta=[memberTypeLabel(m),m.code?bn(m.code):'',fmtDobDay(m.dob)?'🎂 '+fmtDobDay(m.dob):'',age>0?bnOrdinal(age)+' জন্মদিন':''].filter(Boolean).join(' • ');
+ const nameLen=[...(m.name||'')].length;const nameFs=nameLen<=16?'3.1':nameLen<=24?'2.55':nameLen<=32?'2.15':'1.85';
+ return `<div class="bday-banner" data-bday="${esc(m.id)}"><div class="bday-confetti"></div>
+<div class="bday-balloon b1">🎈</div><div class="bday-balloon b2">🎈</div>
+<div class="bday-top"><span class="glogo bday-logo" role="img" aria-label="গাউছিয়া কমিটি বাংলাদেশ লোগো"></span>
+<div><div class="bday-org">গাউছিয়া কমিটি বাংলাদেশ</div><span class="bday-branch">কাটাখালীকুল শাখা</span></div></div>
+<div class="bday-main"><div class="bday-photo">${ph?`<img src="${esc(ph)}" alt="${esc(m.name)}">`:esc((m.name||'?').trim().charAt(0)||'?')}</div>
+<div class="bday-text"><div class="bday-title">🎉 শুভ জন্মদিন 🎂</div>
+<div class="bday-name" style="font-size:${nameFs}em">${esc(m.name)}</div>
+<span class="bday-meta">${esc(meta)}</span>
+<div class="bday-dua">🤲 আল্লাহ তায়ালা আপনার হায়াতে বরকত দান করুন, সুস্থ ও সুন্দর জীবন দান করুন এবং দ্বীন ও মানবসেবায় কবুল করুন। আমিন।</div>
+</div></div>
+<div class="bday-foot">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div>`}
+function fitBirthday(){document.querySelectorAll('.bday-banner').forEach(b=>{if(b.clientWidth)b.style.fontSize=(b.clientWidth/50)+'px'})}
+window.addEventListener('resize',fitBirthday);
+
+function renderHomeBirthday(){const el=document.getElementById('homeBirthday');if(!el)return;
+ const list=(DB.birthdayAuto===false)?[]:todayBirthdays(true);
+ if(!list.length){el.style.display='none';el.innerHTML='';return}
+ el.style.display='';
+ el.innerHTML=`<div class="bday-home-label">🎂 আজ শুভ জন্মদিন${list.length>1?' — '+bn(list.length)+' জনের':''}</div>`+
+  list.map(m=>birthdayBannerHTML(m)+`<div class="bday-home-actions"><button class="btn share" onclick="shareBirthday('${m.id}')">📤 শেয়ার (JPG)</button><button class="btn alt" onclick="downloadBirthday('${m.id}')">⬇️ ডাউনলোড (JPG)</button></div>`).join('');
+ fitBirthday()}
+function birthdayMember(id){const m=(DB.members||[]).find(x=>x.id===id);if(!m)return null;
+ if(memberType(m)==='mohila'&&!isAdmin())return null;/* mohila lock */
+ return m}
+function previewBirthday(id){if(!birthdayMember(id))return;BDAY_PREVIEW_ID=id;renderBirthdaySection();
+ const pv=document.getElementById('bdayPreview');if(pv)pv.scrollIntoView({behavior:'smooth',block:'center'})}
+function setBirthdayAuto(on){if(!requireAdmin())return;DB.birthdayAuto=!!on;save();renderAll();
+ toast(on?'🎂 অটো জন্মদিন ব্যানার চালু হয়েছে':'🎂 অটো জন্মদিন ব্যানার বন্ধ হয়েছে')}
+function renderBirthdaySection(){const todayEl=document.getElementById('bdayToday');if(!todayEl)return;
+ const tog=document.getElementById('bdayAutoToggle');if(tog)tog.checked=DB.birthdayAuto!==false;
+ const todays=todayBirthdays(true);
+ todayEl.innerHTML=(DB.birthdayAuto===false?`<p class="note">⏸️ অটো জন্মদিন ব্যানার এখন বন্ধ আছে — Admin চালু করলে জন্মদিনের দিন নিজে নিজে Home-এ পোস্ট হবে।</p>`:'')+
+  (todays.length?`<h4 style="margin:10px 0 2px;color:var(--gd)">🎂 আজ যাদের জন্মদিন (${bn(todays.length)} জন)</h4>`+
+   todays.map(m=>`<button class="bday-today-item" onclick="previewBirthday('${m.id}')">${avatar(m,m.name)}<span style="flex:1;min-width:0"><b>${esc(m.name)}</b><small>${esc(memberTypeLabel(m))}${m.code?' • '+esc(bn(m.code)):''}${memberType(m)==='mohila'?' • 🔐 মহিলা সদস্য — public অটো পোস্ট হবে না, চাইলে Admin পোস্ট করুন':DB.birthdayAuto!==false?' • ✅ আজ Home-এ অটো পোস্ট হয়েছে':''}</small></span><span>🎂</span></button>`).join('')
+  :`<p class="note">আজ কারো জন্মদিন নেই। সদস্য ফরমে জন্ম তারিখ দেওয়া থাকলে জন্মদিনের দিন ব্যানার অটো পোস্ট হবে।</p>`);
+ const sel=document.getElementById('bdayMemberSel');
+ if(sel&&isAdmin()){const cur=BDAY_PREVIEW_ID||sel.value;
+  sel.innerHTML=sortedMembers(DB.members||[]).map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.code?' ('+esc(bn(m.code))+')':''} — ${validDob(m.dob)?'🎂 '+esc(fmtDate(m.dob)||bn(m.dob)):'জন্ম তারিখ নেই'}</option>`).join('')||'<option value="">কোনো সদস্য নেই</option>';
+  if(cur&&[...sel.options].some(o=>o.value===cur))sel.value=cur}
+ let pm=BDAY_PREVIEW_ID?birthdayMember(BDAY_PREVIEW_ID):null;
+ if(!pm)pm=todays[0]||(isAdmin()?((upcomingBirthdays(365)[0]||{}).m||sortedMembers(DB.members||[])[0]||null):null);
+ const pv=document.getElementById('bdayPreview'),ac=document.getElementById('bdayActions');
+ if(pm){BDAY_PREVIEW_ID=pm.id;if(sel&&isAdmin())sel.value=pm.id;
+  pv.innerHTML=birthdayBannerHTML(pm)+(validDob(pm.dob)?'':`<p class="note">⚠️ এই সদস্যের জন্ম তারিখ দেওয়া নেই — Admin এডিট করে জন্ম তারিখ বসালে ওই দিন অটো ব্যানার হবে। এখন চাইলে নিজে পোস্ট করা যাবে।</p>`);
+  ac.innerHTML=`<button class="btn bday-post adminonly" onclick="postBirthday('${pm.id}')">🎂 এই ব্যানার পোস্ট করুন (Home + সেভ)</button>
+<button class="btn share" onclick="shareBirthday('${pm.id}')">📤 Share JPG</button>
+<button class="btn alt" onclick="downloadBirthday('${pm.id}')">⬇️ Download JPG</button>`}
+ else{pv.innerHTML='';ac.innerHTML=''}
+ const up=document.getElementById('bdayUpcoming');
+ if(up){const list=upcomingBirthdays(60).filter(x=>x.diff>0);
+  up.innerHTML=list.length?list.map(x=>`<button class="bday-up-item" onclick="previewBirthday('${x.m.id}')">${avatar(x.m,x.m.name)}<span style="flex:1;min-width:0"><b>${esc(x.m.name)}</b><small>🎂 ${esc(fmtDobDay(x.m.dob))} • ${x.diff===1?'আগামীকাল':bn(x.diff)+' দিন পর'}${birthdayAge(x.m,x.date)>0?' • '+bnOrdinal(birthdayAge(x.m,x.date))+' জন্মদিন':''}${memberType(x.m)==='mohila'?' • 🔐 মহিলা সদস্য':''}</small></span><span>›</span></button>`).join('')
+  :`<p class="note">আগামী ৬০ দিনে কারো জন্মদিন নেই${(DB.members||[]).some(m=>validDob(m.dob))?'':' — সদস্যদের জন্ম তারিখ এখনো দেওয়া হয়নি'}।</p>`}
+ fitBirthday()}
+
+async function makeBirthdayCanvas(m,targetW){if(typeof html2canvas==='undefined')throw new Error('lib');
+ const wrap=document.createElement('div');
+ wrap.style.cssText='position:fixed;left:-10000px;top:0;width:900px;z-index:-1';
+ wrap.innerHTML=birthdayBannerHTML(m);document.body.appendChild(wrap);
+ try{const box=wrap.querySelector('.bday-banner');box.style.fontSize=(900/50)+'px';
+  await Promise.all([...box.querySelectorAll('img')].map(im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(res=>{im.onload=im.onerror=res;setTimeout(res,3500)})));
+  return await html2canvas(box,{scale:Math.max(1,(targetW||1400)/900),useCORS:true,backgroundColor:'#045c31'})}
+ finally{wrap.remove()}}
+async function makeBirthdayJpgBlob(m){const c=await makeBirthdayCanvas(m,1400);
+ const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));
+ if(!blob)throw new Error('jpg failed');return blob}
+function showBirthdayJpgFallback(m,blob){const url=URL.createObjectURL(blob);
+ bdayImgSheet.innerHTML=`<button class="x" onclick="closeM('bdayImgModal')">✕</button>
+<h3>📤 শুভ জন্মদিন ব্যানারের JPG ছবি</h3>
+<img src="${url}" alt="শুভ জন্মদিন ব্যানার: ${esc(m.name)}" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)">
+<button class="btn" onclick="shareBirthday('${m.id}')">📤 আবার শেয়ার চেষ্টা করুন</button>
+<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="${url}" download="shuvo-jonmodin-banner.jpg">⬇️ ছবি সেভ করুন (JPG)</a>`;
+ openM('bdayImgModal')}
+async function shareBirthday(id){const m=birthdayMember(id);if(!m)return;
+ if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+ try{toast('JPG ছবি তৈরি হচ্ছে…');const blob=await makeBirthdayJpgBlob(m);
+  const file=new File([blob],'shuvo-jonmodin-banner.jpg',{type:'image/jpeg'});
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+   try{await navigator.share({files:[file],title:'🎂 শুভ জন্মদিন — '+m.name});closeM('bdayImgModal');return}
+   catch(e){if(e&&e.name==='AbortError')return}}
+  showBirthdayJpgFallback(m,blob)}
+ catch(e){if(e&&e.name==='AbortError')return;toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+async function downloadBirthday(id){const m=birthdayMember(id);if(!m)return;
+ if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+ try{const blob=await makeBirthdayJpgBlob(m);const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='shuvo-jonmodin-banner.jpg';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);toast('শুভ জন্মদিন ব্যানার ডাউনলোড হয়েছে')}
+ catch(e){toast('ডাউনলোড হয়নি — আবার চেষ্টা করুন')}}
+let POSTING_BDAY=false;
+async function postBirthday(id,auto){if(POSTING_BDAY)return false;
+ if(!auto&&!requireAdmin())return false;if(auto&&!isAdmin())return false;
+ const m=(DB.members||[]).find(x=>x.id===id);if(!m)return false;
+ if(typeof html2canvas==='undefined'){if(!auto)toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return false}
+ POSTING_BDAY=true;
+ try{const c=await makeBirthdayCanvas(m,1200);let img=c.toDataURL('image/jpeg',.85);
+  if(img.length>460000)img=c.toDataURL('image/jpeg',.68);
+  if(img.length>460000){const c2=document.createElement('canvas');c2.width=1000;c2.height=563;
+   c2.getContext('2d').drawImage(c,0,0,1000,563);img=c2.toDataURL('image/jpeg',.72)}
+  const yr=today().slice(0,4),bid='bday-'+m.id+'-'+yr;
+  const title='🎂 শুভ জন্মদিন — '+m.name;
+  let b=DB.banners.find(x=>x.id===bid);
+  if(b)Object.assign(b,{img,kind:'birthday',memberId:m.id,name:m.name,dob:m.dob||'',title,date:today(),auto:!!auto||!!b.auto});
+  else{b={id:bid,img,kind:'birthday',memberId:m.id,name:m.name,dob:m.dob||'',title,date:today(),auto:!!auto};DB.banners.push(b)}
+  if(!auto)DB.activeBanner=b.id;/* auto hole Home-e ajker dynamic banner dekhabe, porer din purono banner atke thakbe na */
+  save();renderAll();
+  if(!auto){toast('🎂 শুভ জন্মদিন ব্যানার পোস্ট ও সেভ হয়েছে — Home-এ সব ডিভাইসে দেখা যাবে');go('home')}
+  return true}
+ catch(e){if(!auto)toast('ব্যানার পোস্ট হয়নি — আবার চেষ্টা করুন');return false}
+ finally{POSTING_BDAY=false}}
+async function ensureBirthdayAutoSave(){/* Admin device khulle ajker auto banner save list-e permanent save + sync hobe (bochore ekbar, member proti) */
+ if(BDAY_AUTO_SAVING||!isAdmin()||DB.birthdayAuto===false)return;
+ if(typeof html2canvas==='undefined')return;
+ const yr=today().slice(0,4);
+ const missing=todayBirthdays(true).filter(m=>memberType(m)!=='mohila'&&!BDAY_AUTO_TRIED[m.id+'-'+yr]&&!DB.banners.some(b=>b.kind==='birthday'&&b.memberId===m.id&&String(b.date||'').slice(0,4)===yr));
+ if(!missing.length)return;
+ BDAY_AUTO_SAVING=true;
+ try{for(const m of missing){BDAY_AUTO_TRIED[m.id+'-'+yr]=1;await postBirthday(m.id,true)}}
+ finally{BDAY_AUTO_SAVING=false}}
+
+</script>
+<script>
+/* ===== PROGRAM CALENDAR: Admin date dile Home-e countdown banner auto ===== */
+let EDIT_PROGRAM=null,PG_PHOTO='';
+function progList(){return [...(DB.programs||[])].filter(p=>p&&p.title&&/^\d{4}-\d{2}-\d{2}$/.test(p.date||''))}
+function progWhen(p){return new Date(p.date+'T'+(/^\d{2}:\d{2}$/.test(p.time||'')?p.time:'23:59')+':00')}
+function upcomingPrograms(){const t=today();return progList().filter(p=>p.date>=t).sort((a,b)=>progWhen(a)-progWhen(b))}
+function nextProgram(){return upcomingPrograms()[0]||null}
+function fmtProgTime(p){if(!/^\d{2}:\d{2}$/.test(p.time||''))return'';let[h,m]=p.time.split(':').map(Number);
+ const ap=h<12?'সকাল':h<16?'দুপুর':h<19?'বিকাল':'রাত';let h12=h%12||12;return ap+' '+bn(h12)+':'+bn(String(m).padStart(2,'0'))+'টা'}
+function progDayLabel(p){const d=Math.round((new Date(p.date+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000);
+ return d<=0?'🎉 আজই প্রোগ্রাম':d===1?'আগামীকাল':bn(d)+' দিন পর'}
+function renderHomeProgram(){const el=document.getElementById('homeProgram');if(!el)return;const p=nextProgram();
+ if(!p){el.style.display='none';el.innerHTML='';return}
+ el.style.display='';
+ el.innerHTML=`<div class="prog-home" onclick="go('program')"><div class="ph-top"><span class="ph-tag">📅 আসন্ন প্রোগ্রাম</span><span class="ph-tag">${esc(progDayLabel(p))}</span></div>
+<h3>${esc(p.title)}</h3><div class="ph-meta">🗓️ ${fmtDate(p.date)}${p.time?' • 🕐 '+esc(fmtProgTime(p)):''}${p.place?'<br>📍 '+esc(p.place):''}</div>
+<div class="prog-count" id="progCount"></div></div>`;
+ tickProgramCount()}
+function tickProgramCount(){const box=document.getElementById('progCount');if(!box)return;const p=nextProgram();if(!p)return;
+ let diff=progWhen(p)-new Date();if(diff<0)diff=0;
+ const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;
+ box.innerHTML=[[d,'দিন'],[h,'ঘণ্টা'],[m,'মিনিট'],[sec,'সেকেন্ড']].map(x=>`<div class="pc"><b>${bn(String(x[0]).padStart(2,'0'))}</b><span>${x[1]}</span></div>`).join('')}
+setInterval(tickProgramCount,1000);
+</script>
+<script>
+function openProgramForm(){if(!requireAdmin())return;go('program');
+ const c=document.getElementById('pgFormCard');if(c)c.classList.add('open');
+ if(!EDIT_PROGRAM){pgDate.value=today()}
+ setTimeout(()=>{if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+function closeProgramForm(){EDIT_PROGRAM=null;PG_PHOTO='';
+ ['pgTitle','pgTime','pgPlace','pgDesc'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+ pgDate.value=today();pgPhoto.value='';pgPreview.style.display='none';pgPreview.removeAttribute('src');
+ pgFormTitle.textContent='📅 নতুন প্রোগ্রাম';pgSaveBtn.textContent='📅 প্রোগ্রাম পোস্ট করুন';
+ const c=document.getElementById('pgFormCard');if(c)c.classList.remove('open')}
+document.addEventListener('change',async e=>{if(e.target&&e.target.id==='pgPhoto'){
+ const f=e.target.files&&e.target.files[0];if(!f)return;PG_PHOTO=await fileToData(f,900);
+ if(PG_PHOTO){pgPreview.src=PG_PHOTO;pgPreview.style.display='block'}else toast('ছবিটি পড়া যায়নি — অন্য ছবি দিন')}});
+let SAVING_PROGRAM=false;
+async function saveProgram(){if(SAVING_PROGRAM||!requireAdmin())return;
+ const title=pgTitle.value.trim(),date=pgDate.value;
+ if(!title||!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast('প্রোগ্রামের নাম ও তারিখ দিন');return}
+ SAVING_PROGRAM=true;pgSaveBtn.disabled=true;
+ try{if(!PG_PHOTO&&pgPhoto.files&&pgPhoto.files[0])PG_PHOTO=await fileToData(pgPhoto.files[0],900);
+  if(!Array.isArray(DB.programs))DB.programs=[];
+  const rec={title,date,time:/^\d{2}:\d{2}$/.test(pgTime.value)?pgTime.value:'',place:pgPlace.value.trim(),
+   desc:pgDesc.value.trim(),photo:PG_PHOTO||''};
+  if(EDIT_PROGRAM){const p=DB.programs.find(x=>x.id===EDIT_PROGRAM);if(p)Object.assign(p,rec)}
+  else DB.programs.push(Object.assign({id:uid()},rec));
+  save();closeProgramForm();renderAll();
+  toast('📅 প্রোগ্রাম পোস্ট হয়েছে — Home-এ কাউন্টডাউন দেখাবে, সব ডিভাইসে যাবে')}
+ finally{SAVING_PROGRAM=false;pgSaveBtn.disabled=false}}
+function editProgram(id){if(!requireAdmin())return;const p=(DB.programs||[]).find(x=>x.id===id);if(!p)return;
+ EDIT_PROGRAM=id;PG_PHOTO=p.photo||'';pgTitle.value=p.title||'';pgDate.value=p.date||today();
+ pgTime.value=p.time||'';pgPlace.value=p.place||'';pgDesc.value=p.desc||'';pgPhoto.value='';
+ if(imgSrc(PG_PHOTO)){pgPreview.src=imgSrc(PG_PHOTO);pgPreview.style.display='block'}else pgPreview.style.display='none';
+ pgFormTitle.textContent='✏️ প্রোগ্রাম এডিট করুন';pgSaveBtn.textContent='💾 এডিট সেভ করুন';openProgramForm()}
+function delProgram(id){if(!requireAdmin())return;const p=(DB.programs||[]).find(x=>x.id===id);if(!p)return;
+ if(!confirm('এই প্রোগ্রামটি মুছে ফেলবেন?\n'+p.title))return;
+ DB.programs=DB.programs.filter(x=>x.id!==id);save();renderAll();toast('প্রোগ্রাম মুছে গেছে')}
+async function shareProgram(id){const p=(DB.programs||[]).find(x=>x.id===id);if(!p)return;
+ const text='📅 '+p.title+'\n🗓️ '+fmtDate(p.date).replace(/<[^>]+>/g,'')+(p.time?' • '+fmtProgTime(p):'')+
+  (p.place?'\n📍 '+p.place:'')+(p.desc?'\n'+p.desc:'')+'\n— গাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখা';
+ try{if(navigator.share){await navigator.share({title:p.title,text});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);toast('📋 প্রোগ্রামের লেখা কপি হয়েছে — যেখানে খুশি পেস্ট করুন')}
+ catch(e){toast(text)}}
+</script>
+<script>
+function progCard(p,past){const dt=new Date(p.date+'T00:00:00');
+ const mon=dt.toLocaleDateString('bn-BD',{month:'short'});
+ return `<div class="prog-card${p.date===today()?' today':''}"><div class="pg-head">
+<div class="prog-date"><b>${bn(dt.getDate())}</b><span>${esc(mon)} ${bn(dt.getFullYear())}</span></div>
+<div style="flex:1;min-width:0"><h3>${esc(p.title)}</h3>
+<div class="pg-meta">🗓️ ${fmtDate(p.date)}${p.time?' • 🕐 '+esc(fmtProgTime(p)):''}${past?'':' • <span class="chip">'+esc(progDayLabel(p))+'</span>'}${p.place?'<br>📍 '+esc(p.place):''}</div></div></div>
+${p.desc?`<div class="pg-desc">${esc(p.desc)}</div>`:''}
+${imgSrc(p.photo)?`<img class="pg-pic" src="${esc(imgSrc(p.photo))}" alt="${esc(p.title)}">`:''}
+<div class="pg-actions"><button class="icobtn" onclick="shareProgram('${p.id}')">📤 শেয়ার করুন</button>
+<button class="icobtn adminonly" onclick="editProgram('${p.id}')">✏️ এডিট</button>
+<button class="icobtn adminonly" onclick="delProgram('${p.id}')">🗑️ মুছুন</button></div></div>`}
+function renderPrograms(){const el=document.getElementById('programList');if(!el)return;
+ const up=upcomingPrograms();
+ const past=progList().filter(p=>p.date<today()).sort((a,b)=>progWhen(b)-progWhen(a));
+ el.innerHTML=(up.length?`<h3 style="margin:4px 0 10px;color:var(--gd)">📅 আসন্ন প্রোগ্রাম (${bn(up.length)}টি)</h3>`+up.map(p=>progCard(p,false)).join('')
+  :`<div class="empty">আসন্ন কোনো প্রোগ্রাম নেই${isAdmin()?' — উপরের বাটনে নতুন প্রোগ্রাম যোগ করুন':''}</div>`)
+ +(past.length?`<h3 style="margin:16px 0 10px;color:var(--mut)">🕘 আগের প্রোগ্রাম</h3>`+past.map(p=>progCard(p,true)).join(''):'');
+ renderHomeProgram()}
+</script>
+<script>
+/* ===== FESTIVAL BANNER: Eid / Ramadan / Milad template ===== */
+const FESTS={
+ eidfitr:{label:'ঈদুল ফিতর',icon:'🌙',cls:'',heading:'ঈদ মোবারক',sub:'পবিত্র ঈদুল ফিতর',
+  msg:'আল্লাহ তায়ালা আমাদের সিয়াম, সালাত ও সকল ইবাদত কবুল করুন। ঈদের আনন্দ সবার জীবনে বয়ে আনুক শান্তি ও কল্যাণ।'},
+ eidadha:{label:'ঈদুল আযহা',icon:'🐄',cls:'',heading:'ঈদ মোবারক',sub:'পবিত্র ঈদুল আযহা',
+  msg:'কুরবানির ত্যাগের শিক্ষা আমাদের জীবনে প্রতিফলিত হোক। আল্লাহ তায়ালা সবার কুরবানি ও ইবাদত কবুল করুন।'},
+ ramadan:{label:'মাহে রমজান',icon:'🕌',cls:'ramadan',heading:'মাহে রমজান মোবারক',sub:'পবিত্র রমজান মাস',
+  msg:'রহমত, মাগফিরাত ও নাজাতের মাসে আল্লাহ তায়ালা আমাদের সিয়াম ও ইবাদত কবুল করুন।'},
+ milad:{label:'ঈদে মিলাদুন্নবী (ﷺ)',icon:'💚',cls:'milad',heading:'ঈদে মিলাদুন্নবী মোবারক',sub:'১২ রবিউল আউয়াল',
+  msg:'প্রিয় নবী হযরত মুহাম্মদ (ﷺ)-এর আগমনের এই বরকতময় দিনে তাঁর প্রতি অসংখ্য দরুদ ও সালাম।'}};
+let FEST_PHOTO='',FEST_TOUCHED=false;
+function festVal(id){const e=document.getElementById(id);return e?e.value.trim():''}
+function festData(){const type=(document.getElementById('festType')||{}).value||'eidfitr';
+ const d=FESTS[type]||FESTS.eidfitr;
+ return{type,icon:d.icon,cls:d.cls,label:d.label,
+  heading:festVal('festHeading')||d.heading,sub:festVal('festSub')||d.sub,
+  msg:festVal('festMsg')||d.msg,photo:FEST_PHOTO}}
+function festBannerHTML(f){const ph=imgSrc(f.photo);
+ const len=[...f.heading].length,fs=len<=18?'4.4':len<=28?'3.6':len<=40?'3':'2.5';
+ return `<div class="fest-banner ${f.cls}"><div class="fest-stars"></div>
+<div class="fest-moon">🌙</div><div class="fest-mosque">🕌</div>
+<div class="fest-top"><span class="glogo fest-logo" role="img" aria-label="গাউছিয়া কমিটি বাংলাদেশ লোগো"></span>
+<div><div class="fest-org">গাউছিয়া কমিটি বাংলাদেশ</div><span class="fest-branch">কাটাখালীকুল শাখা</span></div></div>
+<div class="fest-main"><div class="fest-photo">${ph?`<img src="${esc(ph)}" alt="">`:f.icon}</div>
+<div class="fest-text"><span class="fest-sub">${esc(f.sub)}</span>
+<div class="fest-heading" style="font-size:${fs}em">${esc(f.heading)}</div>
+<div class="fest-msg">${esc(f.msg)}</div></div></div>
+<div class="fest-foot">সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।</div></div>`}
+function fitFest(){document.querySelectorAll('.fest-banner').forEach(b=>{if(b.clientWidth)b.style.fontSize=(b.clientWidth/50)+'px'})}
+window.addEventListener('resize',fitFest);
+function updateFest(){const pv=document.getElementById('festPreview');if(!pv)return;
+ pv.innerHTML=festBannerHTML(festData());fitFest()}
+function onFestType(){const d=FESTS[festType.value]||FESTS.eidfitr;
+ festHeading.value=d.heading;festSub.value=d.sub;festMsg.value=d.msg;updateFest()}
+</script>
+<script>
+function openFestForm(){if(!requireAdmin())return;go('banner');
+ const c=document.getElementById('festFormCard');if(c)c.classList.add('open');
+ if(!festHeading.value)onFestType();else updateFest();
+ setTimeout(()=>{if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+function closeFestForm(){const c=document.getElementById('festFormCard');if(c)c.classList.remove('open')}
+async function onFestPhoto(input){const f=input.files&&input.files[0];if(!f)return;
+ FEST_PHOTO=await fileToData(f,600);
+ if(!FEST_PHOTO){toast('ছবিটি পড়া যায়নি — অন্য ছবি দিন');return}
+ festPhotoClear.style.display='';updateFest()}
+function clearFestPhoto(){FEST_PHOTO='';festPhoto.value='';festPhotoClear.style.display='none';updateFest()}
+function editFestBanner(id){if(!requireAdmin())return;const b=(DB.banners||[]).find(x=>x.id===id);if(!b)return;
+ festType.value=FESTS[b.festType]?b.festType:'eidfitr';
+ festHeading.value=b.heading||'';festSub.value=b.sub||'';festMsg.value=b.msg||'';
+ FEST_PHOTO=b.photo||'';festPhoto.value='';festPhotoClear.style.display=FEST_PHOTO?'':'none';
+ openFestForm();toast('✏️ বদলে পোস্ট করুন — নতুন ব্যানার সেভ হবে, আগেরটাও থাকবে')}
+async function makeFestCanvas(targetW){if(typeof html2canvas==='undefined')throw new Error('lib');
+ const wrap=document.createElement('div');
+ wrap.style.cssText='position:fixed;left:-10000px;top:0;width:900px;z-index:-1';
+ wrap.innerHTML=festBannerHTML(festData());document.body.appendChild(wrap);
+ try{const box=wrap.querySelector('.fest-banner');box.style.fontSize=(900/50)+'px';
+  await Promise.all([...box.querySelectorAll('img')].map(im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(res=>{im.onload=im.onerror=res;setTimeout(res,3500)})));
+  return await html2canvas(box,{scale:Math.max(1,(targetW||1400)/900),useCORS:true,backgroundColor:'#045c31'})}
+ finally{wrap.remove()}}
+async function makeFestJpgBlob(){const c=await makeFestCanvas(1400);
+ const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));
+ if(!blob)throw new Error('jpg failed');return blob}
+function showFestJpgFallback(blob){const url=URL.createObjectURL(blob);const f=festData();
+ festImgSheet.innerHTML=`<button class="x" onclick="closeM('festImgModal')">✕</button>
+<h3>📤 ${esc(f.label)} ব্যানারের JPG ছবি</h3>
+<img src="${url}" alt="${esc(f.heading)}" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)">
+<button class="btn" onclick="shareFest()">📤 আবার শেয়ার চেষ্টা করুন</button>
+<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="${url}" download="festival-banner.jpg">⬇️ ছবি সেভ করুন (JPG)</a>`;
+ openM('festImgModal')}
+async function shareFest(){if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+ try{toast('JPG ছবি তৈরি হচ্ছে…');const blob=await makeFestJpgBlob();const f=festData();
+  const file=new File([blob],'festival-banner.jpg',{type:'image/jpeg'});
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+   try{await navigator.share({files:[file],title:f.heading+' — '+f.label});closeM('festImgModal');return}
+   catch(e){if(e&&e.name==='AbortError')return}}
+  showFestJpgFallback(blob)}
+ catch(e){if(e&&e.name==='AbortError')return;toast('JPG ছবি তৈরি হয়নি — আবার চেষ্টা করুন')}}
+async function downloadFest(){if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+ try{const blob=await makeFestJpgBlob();const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='festival-banner.jpg';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);toast('ব্যানার ডাউনলোড হয়েছে')}
+ catch(e){toast('ডাউনলোড হয়নি — আবার চেষ্টা করুন')}}
+let POSTING_FEST=false;
+async function postFest(){if(POSTING_FEST||!requireAdmin())return;
+ if(typeof html2canvas==='undefined'){toast('লাইব্রেরি লোড হয়নি — ইন্টারনেট চেক করুন');return}
+ POSTING_FEST=true;festPostBtn.disabled=true;
+ try{const f=festData();const c=await makeFestCanvas(1200);
+  let img=c.toDataURL('image/jpeg',.85);
+  if(img.length>460000)img=c.toDataURL('image/jpeg',.68);
+  if(img.length>460000){const c2=document.createElement('canvas');c2.width=1000;c2.height=563;
+   c2.getContext('2d').drawImage(c,0,0,1000,563);img=c2.toDataURL('image/jpeg',.72)}
+  const b={id:uid(),img,kind:'festival',festType:f.type,heading:f.heading,sub:f.sub,msg:f.msg,
+   photo:f.photo||'',title:f.icon+' '+f.heading+' — '+f.label,date:today()};
+  DB.banners.push(b);DB.activeBanner=b.id;save();renderAll();closeFestForm();
+  toast('🌙 ব্যানার পোস্ট ও সেভ হয়েছে — Home-এ সব ডিভাইসে দেখা যাবে');go('home')}
+ catch(e){toast('ব্যানার পোস্ট হয়নি — আবার চেষ্টা করুন')}
+ finally{POSTING_FEST=false;festPostBtn.disabled=false}}
+</script>
+<script>
+/* ===== GALLERY: Admin album-e chobi upload, public grid + boro dekha/share/download ===== */
+let GAL_ALBUM='',GAL_CUR=null;
+function galPhotos(){return [...(DB.gallery||[])].filter(g=>g&&imgSrc(g.img))
+ .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Number(b._ts)||0)-(Number(a._ts)||0))}
+function galAlbums(){const map={};
+ galPhotos().forEach(g=>{const a=(g.album||'সাধারণ').trim()||'সাধারণ';
+  if(!map[a])map[a]={name:a,cover:g,count:0,date:g.date||''};map[a].count++});
+ return Object.values(map).sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
+function openGalleryAlbum(name){GAL_ALBUM=name||'';renderGallery();
+ const el=document.getElementById('galleryGrid');if(el&&name)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function renderGallery(){const alb=document.getElementById('galAlbums'),grid=document.getElementById('galleryGrid');
+ if(!alb||!grid)return;
+ const dl=document.getElementById('galAlbumList');
+ if(dl)dl.innerHTML=galAlbums().map(a=>`<option value="${esc(a.name)}"></option>`).join('');
+ const gd=document.getElementById('galDate');if(gd&&!gd.value)gd.value=today();
+ const albums=galAlbums(),photos=galPhotos();
+ if(GAL_ALBUM&&!albums.some(a=>a.name===GAL_ALBUM))GAL_ALBUM='';
+ alb.innerHTML=albums.length?`<h3 style="margin:2px 0 10px;color:var(--gd)">📂 অ্যালবাম (${bn(albums.length)}টি)</h3>
+<div class="gal-albums">${albums.map(a=>`<button class="gal-album${GAL_ALBUM===a.name?' on':''}" onclick="openGalleryAlbum(${esc(JSON.stringify(a.name))})">
+<img src="${esc(imgSrc(a.cover.img))}" alt="${esc(a.name)}"><span class="ga-in"><b>📂 ${esc(a.name)}</b>
+<small>${bn(a.count)}টি ছবি${a.date?' • '+fmtDate(a.date):''}</small></span></button>`).join('')}</div>`:'';
+ const show=GAL_ALBUM?photos.filter(g=>((g.album||'সাধারণ').trim()||'সাধারণ')===GAL_ALBUM):photos;
+ grid.innerHTML=show.length?`<h3 style="margin:4px 0 10px;color:var(--gd)">${GAL_ALBUM?'📂 '+esc(GAL_ALBUM):'📸 সব ছবি'} (${bn(show.length)}টি)</h3>
+${GAL_ALBUM?'<button class="icobtn" style="margin-bottom:10px;font-weight:700" onclick="openGalleryAlbum(\'\')">← সব অ্যালবামের ছবি</button>':''}
+<div class="gal-grid">${show.map(g=>`<button onclick="showGalleryPhoto('${g.id}')" aria-label="${esc(g.caption||g.album||'ছবি')}"><img src="${esc(imgSrc(g.img))}" alt="${esc(g.caption||g.album||'গ্যালারির ছবি')}" loading="lazy"></button>`).join('')}</div>`
+ :`<div class="empty">গ্যালারিতে এখনো কোনো ছবি নেই${isAdmin()?' — উপরে অ্যালবামের নাম দিয়ে ছবি আপলোড করুন':''}</div>`;
+ renderHomeGallery()}
+function renderHomeGallery(){const el=document.getElementById('homeGallery');if(!el)return;
+ const photos=galPhotos().slice(0,6);
+ if(!photos.length){el.style.display='none';el.innerHTML='';return}
+ el.style.display='';
+ el.innerHTML=`<h2 class="t">📸 ছবির গ্যালারি</h2>
+<div class="gal-strip">${photos.map(g=>`<button onclick="go('gallery');showGalleryPhoto('${g.id}')" aria-label="${esc(g.caption||g.album||'ছবি')}"><img src="${esc(imgSrc(g.img))}" alt="${esc(g.caption||g.album||'গ্যালারির ছবি')}" loading="lazy"></button>`).join('')}</div>
+<button class="btn alt" style="margin:10px 0 14px" onclick="go('gallery')">📸 সব ছবি / অ্যালবাম দেখুন</button>`}
+</script>
+<script>
+let UPLOADING_GAL=false;
+async function uploadGallery(){if(UPLOADING_GAL||!requireAdmin())return;
+ const album=galAlbum.value.trim(),files=[...(galFiles.files||[])];
+ if(!album){toast('অ্যালবামের নাম দিন');galAlbum.focus();return}
+ if(!files.length){toast('ছবি attach করুন');return}
+ if(files.length>20){toast('একসাথে সর্বোচ্চ ২০টি ছবি দিন');return}
+ UPLOADING_GAL=true;galUploadBtn.disabled=true;galUploadBtn.textContent='⏳ ছবি আপলোড হচ্ছে…';
+ try{if(!Array.isArray(DB.gallery))DB.gallery=[];let ok=0;
+  for(const f of files){const img=await fileToData(f,900);if(!img)continue;
+   DB.gallery.push({id:uid(),album,caption:galCaption.value.trim(),
+    date:/^\d{4}-\d{2}-\d{2}$/.test(galDate.value)?galDate.value:today(),img});ok++}
+  if(!ok){toast('কোনো ছবি পড়া যায়নি — অন্য ছবি দিন');return}
+  GAL_ALBUM=album;save();galFiles.value='';galCaption.value='';renderAll();
+  toast('📸 '+bn(ok)+'টি ছবি গ্যালারিতে পোস্ট হয়েছে — সব ডিভাইসে দেখা যাবে')}
+ finally{UPLOADING_GAL=false;galUploadBtn.disabled=false;galUploadBtn.textContent='📸 গ্যালারিতে পোস্ট করুন'}}
+function showGalleryPhoto(id){const g=(DB.gallery||[]).find(x=>x.id===id);if(!g||!imgSrc(g.img))return;
+ GAL_CUR=id;
+ galSheet.innerHTML=`<button class="x" onclick="closeM('galModal')">✕</button>
+<h3>📸 ${esc(g.caption||g.album||'গ্যালারির ছবি')}</h3>
+<p class="note" style="margin:0 0 10px">📂 ${esc(g.album||'সাধারণ')}${g.date?' • '+fmtDate(g.date):''}</p>
+<img class="gal-big" src="${esc(imgSrc(g.img))}" alt="${esc(g.caption||g.album||'গ্যালারির ছবি')}">
+<div class="gal-nav"><button class="icobtn" onclick="stepGalleryPhoto(-1)">← আগের ছবি</button>
+<button class="icobtn" onclick="shareGalleryPhoto('${g.id}')">📤 শেয়ার</button>
+<button class="icobtn" onclick="stepGalleryPhoto(1)">পরের ছবি →</button></div>
+<button class="btn alt" onclick="downloadGalleryPhoto('${g.id}')">⬇️ ছবি ডাউনলোড করুন</button>
+<div class="adminonly" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<button class="btn alt" style="margin-top:0" onclick="editGalleryPhoto('${g.id}')">✏️ শিরোনাম / অ্যালবাম এডিট</button>
+<button class="btn alt" style="margin-top:0;color:#c0392b;border-color:#c0392b" onclick="delGalleryPhoto('${g.id}')">🗑️ ছবি মুছুন</button></div>`;
+ openM('galModal')}
+function stepGalleryPhoto(dir){const show=(GAL_ALBUM?galPhotos().filter(g=>((g.album||'সাধারণ').trim()||'সাধারণ')===GAL_ALBUM):galPhotos());
+ if(!show.length)return;let i=show.findIndex(g=>g.id===GAL_CUR);if(i<0)i=0;
+ showGalleryPhoto(show[(i+dir+show.length)%show.length].id)}
+async function shareGalleryPhoto(id){const g=(DB.gallery||[]).find(x=>x.id===id);if(!g||!imgSrc(g.img))return;
+ try{const blob=await (await fetch(imgSrc(g.img))).blob();
+  const ext=(blob.type||'').includes('png')?'png':'jpg';
+  const file=new File([blob],'gallery-photo.'+ext,{type:blob.type||'image/jpeg'});
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+   try{await navigator.share({files:[file],title:g.caption||g.album||'গ্যালারির ছবি'});return}
+   catch(e){if(e&&e.name==='AbortError')return}}
+  downloadGalleryPhoto(id)}catch(e){downloadGalleryPhoto(id)}}
+function downloadGalleryPhoto(id){const g=(DB.gallery||[]).find(x=>x.id===id);if(!g||!imgSrc(g.img))return;
+ const src=imgSrc(g.img),a=document.createElement('a');a.href=src;
+ a.download=src.startsWith('data:image/png')?'gallery-photo.png':'gallery-photo.jpg';a.target='_blank';a.click()}
+function editGalleryPhoto(id){if(!requireAdmin())return;const g=(DB.gallery||[]).find(x=>x.id===id);if(!g)return;
+ const cap=prompt('ছবির শিরোনাম:',g.caption||'');if(cap===null)return;
+ const alb=prompt('অ্যালবামের নাম:',g.album||'সাধারণ');if(alb===null)return;
+ g.caption=cap.trim();g.album=alb.trim()||'সাধারণ';save();renderAll();showGalleryPhoto(id);
+ toast('✏️ ছবির তথ্য এডিট হয়েছে')}
+function delGalleryPhoto(id){if(!requireAdmin())return;const g=(DB.gallery||[]).find(x=>x.id===id);if(!g)return;
+ if(!confirm('এই ছবিটি গ্যালারি থেকে মুছে ফেলবেন?'))return;
+ DB.gallery=DB.gallery.filter(x=>x.id!==id);save();closeM('galModal');renderAll();toast('ছবি মুছে গেছে')}
 </script>
 <script>
 /* QR SCAN */
@@ -1761,7 +2517,7 @@ async function processFeedbackInbox(){if(!isAdmin()||!isFbAdmin()||!PRIVATE_LOAD
  if(merged.length&&await waitFeedbackOpsPushed())merged.forEach(k=>FBDB.ref('gawsia_public/feedbacks/'+k).remove().catch(()=>{}))}
 
 /* SETTINGS */
-function fillSettings(){renderSettingsDeletes()}
+function fillSettings(){renderSettingsDeletes();const bi=document.getElementById('bloodLinkInput');if(bi&&document.activeElement!==bi)bi.value=DB.bloodLink||''}
 function renderSettingsDeletes(){
 const delBtn=fn=>`<button class="icobtn delb" style="white-space:nowrap" onclick="${fn}">🗑️ ডিলিট</button>`;
 const editBtn=fn=>`<button class="icobtn editb" style="white-space:nowrap" onclick="${fn}">✏️ এডিট</button>`;
@@ -1771,7 +2527,7 @@ set('delAdvisorList',DB.advisors.length?DB.advisors.map(p=>`<div class="item"><d
 set('delReceiptList',DB.receipts.length?[...DB.receipts].reverse().map(r=>`<div class="item"><div class="inf"><b>${bn(rcCode(r))} — ${esc(r.name)}</b><small>${fmtDate(r.date)} • খাত: ${esc(r.khaat||'—')} • ${r.type==='out'?'প্রদান/খরচ (Dr)':'গ্রহণ/জমা (Cr)'} • ${r.med==='bank'?'ব্যাংক':'হাতে নগদ'}</small></div><span class="amt ${r.type==='out'?'minus':'plus'}">${r.type==='out'?'−':'+'} ${money(r.amt)}</span>${editBtn(`editReceiptFn('${r.id}')`)}${delBtn(`delReceipt('${r.id}')`)}</div>`).join(''):`<div class="empty">কোনো রশিদ/ভাউচার নেই</div>`);
 const rcById={};(DB.receipts||[]).forEach(r=>rcById[r.id]=r);
 set('delCashList',DB.cash.length?[...DB.cash].reverse().map(e=>{const r=rcById[e.rcId];const nm=(r&&r.name)||String(e.desc||'').replace(/^রশিদ:\s*/,'')||e.khaat||'—';return `<div class="item"><div class="inf"><b>${esc(nm)}</b><small>${fmtDate(e.date)} • খাত: ${esc(e.khaat||'—')} • ${e.type==='out'?'Dr (প্রদান/খরচ)':'Cr (গ্রহণ/জমা)'} • ${e.med==='bank'?'ব্যাংক':'হাতে নগদ'}${r?' • '+bn(rcCode(r)):''}</small></div><span class="amt ${e.type==='out'?'minus':'plus'}">${e.type==='out'?'−':'+'} ${money(e.amt)}</span>${editBtn(`editCashEntry('${e.id}')`)}${delBtn(`delCashPosting('${e.id}')`)}</div>`}).join(''):`<div class="empty">ক্যাশ বইয়ে কোনো পোস্টিং নেই</div>`)}
-function copyRules(){const rules={"rules": {"gawsia": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')"}, "gawsia_public_data": {".read": true, ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "pendingMembers": {"$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "submittedAt": {".validate": "newData.isNumber()"}, "pending": {".validate": "newData.isBoolean()"}, "$other": {".validate": false}}}}, "gawsia_public": {"members": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "no": {".validate": "newData.isNumber()"}, "code": {".validate": "newData.isString() && newData.val().length <= 20"}, "father": {".validate": "newData.isString() && newData.val().length <= 100"}, "email": {".validate": "newData.isString() && newData.val().length <= 100"}, "addr": {".validate": "newData.isString() && newData.val().length <= 300"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "submittedAt": {".validate": "newData.isNumber()"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "$other": {".validate": false}}}, "feedbacks": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['type', 'name', 'mobile', 'subject', 'body'])", ".validate": "newData.hasChildren(['type', 'name', 'mobile', 'subject', 'body']) && (newData.child('type').val() === 'obijug' || newData.child('type').val() === 'poramorso' || newData.child('type').val() === 'motamot') && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20 && newData.child('subject').isString() && newData.child('subject').val().length <= 150 && newData.child('body').isString() && newData.child('body').val().length <= 2000", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "type": {".validate": "newData.isString() && newData.val().length <= 20"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "subject": {".validate": "newData.isString() && newData.val().length <= 150"}, "body": {".validate": "newData.isString() && newData.val().length <= 2000"}, "submittedAt": {".validate": "newData.isNumber()"}, "$other": {".validate": false}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
+function copyRules(){const rules={"rules": {"gawsia": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')"}, "gawsia_public_data": {".read": true, ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "pendingMembers": {"$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "dob": {".validate": "newData.isString() && newData.val().length <= 20"}, "blood": {".validate": "newData.isString() && newData.val().length <= 5"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "submittedAt": {".validate": "newData.isNumber()"}, "pending": {".validate": "newData.isBoolean()"}, "$other": {".validate": false}}}}, "gawsia_public": {"members": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['name', 'mobile'])", ".validate": "newData.hasChildren(['name', 'mobile']) && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "no": {".validate": "newData.isNumber()"}, "code": {".validate": "newData.isString() && newData.val().length <= 20"}, "father": {".validate": "newData.isString() && newData.val().length <= 100"}, "email": {".validate": "newData.isString() && newData.val().length <= 100"}, "addr": {".validate": "newData.isString() && newData.val().length <= 300"}, "join": {".validate": "newData.isString() && newData.val().length <= 20"}, "dob": {".validate": "newData.isString() && newData.val().length <= 20"}, "blood": {".validate": "newData.isString() && newData.val().length <= 5"}, "expat": {".validate": "newData.isBoolean()"}, "mtype": {".validate": "newData.isString() && newData.val().length <= 20"}, "country": {".validate": "newData.isString() && newData.val().length <= 60"}, "submittedAt": {".validate": "newData.isNumber()"}, "photo": {".validate": "newData.isString() && newData.val().length <= 300000"}, "$other": {".validate": false}}}, "feedbacks": {".read": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", ".write": "auth != null && (auth.token.email === 'gawsiacommitte06@gmail.com' || auth.token.email === 'gawsiaadmin06@gawsia.app')", "$id": {".write": "!data.exists() && newData.hasChildren(['type', 'name', 'mobile', 'subject', 'body'])", ".validate": "newData.hasChildren(['type', 'name', 'mobile', 'subject', 'body']) && (newData.child('type').val() === 'obijug' || newData.child('type').val() === 'poramorso' || newData.child('type').val() === 'motamot') && newData.child('name').isString() && newData.child('name').val().length <= 100 && newData.child('mobile').isString() && newData.child('mobile').val().length <= 20 && newData.child('subject').isString() && newData.child('subject').val().length <= 150 && newData.child('body').isString() && newData.child('body').val().length <= 2000", "id": {".validate": "newData.isString() && newData.val().length <= 60"}, "type": {".validate": "newData.isString() && newData.val().length <= 20"}, "name": {".validate": "newData.isString() && newData.val().length <= 100"}, "mobile": {".validate": "newData.isString() && newData.val().length <= 20"}, "subject": {".validate": "newData.isString() && newData.val().length <= 150"}, "body": {".validate": "newData.isString() && newData.val().length <= 2000"}, "submittedAt": {".validate": "newData.isNumber()"}, "$other": {".validate": false}}}}}};navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(rules,null,2));toast('Rules কপি হয়েছে')}
 /* FIREBASE BACKEND — Realtime Database (no secret in the file).
    SERVER-I MAIN SOURCE, localStorage sudhu cache + pending ops queue.
    - Puro node kokhono overwrite hoy na: prottek record alada path-e
@@ -1792,19 +2548,21 @@ let FBAPP=null,FBAUTH=null,FBDB=null,FBUSER=null,FBREADY=false,FBAPPLYING=false,
 const DEVICEID=(()=>{try{let d=localStorage.getItem('gawsia_device_id');if(!d){d=uid()+Date.now().toString(36);localStorage.setItem('gawsia_device_id',d)}return d}catch(e){return uid()}})();
 function fbConfig(){return{apiKey:SET.fb.apiKey,authDomain:SET.fb.authDomain,databaseURL:SET.fb.dbUrl,projectId:SET.fb.projectId,storageBucket:SET.fb.bucket,messagingSenderId:SET.fb.sender,appId:SET.fb.appId,measurementId:SET.fb.measure}}
 function isFbAdmin(){return !!FBUSER&&(FBUSER.email===ADMIN_FB_EMAIL||FBUSER.email===ADMIN_SYNC_EMAIL)}
-const COLLS=['receipts','cash','committee','committeeLists','advisors','members','banners','notices','feedbacks'];/* feedbacks sudhu private (admin) node-e, PUBCOLLS-e nai — public data-te jabe na */
-const PUBCOLLS=['members','advisors','committeeLists','banners','receipts','cash','notices'];
+const COLLS=['receipts','cash','committee','committeeLists','advisors','members','banners','notices','feedbacks','programs','gallery'];/* feedbacks sudhu private (admin) node-e, PUBCOLLS-e nai — public data-te jabe na */
+const PUBCOLLS=['members','advisors','committeeLists','banners','receipts','cash','notices','programs','gallery'];
 const cloneO=o=>JSON.parse(JSON.stringify(o==null?null:o));
 function sanitizeSync(o){const clean=x=>{if(Array.isArray(x))return x.map(clean);if(x&&typeof x==='object'){const r={};Object.keys(x).forEach(k=>{if(/[.#$\[\]\/]/.test(k)||x[k]===undefined)return;r[k]=clean(x[k])});return r}return x};
  const c=clean(cloneO(o))||{};['photo','file','img'].forEach(k=>{if(typeof c[k]==='string'&&c[k].startsWith('data:')&&c[k].length>600000)delete c[k]});return c}
 function unkeyed(v){if(!v)return[];if(Array.isArray(v))return v.filter(x=>x&&validId(x.id));return Object.keys(v).sort().filter(k=>validId(k)&&v[k]&&typeof v[k]==='object').map(k=>Object.assign({},v[k],{id:k}))}
 function keyedMap(v){const o={};unkeyed(v).forEach(x=>{o[x.id]=x});return o}/* server key-i asol id — crafted id diye onclick/XSS hobe na */
-function publicMember(m){const t=memberType(m);if(t==='mohila')return null;/* mohila sodosso public data-te jabe na, sudhu private (admin) node-e thakbe */return{id:m.id,no:m.no||0,code:m.code||'',name:m.name,mobile:m.mobile||'',join:m.join||'',mtype:t,expat:t==='probasi',country:t==='probasi'?(m.country||''):'' ,photo:m.photo||'',_ts:m._ts||0}}
+function publicMember(m){const t=memberType(m);if(t==='mohila')return null;/* mohila sodosso public data-te jabe na, sudhu private (admin) node-e thakbe */return{id:m.id,no:m.no||0,code:m.code||'',name:m.name,mobile:m.mobile||'',join:m.join||'',dob:/^\d{4}-\d{2}-\d{2}$/.test(m.dob||'')?m.dob:'',blood:validBlood(m.blood),mtype:t,expat:t==='probasi',country:t==='probasi'?(m.country||''):'' ,photo:m.photo||'',_ts:m._ts||0}}
 function publicAdvisor(x){return{id:x.id,name:x.name,addr:x.addr||x.address||'',mobile:x.mobile||'',pesha:x.pesha||x.profession||'',photo:x.photo||'',_ts:x._ts||0}}
 function publicReceipt(r){return{id:r.id,no:r.no||0,name:r.name,addr:r.addr||'',khaat:r.khaat||'',amt:Number(r.amt)||0,med:r.med||'cash',date:r.date||'',type:r.type||'in',_ts:r._ts||0}}
 function publicCash(e){return{id:e.id,type:e.type||'in',desc:e.desc||'',khaat:e.khaat||'',amt:Number(e.amt)||0,med:e.med||'cash',date:e.date||'',rcId:e.rcId||'',_ts:e._ts||0}}
 function publicNotice(n){return{id:n.id,no:Number(n.no)||0,memo:n.memo||'',memoAuto:!!n.memoAuto,title:n.title||'',date:n.date||'',body:n.body||'',signName:n.signName||'',signRole:n.signRole||'',_ts:n._ts||0}}
-function projRec(coll,r){if(coll==='notices')return publicNotice(r);if(coll==='members')return publicMember(r);if(coll==='advisors')return publicAdvisor(r);if(coll==='receipts')return publicReceipt(r);if(coll==='cash')return publicCash(r);return sanitizeSync(r)}
+function publicProgram(x){return{id:x.id,title:x.title||'',date:x.date||'',time:x.time||'',place:x.place||'',desc:x.desc||'',photo:x.photo||'',_ts:x._ts||0}}
+function publicGallery(x){return{id:x.id,album:x.album||'',caption:x.caption||'',date:x.date||'',img:x.img||'',_ts:x._ts||0}}
+function projRec(coll,r){if(coll==='programs')return publicProgram(r);if(coll==='gallery')return publicGallery(r);if(coll==='notices')return publicNotice(r);if(coll==='members')return publicMember(r);if(coll==='advisors')return publicAdvisor(r);if(coll==='receipts')return publicReceipt(r);if(coll==='cash')return publicCash(r);return sanitizeSync(r)}
 let PRIVATE_LOADED=false,PUB_SNAP_GOT=false,INBOX_GOT=false,SERVER_HAS_DATA=false,PUB_HAS_DATA=false;
 let PUB_VERIFIED=false,PRIV_VERIFIED=false,LAST_PUB_OK=0,LAST_PRIV_OK=0,INBOX_ERR=false;/* green-er proman: server snapshot sotti esheche */
 let PRIV_SNAP=null,PUB_SNAP=null,INBOX_SNAP={};
@@ -1826,8 +2584,8 @@ function queueOpsFromDiff(){if(!isAdmin()){LAST_LOCAL=cloneO(DB);return}
  COLLS.forEach(coll=>{const cur={},prev={};(DB[coll]||[]).forEach(r=>{if(r&&validId(r.id))cur[r.id]=r});(LAST_LOCAL[coll]||[]).forEach(r=>{if(r&&validId(r.id))prev[r.id]=r});
   Object.keys(cur).forEach(id=>{if(!prev[id]||stripTsJson(cur[id])!==stripTsJson(prev[id])){cur[id]._ts=now;enqueueOp(coll,id,false,cur[id],now)}});
   Object.keys(prev).forEach(id=>{if(!cur[id])enqueueOp(coll,id,true,null,now)})});
- const metaCur={activeBanner:DB.activeBanner||null,khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]};
- const metaPrev={activeBanner:LAST_LOCAL.activeBanner||null,khaats:LAST_LOCAL.khaats||[],khaatsOut:LAST_LOCAL.khaatsOut||[]};
+ const metaCur={activeBanner:DB.activeBanner||null,birthdayAuto:DB.birthdayAuto!==false,bloodLink:DB.bloodLink||'',khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]};
+ const metaPrev={activeBanner:LAST_LOCAL.activeBanner||null,birthdayAuto:LAST_LOCAL.birthdayAuto!==false,bloodLink:LAST_LOCAL.bloodLink||'',khaats:LAST_LOCAL.khaats||[],khaatsOut:LAST_LOCAL.khaatsOut||[]};
  if(JSON.stringify(metaCur)!==JSON.stringify(metaPrev))enqueueOp('_meta','meta',false,metaCur,now);
  LAST_LOCAL=cloneO(DB);updateSyncDot()}
 function setSyncStatus(msg){SET.fbStatus=msg;saveSET();updateSyncDot()}
@@ -1883,7 +2641,7 @@ function handlePublicSnapshot(v){
  PUB_SNAP=parseSnap(v,PUBCOLLS);PUB_SNAP.pendingMembers=keyedMap(v&&v.pendingMembers);PUB_SNAP_GOT=true;PUB_VERIFIED=true;LAST_PUB_OK=Date.now();
  PUB_HAS_DATA=snapHasData(PUB_SNAP,PUBCOLLS)||Object.keys(PUB_SNAP.pendingMembers).length>0;
  if(isAdmin()){/* pending form admin list-e sathe sathe dekhabe, merge pore number bosabe */
-   let addedP=false;Object.values(PUB_SNAP.pendingMembers||{}).forEach(p=>{if(p&&p.id&&!DB.members.some(m=>m.id===p.id)&&!isTomb(PUB_SNAP,'members',p.id)){DB.members.push(Object.assign({no:0,code:'',father:'',email:'',addr:''},p));addedP=true}});
+   let addedP=false;Object.values(PUB_SNAP.pendingMembers||{}).forEach(p=>{if(p&&p.id&&!DB.members.some(m=>m.id===p.id)&&!isTomb(PUB_SNAP,'members',p.id)){DB.members.push(Object.assign({no:0,code:'',father:'',email:'',addr:'',dob:'',blood:''},p));addedP=true}});
    if(addedP){safeLocalSave();LAST_LOCAL=cloneO(DB);renderAll()}
   if(PRIVATE_LOADED){/* public snapshot private-er pore eleo public-only record rescue merge hobe */
    let rescued=false;PUBCOLLS.forEach(coll=>{Object.values(PUB_SNAP[coll]||{}).forEach(r=>{
@@ -1899,7 +2657,7 @@ function applyPublicRemote(v){FBAPPLYING=true;
  let myIds=[];try{myIds=JSON.parse(localStorage.getItem('gawsia_my_submitted')||'[]')}catch(e){}
  PUBCOLLS.forEach(coll=>{let remote=unkeyed(v&&v[coll]);if(coll==='members')remote=remote.filter(r=>memberType(r)!=='mohila');const rIds={};remote.forEach(r=>rIds[r.id]=1);
   const localMap={};(DB[coll]||[]).forEach(r=>{if(r&&r.id)localMap[r.id]=r});
-  const out=remote.map(r=>{const old=localMap[r.id];if(old)['father','mobile','email','addr','photo','img','file'].forEach(f=>{if(old[f]&&!r[f])r[f]=old[f]});return r});
+  const out=remote.map(r=>{const old=localMap[r.id];if(old)['father','mobile','email','addr','dob','blood','photo','img','file'].forEach(f=>{if(old[f]&&!r[f])r[f]=old[f]});return r});
   (DB[coll]||[]).forEach(r=>{if(!r||!r.id||rIds[r.id])return;
    if(isTomb(snap,coll,r.id))return;/* admin delete koreche — cache theke fire asbe na */
    if(coll==='members'&&myIds.includes(r.id)){if(remote.some(x=>normMobile(x.mobile)===normMobile(r.mobile)&&(x.name||'').trim().toLowerCase()===(r.name||'').trim().toLowerCase()))return;out.push(r);return}/* nijer joma, server-e ekhono aseni; approved dup thakle double dekhabe na */
@@ -1908,8 +2666,10 @@ function applyPublicRemote(v){FBAPPLYING=true;
  /* pending form submission: approved na holeo sob device-e sathe sathe show */
  const pend=Object.values((PUB_SNAP&&PUB_SNAP.pendingMembers)||{}).filter(p=>memberType(p)!=='mohila');
  pend.forEach(p=>{if(!DB.members.some(m=>m.id===p.id)&&!DB.members.some(m=>Number(m.no)>0&&normMobile(m.mobile)===normMobile(p.mobile)&&(m.name||'').trim().toLowerCase()===(p.name||'').trim().toLowerCase())&&!isTomb(snap,'members',p.id))
-  DB.members.push(Object.assign({no:0,code:'',father:'',email:'',addr:''},p))});
+  DB.members.push(Object.assign({no:0,code:'',father:'',email:'',addr:'',dob:'',blood:''},p))});
  if(v&&v.meta&&v.meta.activeBanner)DB.activeBanner=v.meta.activeBanner;
+ if(v&&v.meta&&typeof v.meta.birthdayAuto==='boolean')DB.birthdayAuto=v.meta.birthdayAuto;
+ if(v&&v.meta&&typeof v.meta.bloodLink==='string')DB.bloodLink=v.meta.bloodLink;
  if(DB.banners.length&&!DB.banners.some(x=>x.id===DB.activeBanner))DB.activeBanner=DB.banners[DB.banners.length-1].id;
  DB.seq.member=Math.max(DB.seq.member||0,...DB.members.map(m=>Number(m.no)||0),0);
  DB.seq.receipt=Math.max(DB.seq.receipt||0,...DB.receipts.map(r=>Number(r.no)||0),0);
@@ -1970,8 +2730,8 @@ async function flushOps(){if(FLUSHING||!OPS.length){updateSyncDot();return}
    else throw new Error('counter unavailable')}}
   while(OPS.length){const batch=OPS.slice(0,20);const up={};
    batch.forEach(op=>{
-    if(op.coll==='_meta'){up['gawsia/meta/activeBanner']=op.data.activeBanner||null;up['gawsia/meta/khaatsJson']=JSON.stringify(op.data.khaats||[]);up['gawsia/meta/khaatsOutJson']=JSON.stringify(op.data.khaatsOut||[]);up['gawsia/khaats']=(op.data.khaats&&op.data.khaats.length)?op.data.khaats:null;up['gawsia/khaatsOut']=(op.data.khaatsOut&&op.data.khaatsOut.length)?op.data.khaatsOut:null;
-     up['gawsia_public_data/meta']={activeBanner:op.data.activeBanner||null,financialPublic:true,mobilePublic:true,updatedAt:Date.now()};return}
+    if(op.coll==='_meta'){up['gawsia/meta/activeBanner']=op.data.activeBanner||null;up['gawsia/meta/birthdayAuto']=op.data.birthdayAuto!==false;up['gawsia/meta/bloodLink']=op.data.bloodLink||'';up['gawsia/meta/khaatsJson']=JSON.stringify(op.data.khaats||[]);up['gawsia/meta/khaatsOutJson']=JSON.stringify(op.data.khaatsOut||[]);up['gawsia/khaats']=(op.data.khaats&&op.data.khaats.length)?op.data.khaats:null;up['gawsia/khaatsOut']=(op.data.khaatsOut&&op.data.khaatsOut.length)?op.data.khaatsOut:null;
+     up['gawsia_public_data/meta']={activeBanner:op.data.activeBanner||null,birthdayAuto:op.data.birthdayAuto!==false,bloodLink:op.data.bloodLink||'',financialPublic:true,mobilePublic:true,updatedAt:Date.now()};return}
     if(!op.pubOnly){up['gawsia/'+op.coll+'/'+op.id]=op.del?null:sanitizeSync(op.data);
     up['gawsia/tombstones/'+op.coll+'/'+op.id]=op.del?op.ts:null}
     if(PUBCOLLS.includes(op.coll)){const _proj=op.del?null:projRec(op.coll,op.data);up['gawsia_public_data/'+op.coll+'/'+op.id]=_proj?sanitizeSync(_proj):null;
@@ -1995,8 +2755,8 @@ function repairPublic(){/* public node khali/bhul hole private data theke per-re
    if(!rawProj){if(pub){enqueueOp(coll,r.id,true,null,Date.now(),true);queued=true}return}/* mohila: public node-e thakle muche jabe, private thakbe */
    const proj=sanitizeSync(rawProj);
    if(!pub||canonJson(sanitizeSync(pub))!==canonJson(proj)){enqueueOp(coll,r.id,false,r,r._ts||Date.now(),true);queued=true}})});
- if(!pendingOp('_meta','meta')&&(!PUB_SNAP.meta||(PUB_SNAP.meta.activeBanner||null)!==(DB.activeBanner||null))){
-  enqueueOp('_meta','meta',false,{activeBanner:DB.activeBanner||null,khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]},Date.now());queued=true}
+ if(!pendingOp('_meta','meta')&&(!PUB_SNAP.meta||(PUB_SNAP.meta.activeBanner||null)!==(DB.activeBanner||null)||(PUB_SNAP.meta.birthdayAuto!==false)!==(DB.birthdayAuto!==false)||(typeof PUB_SNAP.meta.bloodLink==='string'&&(PUB_SNAP.meta.bloodLink||'')!==(DB.bloodLink||'')))){
+  enqueueOp('_meta','meta',false,{activeBanner:DB.activeBanner||null,birthdayAuto:DB.birthdayAuto!==false,bloodLink:DB.bloodLink||'',khaats:DB.khaats||[],khaatsOut:DB.khaatsOut||[]},Date.now());queued=true}
  if(queued)schedulePush()}
 /* ===== Private snapshot: server main source, local-only merge-upload ===== */
 let PRIV_CHAIN=Promise.resolve();
@@ -2031,7 +2791,9 @@ async function handlePrivateSnapshot(v){if(!isAdmin())return;FBAPPLYING=true;PRI
  if(!pendingOp('_meta','meta')){let kj=null,koj=null;try{kj=snap.meta.khaatsJson?JSON.parse(snap.meta.khaatsJson):null}catch(e){}try{koj=snap.meta.khaatsOutJson?JSON.parse(snap.meta.khaatsOutJson):null}catch(e){}
   if(Array.isArray(kj))DB.khaats=kj.filter(x=>typeof x==='string');else if(rk&&rk.length)DB.khaats=rk;
   if(Array.isArray(koj))DB.khaatsOut=koj.filter(x=>typeof x==='string');else if(rko&&rko.length)DB.khaatsOut=rko;
-  DB.activeBanner=(snap.meta&&snap.meta.activeBanner)||DB.activeBanner}
+  DB.activeBanner=(snap.meta&&snap.meta.activeBanner)||DB.activeBanner;
+  if(snap.meta&&typeof snap.meta.birthdayAuto==='boolean')DB.birthdayAuto=snap.meta.birthdayAuto;
+  if(snap.meta&&typeof snap.meta.bloodLink==='string')DB.bloodLink=snap.meta.bloodLink}
  if(DB.banners.length&&!DB.banners.some(x=>x.id===DB.activeBanner))DB.activeBanner=DB.banners[DB.banners.length-1].id;
  DB.members.forEach(m=>{delete m.nid;delete m.monthly;delete m.chada;delete m.masikChada});
  migrateLegacyCash();
@@ -2059,9 +2821,10 @@ async function mergeSubmitted(pl,keyId){/* pl: inbox full ba pending projection 
  if(!m){const dup=DB.members.find(x=>normMobile(x.mobile)===pl.mobile&&(x.name||'').trim().toLowerCase()===pl.name.trim().toLowerCase());
   if(dup)m=dup}
  const _pt=memberType(pl);
-  if(m){['father','mobile','email','addr','join','photo'].forEach(f=>{if(pl[f]&&!m[f])m[f]=pl[f]});
+  if(m){['father','mobile','email','addr','join','dob','blood','photo'].forEach(f=>{if(pl[f]&&!m[f])m[f]=pl[f]});
+   if(pl.dob&&/^\d{4}-\d{2}-\d{2}$/.test(pl.dob)&&!(m._editedAt&&(pl.submittedAt||0)<m._editedAt))m.dob=pl.dob;
    if(!(m._editedAt&&(pl.submittedAt||0)<m._editedAt)){m.mtype=_pt;m.expat=_pt==='probasi';m.country=_pt==='probasi'?(pl.country||m.country||''):''}}
- else{m={id:pl.id||uid(),no:0,code:'',name:pl.name,father:pl.father||'',mobile:pl.mobile,email:pl.email||'',addr:pl.addr||'',join:pl.join||today(),mtype:_pt,expat:_pt==='probasi',country:_pt==='probasi'?(pl.country||''):'' ,photo:pl.photo||'',submittedAt:pl.submittedAt||Date.now()};
+ else{m={id:pl.id||uid(),no:0,code:'',name:pl.name,father:pl.father||'',mobile:pl.mobile,email:pl.email||'',addr:pl.addr||'',join:pl.join||today(),dob:/^\d{4}-\d{2}-\d{2}$/.test(pl.dob||'')?pl.dob:'',blood:validBlood(pl.blood),mtype:_pt,expat:_pt==='probasi',country:_pt==='probasi'?(pl.country||''):'' ,photo:pl.photo||'',submittedAt:pl.submittedAt||Date.now()};
   DB.members.push(m)}
  if(!(Number(m.no)>0)&&FBDB){try{const sv=(await FBDB.ref('gawsia/members/'+m.id).once('value')).val();
    if(sv&&Number(sv.no)>0){m.no=sv.no;m.code=sv.code||('GCK-'+String(sv.no).padStart(4,'0'))}}catch(e){}}
@@ -2090,9 +2853,154 @@ function processPendingForAdmin(){if(!isAdmin()||!isFbAdmin()||!PRIVATE_LOADED||
    FBDB.ref('gawsia_public_data/pendingMembers/'+p.id).remove().catch(()=>{})}).catch(()=>{})})}
 function exportData(){if(!requireAdmin())return;const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(DB));a.download='gausia-committee-backup.json';a.click()}
 function importData(inp){if(!requireAdmin())return;const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=Object.assign(defDB(),JSON.parse(r.result));save();renderAll();toast('Import হয়েছে')}catch(e){toast('ফাইলটি পড়া যায়নি')}};r.readAsText(f)}
-function renderAll(){updateReceiptTypeUI();renderKhaats();renderHome();renderReceipts();renderCash();renderPeople();renderCommitteeLists();renderMembers();renderBanners();renderNotices();renderFeedbacks();fillSettings();
+
+/* ===== ROKTODATA TALIKA =====
+   Sodosso form/Admin edit-e blood group dile ekhane asbe.
+   Mohila lock: mohila data public list-e na, sudhu Admin dekhbe.
+   Niche 'Rokto lagbe?' button alada blood site khulbe (notun tab);
+   link Settings theke bodlano jabe, sob device-e sync hobe. */
+const BLOOD_GROUPS=['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+function validBlood(b){return BLOOD_GROUPS.includes(String(b||'').trim().toUpperCase())?String(b).trim().toUpperCase():''}
+let BLOOD_FILTER='all';
+function setBloodFilter(g){BLOOD_FILTER=g;renderBlood()}
+function bloodDonors(){return sortedMembers((DB.members||[]).filter(m=>validBlood(m.blood)&&(isAdmin()||memberType(m)!=='mohila')))}
+function renderBlood(){const listEl=document.getElementById('bloodList');if(!listEl)return;
+ const all=bloodDonors();
+ const fEl=document.getElementById('bloodFilter');
+ if(fEl)fEl.innerHTML=['all',...BLOOD_GROUPS].map(g=>{const n=g==='all'?all.length:all.filter(m=>validBlood(m.blood)===g).length;
+  return `<button class="${BLOOD_FILTER===g?'on':''}" onclick="setBloodFilter('${g}')">${g==='all'?'সব গ্রুপ':g} (${bn(n)})</button>`}).join('');
+ const q=normDigits((document.getElementById('bloodSearch')||{}).value||'').trim().toLowerCase();
+ const list=all.filter(m=>(BLOOD_FILTER==='all'||validBlood(m.blood)===BLOOD_FILTER)&&(!q||(m.name||'').toLowerCase().includes(q)||normDigits(m.mobile||'').includes(q)||(m.code||'').toLowerCase().includes(q)));
+ const bc=document.getElementById('bloodCount');if(bc)bc.textContent=bn(list.length)+' জন';
+ listEl.innerHTML=list.length?list.map(m=>`<div class="item"><div class="blood-badge">${esc(validBlood(m.blood))}</div><div class="inf"><b>${esc(m.name)}</b><small>${esc(bn(m.code||''))}${m.mobile?' • 📱 '+esc(bn(m.mobile)):''} • ${esc(memberTypeLabel(m))}${memberType(m)==='mohila'?' • 🔐':''}</small></div>${m.mobile?`<a class="blood-call" href="tel:${esc(normMobile(m.mobile))}">📞 কল</a>`:''}</div>`).join('')
+  :`<div class="empty">এই গ্রুপের কোনো রক্তদাতা এখনো তালিকায় নেই।<br>সদস্য ফরমে রক্তের গ্রুপ দিলেই এখানে নাম আসবে।</div>`}
+function openBloodLagbe(){let url=String(DB.bloodLink||'').trim();
+ if(!url){if(isAdmin()){toast('🩸 আগে Settings-এ রক্ত লাগবে লিংক বসান');go('settings');setTimeout(()=>{const i=document.getElementById('bloodLinkInput');if(i)i.focus()},80)}
+  else toast('🩸 রক্তের ওয়েবসাইটের লিংক এখনো বসানো হয়নি — Admin-এর সাথে যোগাযোগ করুন');return}
+ if(!/^https?:\/\//i.test(url))url='https://'+url;
+ window.open(url,'_blank','noopener')}
+function saveBloodLink(){if(!requireAdmin())return;const i=document.getElementById('bloodLinkInput');
+ let url=String(i&&i.value||'').trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
+ DB.bloodLink=url;save();renderAll();toast(url?'✅ রক্ত লাগবে লিংক সেভ হয়েছে — সব ডিভাইসে এই লিংকই খুলবে':'লিংক খালি করা হয়েছে')}
+
+/* ===== NAMAZER SOMOY + HIJRI TARIKH (Chattogram/Hathazari) =====
+   Surjo hisab diye auto: Fajr 18°, Isha 17°, Asr Hanafi.
+   Mosjider somoy-i chudanto — niche note deowa ache. */
+function prayerTimes(date){const lat=22.51,lng=91.81,tz=6;
+ const rad=Math.PI/180,deg=180/Math.PI;
+ const fix=a=>{a=a%360;return a<0?a+360:a};
+ const fixH=a=>{a=a%24;return a<0?a+24:a};
+ const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ const jd=d.getTime()/86400000+2440587.5-lng/(15*24);
+ const D=jd-2451545.0;
+ const g=fix(357.529+0.98560028*D),q=fix(280.459+0.98564736*D);
+ const L=fix(q+1.915*Math.sin(g*rad)+0.020*Math.sin(2*g*rad));
+ const e=23.439-0.00000036*D;
+ let RA=Math.atan2(Math.cos(e*rad)*Math.sin(L*rad),Math.cos(L*rad))*deg/15;RA=fixH(RA);
+ const decl=Math.asin(Math.sin(e*rad)*Math.sin(L*rad))*deg;
+ const eqt=q/15-RA;
+ const noon=fixH(12+tz-lng/15-eqt);
+ const hourAngle=alt=>{const c=(Math.sin(alt*rad)-Math.sin(decl*rad)*Math.sin(lat*rad))/(Math.cos(decl*rad)*Math.cos(lat*rad));
+  return Math.acos(Math.max(-1,Math.min(1,c)))*deg/15};
+ const asrAlt=Math.atan(1/(2+Math.tan(Math.abs(lat-decl)*rad)))*deg;/* Hanafi */
+ const t={fajr:noon-hourAngle(-18),sunrise:noon-hourAngle(-0.833),dhuhr:noon,
+  asr:noon+hourAngle(asrAlt),maghrib:noon+hourAngle(-0.833),isha:noon+hourAngle(-17)};
+ Object.keys(t).forEach(k=>t[k]=fixH(t[k]));return t}
+function fmtPrayerTime(h){let hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24}
+ const ap=hh<11?'সকাল':hh<15?'দুপুর':hh<17?'বিকাল':hh<19?'সন্ধ্যা':'রাত';let h12=hh%12;if(!h12)h12=12;
+ return bn(h12)+':'+bn(String(mm).padStart(2,'0'))+' '+ap}
+function hijriToday(){try{const parts=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
+ const get=t=>(parts.find(x=>x.type===t)||{}).value||'';
+ const months={Muharram:'মহররম',Safar:'সফর','Rabiʻ I':'রবিউল আউয়াল','Rabiʻ II':'রবিউস সানি','Jumada I':'জমাদিউল আউয়াল','Jumada II':'জমাদিউস সানি',Rajab:'রজব','Shaʻban':'শাবান',Ramadan:'রমজান',Shawwal:'শাওয়াল','Dhuʻl-Qiʻdah':'জিলকদ','Dhuʻl-Hijjah':'জিলহজ'};
+ return bn(get('day'))+' '+(months[get('month')]||get('month'))+' '+bn(get('year'))+' হিজরি'}catch(e){return''}}
+function renderPrayer(){const el=document.getElementById('homePrayer');if(!el)return;
+ const now=new Date(),t=prayerTimes(now),nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+ const rows=[['ফজর',t.fajr],['সূর্যোদয়',t.sunrise],['যোহর',t.dhuhr],['আসর',t.asr],['মাগরিব',t.maghrib],['ইশা',t.isha]];
+ const five=[['ফজর',t.fajr],['যোহর',t.dhuhr],['আসর',t.asr],['মাগরিব',t.maghrib],['ইশা',t.isha]];
+ let next=five.find(x=>x[1]>nowH),nextDay=false;
+ if(!next){next=['ফজর',prayerTimes(new Date(now.getTime()+86400000)).fajr];nextDay=true}
+ let diff=(next[1]+(nextDay?24:0))-nowH;const dh=Math.floor(diff),dm=Math.floor((diff-dh)*60);
+ const cur=[...five].reverse().find(x=>x[1]<=nowH);
+ el.innerHTML=`<div class="prayer-card"><div class="prayer-head"><div><h3>🕌 নামাজের সময়</h3><small>🌙 ${esc(hijriToday())}<br>📍 চট্টগ্রাম / হাটহাজারী</small></div>
+ <div class="prayer-next"><span>পরের নামাজ: ${next[0]}</span><b>${fmtPrayerTime(next[1])}</b><span>বাকি ${dh?bn(dh)+' ঘণ্টা ':''}${bn(dm)} মিনিট</span></div></div>
+ <div class="prayer-grid">${rows.map(r=>`<div class="${cur&&cur[0]===r[0]?'now':''}"><span>${r[0]}</span><b>${fmtPrayerTime(r[1])}</b></div>`).join('')}</div>
+ <div class="prayer-note">হিসাব অনুযায়ী আনুমানিক সময় — মসজিদের জামাতের সময়ই চূড়ান্ত। হিজরি তারিখ চাঁদ দেখা অনুযায়ী একদিন এদিক-ওদিক হতে পারে।</div></div>`}
+setInterval(()=>{const v=document.getElementById('v-home');if(v&&v.classList.contains('on'))renderPrayer()},30000);
+
+
+/* ===== PROTIDINER HADIS / DOA (protidin auto bodlabe) ===== */
+const DAILY_HADITH=[
+['হাদিস','সকল কাজ নিয়তের উপর নির্ভরশীল, আর প্রত্যেক ব্যক্তি তাই পাবে যা সে নিয়ত করেছে।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','পবিত্রতা ঈমানের অর্ধেক, আর আলহামদুলিল্লাহ মিজানকে পূর্ণ করে দেয়।','সহীহ মুসলিম'],
+['হাদিস','তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে নিজে কুরআন শেখে এবং অন্যকে শেখায়।','সহীহ বুখারী'],
+['হাদিস','তোমাদের কেউ ততক্ষণ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে নিজের জন্য যা পছন্দ করে, তার ভাইয়ের জন্যও তা পছন্দ করে।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','প্রকৃত মুসলিম সেই, যার জিহ্বা ও হাত থেকে অন্য মুসলিম নিরাপদ থাকে।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','তোমরা সহজ করো, কঠিন করো না; সুসংবাদ দাও, মানুষকে দূরে সরিয়ে দিও না।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প হয়।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','যে ব্যক্তি আল্লাহ ও শেষ দিনের প্রতি ঈমান রাখে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','দান-সদকা সম্পদ কমায় না।','সহীহ মুসলিম'],
+['হাদিস','সত্যবাদিতা পুণ্যের দিকে নিয়ে যায়, আর পুণ্য জান্নাতের দিকে নিয়ে যায়।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','লজ্জাশীলতা ঈমানের একটি শাখা।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','যে ব্যক্তি মানুষের প্রতি দয়া করে না, আল্লাহও তার প্রতি দয়া করেন না।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','শক্তিশালী সেই নয় যে কুস্তিতে জেতে; প্রকৃত শক্তিশালী সেই, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['হাদিস','দুনিয়া মুমিনের জন্য কারাগার এবং কাফিরের জন্য জান্নাত।','সহীহ মুসলিম'],
+['হাদিস','তোমাদের মধ্যে সর্বোত্তম সেই, যার চরিত্র সবচেয়ে উত্তম।','সহীহ বুখারী'],
+['হাদিস','আল্লাহ পবিত্র, তিনি পবিত্র জিনিসই কবুল করেন।','সহীহ মুসলিম'],
+['হাদিস','যে ব্যক্তি জ্ঞান অর্জনের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।','সহীহ মুসলিম'],
+['হাদিস','নামাজ জান্নাতের চাবি।','মুসনাদে আহমদ'],
+['হাদিস','হাসিমুখে তোমার ভাইয়ের সাথে সাক্ষাৎ করাও একটি সদকা।','সহীহ মুসলিম'],
+['হাদিস','যে ব্যক্তি কোনো মুসলিমের একটি দুঃখ-কষ্ট দূর করে, আল্লাহ কিয়ামতের দিন তার একটি দুঃখ-কষ্ট দূর করবেন।','সহীহ বুখারী ও সহীহ মুসলিম'],
+['দোয়া','হে আমাদের রব! আমাদেরকে দুনিয়ায় কল্যাণ দিন এবং আখিরাতেও কল্যাণ দিন, আর আমাদেরকে জাহান্নামের আজাব থেকে রক্ষা করুন।','সূরা বাকারা: ২০১'],
+['দোয়া','হে আমার রব! আমার বক্ষ প্রশস্ত করে দিন, আমার কাজ সহজ করে দিন এবং আমার জিহ্বার জড়তা দূর করে দিন।','সূরা ত্ব-হা: ২৫-২৭'],
+['দোয়া','লা ইলাহা ইল্লা আনতা, সুবহানাকা, ইন্নি কুনতু মিনাজ-জালিমিন — আপনি ছাড়া কোনো ইলাহ নেই, আপনি পবিত্র; নিশ্চয়ই আমি জালিমদের অন্তর্ভুক্ত।','সূরা আম্বিয়া: ৮৭'],
+['দোয়া','হাসবুনাল্লাহু ওয়া নি‘মাল ওয়াকীল — আল্লাহই আমাদের জন্য যথেষ্ট এবং তিনি সর্বোত্তম কর্মবিধায়ক।','সূরা আলে ইমরান: ১৭৩'],
+['দোয়া','হে আমার রব! আমার জ্ঞান বাড়িয়ে দিন।','সূরা ত্ব-হা: ১১৪'],
+['দোয়া','হে আল্লাহ! আমি আপনার কাছে উপকারী জ্ঞান, পবিত্র রিজিক এবং কবুলযোগ্য আমল প্রার্থনা করছি।','সুনানে ইবনে মাজাহ'],
+['দোয়া','হে আল্লাহ! আমি আপনার কাছে দুনিয়া ও আখিরাতে ক্ষমা ও নিরাপত্তা প্রার্থনা করছি।','সুনানে আবু দাউদ'],
+['দোয়া','ইয়া মুকাল্লিবাল কুলুব, সাব্বিত কালবি আলা দীনিক — হে অন্তরসমূহের পরিবর্তনকারী! আমার অন্তরকে আপনার দ্বীনের উপর অটল রাখুন।','সুনানে তিরমিযী'],
+['দোয়া','হে আমাদের রব! আমাদের অন্তরকে হিদায়াতের পর বক্র করে দেবেন না এবং আপনার পক্ষ থেকে আমাদেরকে রহমত দান করুন।','সূরা আলে ইমরান: ৮'],
+['দোয়া','হে আল্লাহ! আমাকে হালাল রিজিক দিয়ে হারাম থেকে বাঁচান এবং আপনার অনুগ্রহ দিয়ে আপনি ছাড়া অন্য সবার থেকে আমাকে অমুখাপেক্ষী করুন।','সুনানে তিরমিযী'],
+['দোয়া','আল্লাহুম্মা ইন্নি আসআলুকাল জান্নাতা ওয়া আউযু বিকা মিনান নার — হে আল্লাহ! আমি আপনার কাছে জান্নাত চাই এবং জাহান্নাম থেকে আশ্রয় চাই।','সুনানে আবু দাউদ']];
+function todayHadith(){const now=new Date();const start=new Date(now.getFullYear(),0,0);
+ const day=Math.floor((now-start)/86400000);return DAILY_HADITH[day%DAILY_HADITH.length]}
+function renderHadith(){const el=document.getElementById('homeHadith');if(!el)return;
+ const h=todayHadith();
+ el.innerHTML=`<div class="hadith-card"><h3>📖 আজকের ${h[0]}</h3><p class="hadith-txt">“${esc(h[1])}”</p>
+ <div class="hadith-src">— ${esc(h[2])}</div>
+ <button class="btn alt" onclick="shareHadith()">📤 শেয়ার করুন</button></div>`}
+async function shareHadith(){const h=todayHadith();
+ const text='📖 আজকের '+h[0]+'\n“'+h[1]+'”\n— '+h[2]+'\n\nগাউছিয়া কমিটি বাংলাদেশ, কাটাখালীকুল শাখা';
+ if(navigator.share){try{await navigator.share({title:'আজকের '+h[0],text});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('কপি হয়েছে — WhatsApp/Messenger-এ পেস্ট করে পাঠান')}
+ catch(e){prompt('নিচের লেখা কপি করে শেয়ার করুন:',text)}}
+
+/* ===== ZAKAT CALCULATOR ===== */
+function zkNum(id){const el=document.getElementById(id);if(!el)return 0;
+ const v=parseFloat(normDigits(el.value||'').replace(/,/g,''));return isFinite(v)&&v>0?v:0}
+function calcZakat(){const el=document.getElementById('zakatResult');if(!el)return;
+ const cash=zkNum('zkCash'),goldVal=zkNum('zkGoldBhori')*zkNum('zkGoldPrice'),
+  silverVal=zkNum('zkSilverBhori')*zkNum('zkSilverPrice'),goods=zkNum('zkGoods'),
+  due=zkNum('zkDue'),debt=zkNum('zkDebt');
+ const total=cash+goldVal+silverVal+goods+due,net=Math.max(0,total-debt);
+ let nisab=zkNum('zkNisab'),nisabNote='আপনার দেওয়া নিসাব';
+ if(!nisab&&zkNum('zkSilverPrice')){nisab=52.5*zkNum('zkSilverPrice');nisabNote='রুপা ৫২.৫ ভরির মূল্য'}
+ else if(!nisab&&zkNum('zkGoldPrice')){nisab=7.5*zkNum('zkGoldPrice');nisabNote='সোনা ৭.৫ ভরির মূল্য'}
+ if(!total&&!debt){el.innerHTML='';return}
+ const zakat=net*0.025,eligible=nisab>0&&net>=nisab;
+ el.innerHTML=`<div class="zakat-result">
+ <div class="zr"><span>মোট যাকাতযোগ্য সম্পদ</span><b>${money(total)}</b></div>
+ <div class="zr"><span>দেনা বাদ</span><b>− ${money(debt)}</b></div>
+ <div class="zr"><span>নিট সম্পদ</span><b>${money(net)}</b></div>
+ <div class="zr"><span>নিসাব (${nisabNote})</span><b>${nisab?money(nisab):'দাম লিখুন'}</b></div>
+ ${!nisab?`<p class="note">⚠️ নিসাব জানতে প্রতি ভরি সোনা/রুপার দাম লিখুন, অথবা নিসাবের বক্সে টাকার পরিমাণ লিখুন।</p>`
+ :eligible?`<div class="zakat-big"><span>✅ আপনার যাকাত (২.৫%)</span><b>${money(Math.round(zakat))}</b></div>`
+ :`<p class="note">আপনার নিট সম্পদ নিসাবের কম — এই হিসাবে যাকাত ফরজ হয়নি। তবে দান-সদকা করলে অনেক সওয়াব পাবেন।</p>`}
+ </div>`}
+
+function renderAll(){updateReceiptTypeUI();renderKhaats();renderHome();
+if(typeof ensureBirthdayAutoSave==='function')setTimeout(ensureBirthdayAutoSave,900);renderReceipts();renderCash();renderPeople();renderCommitteeLists();renderMembers();renderBanners();renderNotices();renderFeedbacks();if(typeof renderPrograms==='function')renderPrograms();if(typeof renderGallery==='function')renderGallery();if(typeof renderBlood==='function')renderBlood();if(typeof calcZakat==='function')calcZakat();fillSettings();
 if(window.PENDING_QR_CODE){const m=DB.members.find(x=>x.code===window.PENDING_QR_CODE);if(m){window.PENDING_QR_CODE=null;showIDData(m)}}}
-document.querySelectorAll('input[type=date]').forEach(i=>{if(!i.value)i.value=today()});
+document.querySelectorAll('input[type=date]:not(.dob-input)').forEach(i=>{if(!i.value)i.value=today()});
 migrateLegacyCash();
 renderAll();
 applyLock();

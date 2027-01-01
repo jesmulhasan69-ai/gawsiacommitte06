@@ -1,0 +1,39 @@
+{
+ "name": "গাউছিয়া কমিটি বাংলাদেশ — কাটাখালীকুল শাখা",
+ "short_name": "গাউছিয়া কমিটি",
+ "description": "সুন্নি মতাদর্শ ভিত্তিক ইসলামী সমাজ প্রতিষ্ঠা, মানব সেবা এবং আত্মশুদ্ধি আমাদের মূল লক্ষ্য।",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "portrait",
+ "lang": "bn",
+ "dir": "ltr",
+ "theme_color": "#045c31",
+ "background_color": "#ffffff",
+ "prefer_related_applications": false,
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
